@@ -1,5 +1,5 @@
 /* 宮城旅行のしおり：電波が悪くても ひらけるように スマホに ほぞんする */
-const VER = 'miyagi-v1';
+const VER = 'miyagi-v2';
 const CORE = [
   './', 'index.html', 'kids.html', 'game/', 'game/index.html',
   'apple-touch-icon.png', 'favicon.png', 'icon.svg',
