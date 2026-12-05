@@ -3772,7 +3772,7 @@
           rows.forEach((r, y) => r.forEach((ch, x) => {
             if (ch !== 'H') return;
             if (y > eyeY + 1) r[x] = '.';                                          // かおより したの かみは かくす
-            else r[x] = (x + y) % 2 ? 'V' : 'Q';                                   // ふわふわの け
+            else r[x] = 'V';                                                       // ふわふわの け（まっしろ）
           }));
           const y0 = rows.findIndex(r => r.filter(ch => ch !== '.').length >= 3);
           const xs = rows[y0].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0), a = Math.min(...xs), b = Math.max(...xs);
