@@ -3742,7 +3742,7 @@
         { size: SMALL, style: 'bun', H: '#3a2418', C: '#ffb37a', D: '#e0544a' },
         { size: CRAWL, style: 'short', H: '#2b2420', C: '#7cc46a', D: '#3a62a8' },
       ];
-      const PAL = { S: '#ffd9b8', E: '#2b2420', K: '#ff9aa8', L: '#e8a77c', B: '#5a3a2a', X: '#d8312f', Y: '#ffffff', P: '#d9b382', O: '#9a7442', V: '#fffaf0', Q: '#e6ddd0', M: '#f28c28', G: '#4caf50' };
+      const PAL = { S: '#ffd9b8', E: '#2b2420', K: '#ff9aa8', L: '#e8a77c', B: '#5a3a2a', X: '#d8312f', Y: '#ffffff', P: '#a8743e', O: '#6b4423', V: '#fffaf0', Q: '#e6ddd0', M: '#f28c28', G: '#4caf50' };
       const PX = 2, W = 12;
 
       function sprite(kid, frame) {
@@ -3766,7 +3766,25 @@
           rows[y0 - 2][R] = 'X'; rows[y0 - 3][R] = 'Y';                           // さきっぽと ぽんぽん
         }
         // お正月：ひつじ（2027年の 干支）の つの ＋ 晴れ着。NY_STYLE で えらべる（sheep / kimono / both）
-        const NYS = window.NY_STYLE || 'mochi';
+        const NYS = window.NY_STYLE || 'hood';
+        if (window.NEWYEAR && NYS === 'hood') {                                   // ひつじの かぶりもの（かみを かくす）
+          const eyeY = rows.findIndex(r => r.includes('E'));
+          rows.forEach((r, y) => r.forEach((ch, x) => {
+            if (ch !== 'H') return;
+            if (y > eyeY + 1) r[x] = '.';                                          // かおより したの かみは かくす
+            else r[x] = (x + y) % 2 ? 'V' : 'Q';                                   // ふわふわの け
+          }));
+          const y0 = rows.findIndex(r => r.filter(ch => ch !== '.').length >= 3);
+          const xs = rows[y0].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0), a = Math.min(...xs), b = Math.max(...xs);
+          rows.unshift('............'.split(''));
+          for (let x = a; x <= b; x += 2) rows[y0][x] = 'V';                        // もこもこの でこぼこ
+          const put = (x, y, ch) => { if (x >= 0 && x <= 11 && rows[y]) rows[y][x] = ch; };
+          const hy = eyeY - 1;                                                      // あたまの よこ（そと がわ）に くるっと まいた つの
+          const hornAt = (x0, dir) => { put(x0, hy, 'P'); put(x0 + dir, hy, 'P'); put(x0 + dir, hy + 1, 'O'); put(x0 + dir, hy + 2, 'P'); put(x0, hy + 2, 'P'); };
+          const ex = rows[hy].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0);   // その たかさの あたまの はば
+          const L = Math.min(...ex), R = Math.max(...ex);
+          hornAt(Math.max(1, L - 1), -1); hornAt(Math.min(10, R + 1), 1);
+        }
         if (window.NEWYEAR && NYS === 'mochi') {                                  // あたまに かがみもち
           let y0 = rows.findIndex(r => r.filter(ch => ch !== '.').length >= 3);
           const xs = rows[y0].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0), a = Math.min(...xs), b = Math.max(...xs), m = Math.round((a + b) / 2);
