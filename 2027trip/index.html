@@ -1046,6 +1046,7 @@
     /* ===== 管理者メニュー ===== */
     .admin-menu { margin-top: 26px; font-size: 12px; color: var(--ink-soft); }
     .admin-card { text-align: left; }
+    .season-row button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
     .admin-memo { margin: 6px 0 0 !important; font-size: 11px !important; font-family: inherit !important; }
     .admin-card h3, .admin-card .news-k { text-align: center; }
     .admin-card .admin-body { font-size: 12px; color: var(--ink-soft); }
@@ -1539,6 +1540,16 @@
       50% { left: calc(100% - 22px); transform: scaleX(-1); } 99.9% { left: 150px; transform: scaleX(-1); } 100% { left: 150px; transform: scaleX(1); }
     }
 
+
+    /* ===== お正月（12/26〜1/7） ===== */
+    .ny-only, .sp-ny { display: none; }
+    html.newyear .ny-only { display: inline; }
+    html.newyear body, html.newyear .splash { background-color: #8e2a2a; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%27120%27%20shape-rendering%3D%27crispEdges%27%3E%3Cg%20fill%3D%27%23e8b84a%27%20fill-opacity%3D%27.38%27%3E%3Crect%20x%3D%2718%27%20y%3D%2716%27%20width%3D%274%27%20height%3D%274%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2720%27%20width%3D%274%27%20height%3D%274%27/%3E%3Crect%20x%3D%2722%27%20y%3D%2720%27%20width%3D%274%27%20height%3D%274%27/%3E%3Crect%20x%3D%2715%27%20y%3D%2725%27%20width%3D%274%27%20height%3D%274%27/%3E%3Crect%20x%3D%2721%27%20y%3D%2725%27%20width%3D%274%27%20height%3D%274%27/%3E%3Crect%20x%3D%2778%27%20y%3D%2772%27%20width%3D%273%27%20height%3D%273%27/%3E%3Crect%20x%3D%2775%27%20y%3D%2775%27%20width%3D%273%27%20height%3D%273%27/%3E%3Crect%20x%3D%2781%27%20y%3D%2775%27%20width%3D%273%27%20height%3D%273%27/%3E%3Crect%20x%3D%2776%27%20y%3D%2779%27%20width%3D%273%27%20height%3D%273%27/%3E%3Crect%20x%3D%2780%27%20y%3D%2779%27%20width%3D%273%27%20height%3D%273%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23ffffff%27%20fill-opacity%3D%27.18%27%3E%3Crect%20x%3D%2750%27%20y%3D%27100%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%27100%27%20y%3D%2724%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2764%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2740%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%27104%27%20y%3D%2796%27%20width%3D%272%27%20height%3D%272%27/%3E%3C/g%3E%3Cg%20fill%3D%27%23ff9aa8%27%20fill-opacity%3D%27.25%27%3E%3Crect%20x%3D%2719%27%20y%3D%2721%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2778%27%20y%3D%2776%27%20width%3D%272%27%20height%3D%272%27/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px); background-size: 120px 120px, 9px 9px; background-position: 0 0, 4px 4px; }
+    html.newyear .parade { background-color: #7a2222; }
+    html.newyear .xmas-cd { display: block; text-align: center; margin: -6px 18px 10px; font-size: 12px; font-weight: 900; color: #b3261e; letter-spacing: .04em; }
+    html.newyear .sp-ny { display: block; margin-top: 8px; font-size: 14px; font-weight: 900; letter-spacing: .08em; color: #b3261e; }
+    html.newyear .sp-skip { background: rgba(255,255,255,.85); color: var(--ink); border-color: rgba(255,255,255,.9); }
+    html.newyear .snow { mix-blend-mode: normal; }
     /* ===== クリスマス（12/25 まで） ===== */
     html.xmas body { background-color: #2b5643; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%27120%27%20shape-rendering%3D%27crispEdges%27%3E%3Cg%20fill%3D%27%23ffffff%27%20fill-opacity%3D%27.22%27%3E%3Crect%20x%3D%2714%27%20y%3D%2718%27%20width%3D%272%27%20height%3D%2710%27/%3E%3Crect%20x%3D%2710%27%20y%3D%2722%27%20width%3D%2710%27%20height%3D%272%27/%3E%3Crect%20x%3D%2711%27%20y%3D%2719%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2719%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2711%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2784%27%20y%3D%2770%27%20width%3D%272%27%20height%3D%278%27/%3E%3Crect%20x%3D%2781%27%20y%3D%2773%27%20width%3D%278%27%20height%3D%272%27/%3E%3Crect%20x%3D%2750%27%20y%3D%27100%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%27100%27%20y%3D%2722%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2764%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2740%27%20width%3D%272%27%20height%3D%272%27/%3E%3C/g%3E%3Cg%20fill%3D%27%237fbf8f%27%20fill-opacity%3D%27.35%27%3E%3Crect%20x%3D%2762%27%20y%3D%2780%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2782%27%20width%3D%276%27%20height%3D%272%27/%3E%3Crect%20x%3D%2758%27%20y%3D%2784%27%20width%3D%2710%27%20height%3D%272%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2786%27%20width%3D%276%27%20height%3D%272%27/%3E%3Crect%20x%3D%2757%27%20y%3D%2788%27%20width%3D%2712%27%20height%3D%272%27/%3E%3Crect%20x%3D%2755%27%20y%3D%2790%27%20width%3D%2716%27%20height%3D%272%27/%3E%3C/g%3E%3Crect%20x%3D%2762%27%20y%3D%2792%27%20width%3D%272%27%20height%3D%273%27%20fill%3D%27%238a5a32%27%20fill-opacity%3D%27.5%27/%3E%3Crect%20x%3D%2762%27%20y%3D%2777%27%20width%3D%272%27%20height%3D%272%27%20fill%3D%27%23ffd34e%27%20fill-opacity%3D%27.7%27/%3E%3Cg%20fill%3D%27%23e05a4f%27%20fill-opacity%3D%27.35%27%3E%3Crect%20x%3D%27100%27%20y%3D%27100%27%20width%3D%273%27%20height%3D%273%27/%3E%3Crect%20x%3D%2724%27%20y%3D%2792%27%20width%3D%273%27%20height%3D%273%27/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 120px 120px, 9px 9px; background-position: 0 0, 4px 4px; }
     html.xmas .splash { background-color: #2b5643; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%27120%27%20shape-rendering%3D%27crispEdges%27%3E%3Cg%20fill%3D%27%23ffffff%27%20fill-opacity%3D%27.22%27%3E%3Crect%20x%3D%2714%27%20y%3D%2718%27%20width%3D%272%27%20height%3D%2710%27/%3E%3Crect%20x%3D%2710%27%20y%3D%2722%27%20width%3D%2710%27%20height%3D%272%27/%3E%3Crect%20x%3D%2711%27%20y%3D%2719%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2719%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2711%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2717%27%20y%3D%2725%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2784%27%20y%3D%2770%27%20width%3D%272%27%20height%3D%278%27/%3E%3Crect%20x%3D%2781%27%20y%3D%2773%27%20width%3D%278%27%20height%3D%272%27/%3E%3Crect%20x%3D%2750%27%20y%3D%27100%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%27100%27%20y%3D%2722%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2734%27%20y%3D%2764%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2770%27%20y%3D%2740%27%20width%3D%272%27%20height%3D%272%27/%3E%3C/g%3E%3Cg%20fill%3D%27%237fbf8f%27%20fill-opacity%3D%27.35%27%3E%3Crect%20x%3D%2762%27%20y%3D%2780%27%20width%3D%272%27%20height%3D%272%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2782%27%20width%3D%276%27%20height%3D%272%27/%3E%3Crect%20x%3D%2758%27%20y%3D%2784%27%20width%3D%2710%27%20height%3D%272%27/%3E%3Crect%20x%3D%2760%27%20y%3D%2786%27%20width%3D%276%27%20height%3D%272%27/%3E%3Crect%20x%3D%2757%27%20y%3D%2788%27%20width%3D%2712%27%20height%3D%272%27/%3E%3Crect%20x%3D%2755%27%20y%3D%2790%27%20width%3D%2716%27%20height%3D%272%27/%3E%3C/g%3E%3Crect%20x%3D%2762%27%20y%3D%2792%27%20width%3D%272%27%20height%3D%273%27%20fill%3D%27%238a5a32%27%20fill-opacity%3D%27.5%27/%3E%3Crect%20x%3D%2762%27%20y%3D%2777%27%20width%3D%272%27%20height%3D%272%27%20fill%3D%27%23ffd34e%27%20fill-opacity%3D%27.7%27/%3E%3Cg%20fill%3D%27%23e05a4f%27%20fill-opacity%3D%27.35%27%3E%3Crect%20x%3D%27100%27%20y%3D%27100%27%20width%3D%273%27%20height%3D%273%27/%3E%3Crect%20x%3D%2724%27%20y%3D%2792%27%20width%3D%273%27%20height%3D%273%27/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 120px 120px, 9px 9px; background-position: 0 0, 4px 4px; }
@@ -1705,6 +1716,7 @@
         <div class="sp-sub">ラプラスに会いに行く旅</div>
         <div class="sp-date">2027.03.20 – 03.21</div>
         <div class="sp-xmas">🎄 Merry Christmas 🎄</div>
+        <div class="sp-ny" id="spNy">🎍 よいお年を 🎍</div>
       </div>
     </div>
     <canvas id="splashKids"></canvas>
@@ -1712,8 +1724,21 @@
   </div>
   <script>
     // クリスマスの かざり（2026/12/25 まで）。?xmas=1 で ためしに みられる
-    window.XMAS = (() => { const d = new Date(); return /[?&]xmas=1/.test(location.search) || (d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() <= 25); })();
-    if (window.XMAS) document.documentElement.classList.add('xmas');
+    // きせつの かざり：クリスマス（〜2026/12/25）→ お正月（12/26〜2027/1/7）。管理者メニューで きりかえて ためせる
+    window.SEASON = (() => {
+      let o = 'auto'; try { o = localStorage.getItem('miyagi_trip_season') || 'auto'; } catch (e) {}
+      if (/[?&]xmas=1/.test(location.search)) o = 'xmas';
+      if (o !== 'auto') return o === 'none' ? '' : o;
+      const d = new Date(), y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+      if (y === 2026 && m === 11 && day <= 25) return 'xmas';
+      if ((y === 2026 && m === 11) || (y === 2027 && m === 0 && day <= 7)) return 'newyear';
+      return '';
+    })();
+    window.XMAS = window.SEASON === 'xmas';
+    window.NEWYEAR = window.SEASON === 'newyear';
+    window.NY_AFTER = new Date() >= new Date(2027, 0, 1);                       // 1/1 を すぎたか（あいさつが かわる）
+    if (window.SEASON) document.documentElement.classList.add(window.SEASON);
+    if (window.NY_AFTER) { const e = document.getElementById('spNy'); if (e) e.textContent = '🎍 あけましておめでとう 🎍'; }
     try { if (sessionStorage.getItem('miyagi_trip_splash') === '1') document.getElementById('splash').remove(); } catch (e) {}
   </script>
 
@@ -1740,7 +1765,7 @@
         <img class="ticket-pk" src="spot-img/lapras-cut.png" alt="" aria-hidden="true">
         <span class="archive-stamp" aria-hidden="true">DONE!</span>
         <h1 class="ticket-title" id="ticketTitle">宮城旅行のしおり</h1>
-        <div class="ticket-sub">ラプラスに会いに行く旅<span class="xmas-only"> 🎄</span></div>
+        <div class="ticket-sub">ラプラスに会いに行く旅<span class="xmas-only"> 🎄</span><span class="ny-only"> 🎍</span></div>
         <div class="route">
           <div>
             <div class="code">HOME</div>
@@ -2057,6 +2082,13 @@
             <button onclick="closeAdmin(); setSimTime('2027-03-21T10:30:00'); switchTab('schedule')">2日目いちご狩り</button>
             <button onclick="closeAdmin(); setSimTime('2027-03-21T19:00:00'); switchTab('schedule')">旅行終了後</button>
             <button onclick="closeAdmin(); resetSimTime()">解除</button>
+          </div>
+          <div class="admin-k">季節の飾り（いま：<span id="seasonNow"></span>）</div>
+          <div class="row season-row">
+            <button onclick="setSeason('auto')">自動</button>
+            <button onclick="setSeason('xmas')">クリスマス</button>
+            <button onclick="setSeason('newyear')">お正月</button>
+            <button onclick="setSeason('none')">なし</button>
           </div>
           <div class="admin-k">しおりガチャ</div>
           <div class="row">
@@ -3732,6 +3764,14 @@
           for (let x = a + 1; x <= b; x++) rows[y0 - 2][x] = 'X';
           rows[y0 - 2][R] = 'X'; rows[y0 - 3][R] = 'Y';                           // さきっぽと ぽんぽん
         }
+        if (window.NEWYEAR) {                                                    // こうはくの はちまき
+          const y0 = rows.findIndex(r => r.filter(ch => ch !== '.').length >= 3), yb = y0 + 1;
+          const xs = rows[yb].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0), a = Math.min(...xs), b = Math.max(...xs);
+          for (let x = a; x <= b; x++) rows[yb][x] = 'Y';
+          rows[yb][Math.round((a + b) / 2) + 1] = 'X';                           // まんなかに あかい まる
+          if (a - 1 >= 0) rows[yb][a - 1] = 'Y';                                  // うしろの むすびめ
+          if (a - 2 >= 0 && rows[yb + 1]) rows[yb + 1][a - 2] = 'Y';
+        }
         const cv = document.createElement('canvas');
         cv.width = W; cv.height = rows.length;
         const g = cv.getContext('2d');
@@ -4423,7 +4463,8 @@
 
     /* ===== ゆきが ふる（クリスマスまで） ===== */
     (function () {
-      if (!window.XMAS || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!(window.XMAS || window.NEWYEAR) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const NY = window.NEWYEAR, NYC = ['#e0414a', '#ffffff', '#e8b84a', '#ff9aa8'];
       const c = document.createElement('canvas'); c.className = 'snow'; document.body.appendChild(c);
       const g = c.getContext('2d'); let W = 0, H = 0;
       const fit = () => { const dpr = devicePixelRatio || 1; W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
@@ -4433,14 +4474,17 @@
         const mo = new MutationObserver(() => { if (!document.getElementById('splash')) { c.style.zIndex = ''; mo.disconnect(); } });
         mo.observe(document.body, { childList: true });
       }
-      const flakes = Array.from({ length: 34 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: .25 + Math.random() * .55, w: Math.random() * 6.28 }));
+      const flakes = Array.from({ length: 34 }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: .25 + Math.random() * .55, w: Math.random() * 6.28, c: NYC[i % NYC.length] }));
       (function tick() {
         if (!document.hidden) {
           g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = 'rgba(140,175,210,.55)'; g.lineWidth = 1;
           flakes.forEach(f => {
             f.y += f.v; f.w += .02; f.x += Math.sin(f.w) * .35;
             if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-            g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.29); g.fill(); g.stroke();
+            if (NY) {                                                            // かみふぶき：くるくる まう
+              g.save(); g.translate(f.x, f.y); g.rotate(f.w * 2); g.scale(1, Math.abs(Math.cos(f.w * 1.5)) + .2);
+              g.fillStyle = f.c; g.fillRect(-f.r * 1.4, -f.r, f.r * 2.8, f.r * 2); g.restore();
+            } else { g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.29); g.fill(); g.stroke(); }
           });
         }
         requestAnimationFrame(tick);
@@ -4515,8 +4559,72 @@
         })(t0);
       });
     })();
+
+    /* ===== お正月：たこが とぶ。タップで お年玉 ===== */
+    (function () {
+      if (!window.NEWYEAR) return;
+      const PAL = { R: '#c8302f', w: '#fffaf0', r: '#e0414a', k: '#5a3a22' };
+      const KITE = ['RRRRRRRRRRRR', 'RwwwwwwwwwwR', 'RwwwrrrrwwwR', 'RwwrrrrrrwwR', 'RwwrrrrrrwwR', 'RwwrrrrrrwwR', 'RwwrrrrrrwwR', 'RwwwrrrrwwwR', 'RwwwwwwwwwwR', 'RRRRRRRRRRRR'];
+      const S = 4, KW = 12 * S, CW = KW + 20, CH = 10 * S + 46;
+      const el = document.createElement('canvas'); el.className = 'santa-fly hidden'; el.width = CW; el.height = CH;
+      el.style.width = CW + 'px'; el.style.height = CH + 'px'; el.setAttribute('aria-label', 'たこ');
+      document.body.appendChild(el);
+      const g = el.getContext('2d');
+      function draw(t) {
+        g.clearRect(0, 0, CW, CH);
+        KITE.forEach((r, y) => [...r].forEach((ch, x) => { g.fillStyle = PAL[ch]; g.fillRect(10 + x * S, y * S, S, S); }));
+        [[10 + S, '#c8302f'], [10 + KW - S, '#e8b84a']].forEach(([x0, col], i) => {   // ひらひら しっぽ
+          g.fillStyle = col;
+          for (let k = 0; k < 11; k++) g.fillRect(x0 + Math.round(Math.sin(t * 6 + k * .7 + i) * 5) - 2, 10 * S + k * 4, 4, 4);
+        });
+      }
+      let flying = false;
+      function fly() {
+        const busy = document.querySelector('.modal:not(.hidden), .pose-view:not(.hidden)') || document.getElementById('splash') || document.hidden;
+        if (flying || busy) return later(15000);
+        flying = true; el.classList.remove('hidden');
+        const y = innerHeight * (.12 + Math.random() * .16), dur = 9500, t0 = performance.now(), W = innerWidth;
+        (function step(now) {
+          const k = (now - t0) / dur; if (k >= 1) { el.classList.add('hidden'); flying = false; return later(); }
+          draw(now / 1000);
+          const x = -CW + (W + CW) * k, yy = y + Math.sin(k * Math.PI * 3) * 18;
+          el.style.transform = `translate(${x}px, ${yy}px) rotate(${Math.sin(now / 500) * 8}deg)`;
+          requestAnimationFrame(step);
+        })(t0);
+      }
+      function later(ms) { setTimeout(fly, ms || 35000 + Math.random() * 40000); }
+      setTimeout(fly, 8000);
+      el.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        const bag = document.createElement('div'); bag.className = 'gift-drop';
+        bag.innerHTML = `<svg viewBox="0 0 8 11" width="24" height="33" shape-rendering="crispEdges"><rect x="0" y="0" width="8" height="11" fill="#e0414a"/><rect x="0" y="0" width="8" height="3" fill="#c8302f"/><rect x="3" y="3" width="2" height="2" fill="#e8b84a"/><rect x="2" y="6" width="4" height="1" fill="#fffaf0"/><rect x="2" y="8" width="4" height="1" fill="#fffaf0"/></svg>`;
+        const sx = e.clientX - 12, sy = e.clientY;
+        bag.style.left = sx + 'px'; bag.style.top = sy + 'px'; document.body.appendChild(bag);
+        const footer = document.querySelector('.tabs-wrap'), fy = footer && getComputedStyle(footer).position === 'fixed' ? footer.getBoundingClientRect().top : innerHeight;
+        const land = fy - 36, dist = Math.max(0, land - sy), t0 = performance.now(), dur = 500 + dist * 1.2, rot = (Math.random() - .5) * 50;
+        (function fall(now) {
+          const k = Math.min(1, (now - t0) / dur);
+          bag.style.transform = `translateY(${dist * k * k}px) rotate(${rot * k}deg)`;
+          if (k < 1) return requestAnimationFrame(fall);
+          bag.classList.add('open');
+          const msg = document.createElement('div'); msg.className = 'gift-msg';
+          msg.textContent = window.NY_AFTER ? 'あけましておめでとう！🎍' : 'よいお年を！🎍';
+          msg.style.left = Math.max(8, Math.min(innerWidth - 230, sx - 90)) + 'px'; msg.style.top = (land - 46) + 'px';
+          document.body.appendChild(msg);
+          setTimeout(() => { bag.remove(); msg.remove(); }, 2400);
+        })(t0);
+      });
+    })();
     /* ===== サブメニュー・ポップアップの ページ ===== */
-    function openAdmin() { closeSubMenu(); document.getElementById('adminModal').classList.remove('hidden'); }
+    function openAdmin() {
+      closeSubMenu();
+      let o = 'auto'; try { o = localStorage.getItem('miyagi_trip_season') || 'auto'; } catch (e) {}
+      const name = { xmas: 'クリスマス', newyear: 'お正月', '': 'なし' }[window.SEASON];
+      document.getElementById('seasonNow').textContent = (o === 'auto' ? '自動・' : '') + name;
+      document.querySelectorAll('.season-row button').forEach(b => b.classList.toggle('on', b.getAttribute('onclick').includes(`'${o}'`)));
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+    function setSeason(v) { try { localStorage.setItem('miyagi_trip_season', v); sessionStorage.removeItem('miyagi_trip_splash'); } catch (e) {} location.reload(); }
     function closeAdmin() { document.getElementById('adminModal').classList.add('hidden'); }
     (function () {   // ラプラスを 3かい タップ
       const pk = document.querySelector('.ticket-pk'); if (!pk) return;
@@ -5357,7 +5465,13 @@
       return Math.round((Date.UTC(...b.split('-').map((x, i) => i === 1 ? x - 1 : +x)) - Date.UTC(...a.split('-').map((x, i) => i === 1 ? x - 1 : +x))) / 86400000);
     }
     function renderXmas() {
-      const el = document.getElementById('xmasCd'); if (!el || !window.XMAS) return;
+      const el = document.getElementById('xmasCd'); if (!el) return;
+      if (window.NEWYEAR) {
+        const d = new Date(), left = Math.round((new Date(2027, 0, 1) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+        el.textContent = left > 0 ? `🎍 お正月まで あと ${left} 日` : '🎍 あけましておめでとうございます';
+        return;
+      }
+      if (!window.XMAS) return;
       const d = new Date(), left = Math.round((new Date(2026, 11, 25) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
       el.textContent = left > 0 ? `🎄 クリスマスまで あと ${left} 日` : '🎅 メリークリスマス！';
     }
