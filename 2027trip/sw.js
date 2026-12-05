@@ -1,8 +1,8 @@
 /* 宮城旅行のしおり：電波が悪くても ひらけるように スマホに ほぞんする */
-const VER = 'miyagi-v3';
+const VER = 'miyagi-v4';
 const CORE = [
   './', 'index.html', 'kids.html', 'game/', 'game/index.html',
-  'apple-touch-icon.png', 'favicon.png', 'apple-touch-icon-newyear.png', 'favicon-newyear.png', 'icon.svg',
+  'apple-touch-icon.png', 'favicon.png', 'apple-touch-icon-newyear.png', 'favicon-newyear.png', 'apple-touch-icon-normal.png', 'favicon-normal.png', 'icon.svg',
   'spot-img/lapras.jpg', 'spot-img/lapras-cut.png', 'spot-img/abe.jpg', 'spot-img/murakami.jpg',
   'spot-img/gyutan.jpg', 'spot-img/planetarium.jpg', 'spot-img/hotel.jpg', 'spot-img/strawberry.jpg',
 ];
