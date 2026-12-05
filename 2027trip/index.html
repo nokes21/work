@@ -4479,7 +4479,7 @@
       function later(ms) { setTimeout(fly, ms || 35000 + Math.random() * 40000); }
       setTimeout(fly, 8000);
       // タップで プレゼント
-      const MSG = ['メリークリスマス！', 'いい子にしてたね！', 'たのしい旅になりますように', 'ラプラスに会えるかな？', 'いちご いっぱい食べてね', '牛タン おいしいよ', '旅の 準備はOK？', 'みんなで いい思い出を！'];
+      const MSG = ['メリークリスマス！🎅'];
       const BOX = [['#e0414a', '#ffd34e'], ['#3a86c8', '#ffffff'], ['#2f9a5a', '#e0414a'], ['#9b63e0', '#ffd34e']];
       el.addEventListener('pointerdown', e => {
         e.preventDefault();
@@ -4498,7 +4498,7 @@
           // ひらく
           gift.classList.add('open');
           const msg = document.createElement('div'); msg.className = 'gift-msg';
-          msg.textContent = '🎁 ' + MSG[Math.floor(Math.random() * MSG.length)];
+          msg.textContent = MSG[Math.floor(Math.random() * MSG.length)];
           msg.style.left = Math.max(8, Math.min(innerWidth - 220, sx - 90)) + 'px'; msg.style.top = (land - 46) + 'px';
           document.body.appendChild(msg);
           setTimeout(() => { gift.remove(); msg.remove(); }, 2400);
