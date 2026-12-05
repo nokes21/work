@@ -3741,7 +3741,7 @@
         { size: SMALL, style: 'bun', H: '#3a2418', C: '#ffb37a', D: '#e0544a' },
         { size: CRAWL, style: 'short', H: '#2b2420', C: '#7cc46a', D: '#3a62a8' },
       ];
-      const PAL = { S: '#ffd9b8', E: '#2b2420', K: '#ff9aa8', L: '#e8a77c', B: '#5a3a2a', X: '#d8312f', Y: '#ffffff' };
+      const PAL = { S: '#ffd9b8', E: '#2b2420', K: '#ff9aa8', L: '#e8a77c', B: '#5a3a2a', X: '#d8312f', Y: '#ffffff', P: '#d9b382', O: '#9a7442', V: '#fffaf0', Q: '#e6ddd0' };
       const PX = 2, W = 12;
 
       function sprite(kid, frame) {
@@ -3764,20 +3764,28 @@
           for (let x = a + 1; x <= b; x++) rows[y0 - 2][x] = 'X';
           rows[y0 - 2][R] = 'X'; rows[y0 - 3][R] = 'Y';                           // さきっぽと ぽんぽん
         }
-        if (window.NEWYEAR) {                                                    // こうはくの はちまき
-          const y0 = rows.findIndex(r => r.filter(ch => ch !== '.').length >= 3), yb = y0 + 1;
-          const xs = rows[yb].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0), a = Math.min(...xs), b = Math.max(...xs);
-          for (let x = a; x <= b; x++) rows[yb][x] = 'Y';
-          rows[yb][Math.round((a + b) / 2) + 1] = 'X';                           // まんなかに あかい まる
-          if (a - 1 >= 0) rows[yb][a - 1] = 'Y';                                  // うしろの むすびめ
-          if (a - 2 >= 0 && rows[yb + 1]) rows[yb + 1][a - 2] = 'Y';
+        // お正月：ひつじ（2027年の 干支）の つの ＋ 晴れ着。NY_STYLE で えらべる（sheep / kimono / both）
+        const NYS = window.NY_STYLE || 'both';
+        if (window.NEWYEAR && NYS !== 'kimono') {
+          let y0 = rows.findIndex(r => r.filter(ch => ch !== '.').length >= 3);
+          const xs = rows[y0].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0), a = Math.min(...xs), b = Math.max(...xs);
+          rows.unshift('............'.split('')); y0++;
+          for (let x = a + 1; x <= b - 1; x++) rows[y0 - 1][x] = 'V';              // ふわふわの け（ぼうしみたいに）
+          for (let x = a; x <= b; x++) rows[y0][x] = (x - a) % 3 === 1 ? 'Q' : 'V';
+          const horn = (x, y, ch) => { if (x >= 0 && x <= 11 && rows[y]) rows[y][x] = ch; };
+          // くるっと まいた つの（りょうがわ）
+          horn(a - 1, y0, 'P'); horn(a - 2, y0 + 1, 'P'); horn(a - 2, y0 + 2, 'P'); horn(a - 1, y0 + 3, 'P'); horn(a - 1, y0 + 2, 'O');
+          horn(b + 1, y0, 'P'); horn(b + 2, y0 + 1, 'P'); horn(b + 2, y0 + 2, 'P'); horn(b + 1, y0 + 3, 'P'); horn(b + 1, y0 + 2, 'O');
         }
+        const kimono = window.NEWYEAR && NYS !== 'sheep', obiY = kimono ? rows.findIndex(r => r.includes('D')) : -1;
         const cv = document.createElement('canvas');
         cv.width = W; cv.height = rows.length;
         const g = cv.getContext('2d');
         rows.forEach((row, y) => row.forEach((ch, x) => {
           if (ch === '.') return;
           g.fillStyle = kid[ch] || PAL[ch] || '#000';
+          if (kimono && ch === 'C' && (x + y) % 3 === 0) g.fillStyle = '#fff3c4';  // 晴れ着の こばな
+          if (kimono && y === obiY && ch === 'D') g.fillStyle = '#e8b84a';          // きんの おび
           g.fillRect(x, y, 1, 1);
         }));
         return cv;
