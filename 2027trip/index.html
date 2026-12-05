@@ -10,6 +10,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="icon" href="favicon.png" type="image/png">
+  <script>
+    // 12/26 から アイコンを お正月版に（ホーム画面に 追加する ときの アイコン）
+    (function () {
+      if (new Date() < new Date(2026, 11, 26)) return;
+      document.querySelector('link[rel="apple-touch-icon"]').href = 'apple-touch-icon-newyear.png';
+      document.querySelector('link[rel="icon"]').href = 'favicon-newyear.png';
+      document.addEventListener('DOMContentLoaded', () => { const i = document.querySelector('.a2hs-icon'); if (i) i.src = 'apple-touch-icon-newyear.png'; });
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
