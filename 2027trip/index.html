@@ -1589,19 +1589,24 @@
     #guideBtn .menu-label { font-size: 8.5px; font-weight: 900; line-height: 1; margin-top: 1px; color: var(--ink); }
     .guide-card { max-width: 380px; }
     .guide-card h3 { margin-bottom: 10px; }
-    .guide-stage { display: flex; align-items: flex-end; gap: 10px; min-height: 210px; text-align: left; }
-    .guide-kid { flex: none; width: 48px; image-rendering: pixelated; margin-bottom: 4px; }
-    .guide-bubble { position: relative; flex: 1; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 12px 14px; font-size: 15px; line-height: 1.75; color: var(--ink); }
-    .guide-bubble::before { content: ""; position: absolute; left: -12px; bottom: 18px; border: 7px solid transparent; border-right: 11px solid var(--ink); }
-    .guide-bubble::after { content: ""; position: absolute; left: -7px; bottom: 19px; border: 6px solid transparent; border-right: 9px solid #fff; }
-    .guide-who { font-size: 11.5px; font-weight: 900; color: var(--stamp); margin-bottom: 2px; }
+    /* ふきだしは たかさ こてい。こどもは したに */
+    .guide-stage { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+    .guide-bubble { position: relative; width: 100%; box-sizing: border-box; height: 300px; overflow-y: auto; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.75; color: var(--ink); }
+    .guide-stage::before, .guide-stage::after { content: ""; position: relative; width: 0; height: 0; border-style: solid; border-color: transparent; }
+    /* しっぽ（したむき。こどもの うえ） */
+    .guide-stage::before { order: 2; margin: -1px 0 0 34px; border-width: 13px 10px 0; border-top-color: var(--ink); }
+    .guide-stage::after { order: 2; margin: -15px 0 0 37px; border-width: 9px 7px 0; border-top-color: #fff; }
+    .guide-kid { order: 3; flex: none; width: 48px; image-rendering: pixelated; margin: 4px 0 0 20px; }
+    .guide-stage { height: var(--gh, 380px); }                                   /* こどもの せの たかさが ちがっても おなじ たかさ */
+    .guide-stage::before { margin-bottom: 0; }
+    .guide-card h3 { white-space: nowrap; }
     .guide-bubble b { color: var(--stamp); }
     .guide-bubble .gk { display: inline-flex; align-items: center; gap: 3px; background: var(--ink); color: #fff; border-radius: 6px; padding: 0 7px; font-size: 13px; font-weight: 900; white-space: nowrap; }
     .guide-bubble ol { margin: 6px 0 0; padding-left: 20px; }
     .guide-bubble li { margin: 2px 0; }
     .guide-try { margin-top: 12px; }
     .guide-try:empty { display: none; }
-    .guide-try .btn { width: 100%; background: var(--sea); }
+    .guide-try .btn { width: 100%; height: 46px; background: var(--sea); }
     .guide-dots { display: flex; justify-content: center; gap: 6px; margin: 14px 0 10px; }
     .guide-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--paper-line); cursor: pointer; }
     .guide-dots button.on { background: var(--stamp); width: 22px; border-radius: 5px; }
@@ -2147,8 +2152,8 @@
       <div class="news-k">HOW TO USE</div>
       <h3 id="guideTitle">使い方ガイド</h3>
       <div class="guide-stage">
+        <div class="guide-bubble"><div id="guideText"></div></div>
         <canvas id="guideKid" class="guide-kid"></canvas>
-        <div class="guide-bubble"><div class="guide-who" id="guideWho"></div><div id="guideText"></div></div>
       </div>
       <div class="guide-try" id="guideTry"></div>
       <div class="guide-dots" id="guideDots"></div>
@@ -4724,10 +4729,10 @@
       { k: 6, t: '思い出', h: '<span class="gk">思い出</span> では、旅行の写真で<b>動画</b>が作れるよ。<ol><li>「<b>写真を追加</b>」で写真をえらぶ</li><li>写真にひとことを書く</li><li>「<b>動画を作る</b>」を押す</li></ol>できた動画は「<b>保存・送る</b>」でLINEなどに送れるよ。', go: 'memories' },
       { k: 0, t: 'みんなの投稿', h: '右下の黄色い <span class="gk">みんなの投稿</span> を押すと、<b>4家族みんな</b>で書きこめるよ。<br>行きたいところや、食べたいもの、ひとことを書いてね。<br>☺＋ を押すと<b>スタンプ</b>が押せるよ。<br>赤い数字は、<b>まだ見ていない投稿</b>の数だよ。', go: 'posts' },
       { k: 1, t: 'メニュー', h: '右上の <span class="gk">☰ メニュー</span> を押すと、ほかの機能が出るよ。<ol><li><b>お知らせ</b>：大事な連絡</li><li><b>メンバー</b>：みんなの自己紹介</li><li><b>しおりガチャ</b>：1時間に1回まわせる</li><li><b>割り勘メモ</b>：先に払ったお金の記録</li><li><b>子供用しおり・ゲーム</b></li></ol>', go: 'menu' },
-      { k: 2, t: 'こまったときは', h: '<b>電波が悪いとき</b>も、前に見た内容は見られるよ。<br><b>家族を選びまちがえた</b>ときは、上のチケットの<b>ラプラスの写真を3回</b>トンと押してね。<br>わからないことは、<b>あかり父</b>に聞いてね！<br>このガイドは、右上の <span class="gk">使い方</span> でいつでも見られるよ。' },
+      { k: 2, t: 'こまったときは', h: '<b>電波が悪いとき</b>も、前に見た内容は見られるよ。<br>わからないことは、<b>あかり父</b>に聞いてね！<br>このガイドは、右上の <span class="gk">使い方</span> でいつでも見られるよ。' },
     ];
     let guideAt = 0, guideTimer = null;
-    function openGuide(i) { guideAt = i || 0; renderGuide(); document.getElementById('guideModal').classList.remove('hidden'); }
+    function openGuide(i) { guideAt = i || 0; document.getElementById('guideModal').classList.remove('hidden'); renderGuide(); }
     function closeGuide() { document.getElementById('guideModal').classList.add('hidden'); clearInterval(guideTimer); }
     function guideGo(d) { const n = guideAt + d; if (n >= GUIDE.length) { closeGuide(); return; } guideAt = Math.max(0, n); renderGuide(); }
     function guideTry(go) {
@@ -4737,9 +4742,8 @@
     function renderGuide() {
       const g = GUIDE[guideAt];
       document.getElementById('guideTitle').textContent = g.t;
-      document.getElementById('guideWho').textContent = `${kidName(KID_IDS[g.k])}より`;
       document.getElementById('guideText').innerHTML = g.h;
-      document.getElementById('guideTry').innerHTML = g.go ? `<button class="btn" onclick="guideTry('${g.go}')">この画面を開いてみる</button>` : '';
+      document.getElementById('guideTry').innerHTML = g.go ? `<button class="btn" onclick="guideTry('${g.go}')">この画面を開いてみる</button>` : '<button class="btn" style="visibility:hidden" tabindex="-1" aria-hidden="true">-</button>';
       document.getElementById('guideDots').innerHTML = GUIDE.map((_, i) => `<button class="${i === guideAt ? 'on' : ''}" onclick="guideAt=${i};renderGuide()" aria-label="${i + 1}ページ"></button>`).join('');
       document.getElementById('guidePrev').disabled = guideAt === 0;
       document.getElementById('guideNext').textContent = guideAt === GUIDE.length - 1 ? 'とじる' : 'つぎへ ›';
@@ -4748,6 +4752,15 @@
       const draw = () => { const img = art.SPR[g.k][f++ % 2], S = 4; c.width = art.W * S; c.height = img.height * S; c.style.height = c.height + 'px';
         const cx = c.getContext('2d'); cx.imageSmoothingEnabled = false; cx.drawImage(img, 0, 0, c.width, c.height); };
       draw(); guideTimer = setInterval(draw, 450);
+      // ふきだしは いちばん ながい ページに あわせる（ページで たかさが かわらない）
+      const bub = document.querySelector('.guide-bubble');
+      if (!renderGuide._h) {
+        bub.style.height = 'auto'; let mx = 0;
+        GUIDE.forEach(x => { document.getElementById('guideText').innerHTML = x.h; mx = Math.max(mx, bub.offsetHeight); });
+        document.getElementById('guideText').innerHTML = g.h;
+        if (mx > 0) renderGuide._h = mx;
+      }
+      if (renderGuide._h) { bub.style.height = renderGuide._h + 'px'; document.querySelector('.guide-stage').style.setProperty('--gh', (renderGuide._h + 13 + 4 + 22 * 4) + 'px'); }
     }
     /* ===== サブメニュー・ポップアップの ページ ===== */
     function openAdmin() {
