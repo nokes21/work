@@ -1223,6 +1223,7 @@
     .fam-count { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); }
     .fam-art { width: 100%; height: 36px; image-rendering: pixelated; }
     html.xmas .fam-art { height: 44px; }
+    html.newyear .fam-art { height: 44px; }
     .fam-fix-note { margin: 14px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--ink-soft); }
     .fam-open-hint { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
     .fam-panel {
@@ -3040,7 +3041,7 @@
         const t = now / 1000, S = 3;
         document.querySelectorAll('.fam-art').forEach(c => {
           const ids = c.dataset.ids.split(','), dpr = window.devicePixelRatio || 1;
-          const cw = c.clientWidth, ch = window.XMAS ? 44 : 36, S2 = 2;
+          const cw = c.clientWidth, ch = window.NEWYEAR || window.XMAS ? 44 : 36, S2 = 2;
           if (c.width !== Math.round(cw * dpr)) { c.width = Math.round(cw * dpr); c.height = ch * dpr; }
           const g = c.getContext('2d');
           g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false; g.clearRect(0, 0, cw, ch);
@@ -3741,7 +3742,7 @@
         { size: SMALL, style: 'bun', H: '#3a2418', C: '#ffb37a', D: '#e0544a' },
         { size: CRAWL, style: 'short', H: '#2b2420', C: '#7cc46a', D: '#3a62a8' },
       ];
-      const PAL = { S: '#ffd9b8', E: '#2b2420', K: '#ff9aa8', L: '#e8a77c', B: '#5a3a2a', X: '#d8312f', Y: '#ffffff', P: '#d9b382', O: '#9a7442', V: '#fffaf0', Q: '#e6ddd0' };
+      const PAL = { S: '#ffd9b8', E: '#2b2420', K: '#ff9aa8', L: '#e8a77c', B: '#5a3a2a', X: '#d8312f', Y: '#ffffff', P: '#d9b382', O: '#9a7442', V: '#fffaf0', Q: '#e6ddd0', M: '#f28c28', G: '#4caf50' };
       const PX = 2, W = 12;
 
       function sprite(kid, frame) {
@@ -3765,8 +3766,18 @@
           rows[y0 - 2][R] = 'X'; rows[y0 - 3][R] = 'Y';                           // さきっぽと ぽんぽん
         }
         // お正月：ひつじ（2027年の 干支）の つの ＋ 晴れ着。NY_STYLE で えらべる（sheep / kimono / both）
-        const NYS = window.NY_STYLE || 'both';
-        if (window.NEWYEAR && NYS !== 'kimono') {
+        const NYS = window.NY_STYLE || 'mochi';
+        if (window.NEWYEAR && NYS === 'mochi') {                                  // あたまに かがみもち
+          let y0 = rows.findIndex(r => r.filter(ch => ch !== '.').length >= 3);
+          const xs = rows[y0].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0), a = Math.min(...xs), b = Math.max(...xs), m = Math.round((a + b) / 2);
+          for (let i = 0; i < 3; i++) rows.unshift('............'.split('')); y0 += 3;
+          const put = (x, y, ch) => { if (x >= 0 && x <= 11 && rows[y]) rows[y][x] = ch; };
+          put(m - 1, y0 - 3, 'M'); put(m, y0 - 3, 'M'); put(m + 1, y0 - 3, 'G');   // みかんと はっぱ
+          for (let x = m - 2; x <= m + 1; x++) put(x, y0 - 2, 'V');                 // うえの おもち
+          for (let x = m - 3; x <= m + 2; x++) put(x, y0 - 1, x === m - 3 || x === m + 2 ? 'Q' : 'V');   // したの おもち
+          for (let x = m - 3; x <= m + 2; x++) if (rows[y0][x] !== '.') rows[y0][x] = 'V'; else put(x, y0, 'V');   // あたまに のる
+        }
+        if (window.NEWYEAR && (NYS === 'sheep' || NYS === 'both')) {
           let y0 = rows.findIndex(r => r.filter(ch => ch !== '.').length >= 3);
           const xs = rows[y0].map((ch, x) => ch !== '.' ? x : -1).filter(x => x >= 0), a = Math.min(...xs), b = Math.max(...xs);
           rows.unshift('............'.split('')); y0++;
@@ -3777,7 +3788,7 @@
           horn(a - 1, y0, 'P'); horn(a - 2, y0 + 1, 'P'); horn(a - 2, y0 + 2, 'P'); horn(a - 1, y0 + 3, 'P'); horn(a - 1, y0 + 2, 'O');
           horn(b + 1, y0, 'P'); horn(b + 2, y0 + 1, 'P'); horn(b + 2, y0 + 2, 'P'); horn(b + 1, y0 + 3, 'P'); horn(b + 1, y0 + 2, 'O');
         }
-        const kimono = window.NEWYEAR && NYS !== 'sheep', obiY = kimono ? rows.findIndex(r => r.includes('D')) : -1;
+        const kimono = window.NEWYEAR && (NYS === 'kimono' || NYS === 'both'), obiY = kimono ? rows.findIndex(r => r.includes('D')) : -1;
         const cv = document.createElement('canvas');
         cv.width = W; cv.height = rows.length;
         const g = cv.getContext('2d');
