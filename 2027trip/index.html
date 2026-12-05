@@ -1545,6 +1545,13 @@
     html.xmas .xmas-cd { display: block; text-align: center; margin: -6px 18px 10px; font-size: 12px; font-weight: 900; color: #2f7a3a; letter-spacing: .04em; }
     .snow { position: fixed; inset: 0; z-index: 44; pointer-events: none; }
     @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+    .santa-fly { position: fixed; left: 0; top: 0; z-index: 46; image-rendering: pixelated; cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 2px 2px rgba(0,0,0,.2)); }
+    .gift-drop { position: fixed; z-index: 47; pointer-events: none; image-rendering: pixelated; }
+    .gift-drop.open svg { animation: gift-pop .5s ease-out forwards; }
+    @keyframes gift-pop { 30% { transform: scale(1.4); } 100% { transform: scale(0); opacity: 0; } }
+    .gift-msg { position: fixed; z-index: 47; pointer-events: none; background: #fff; border: 2px solid #d8312f; border-radius: 12px; padding: 4px 12px; font-size: 13px; font-weight: 900; color: #b3261e; white-space: nowrap; box-shadow: 0 4px 10px -4px rgba(0,0,0,.3); animation: gift-msg 2.4s ease-out forwards; }
+    @keyframes gift-msg { 0% { opacity: 0; transform: translateY(10px) scale(.8); } 12% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
     /* なんでもメモ */
     .note-auto { margin: -2px 0 10px; font-size: 12px; color: var(--ink-soft); }
     .note-auto:has(.note-saved.hidden) { display: none; }
@@ -4425,6 +4432,75 @@
         }
         requestAnimationFrame(tick);
       })();
+    })();
+
+    /* ===== サンタの そり（クリスマスまで）：タップで プレゼント ===== */
+    (function () {
+      if (!window.XMAS) return;
+      const PAL = { r: '#d8312f', w: '#ffffff', s: '#ffd9b8', e: '#2b2420', g: '#9a6a3a', k: '#2b2420', R: '#b3261e', y: '#e8b84a', b: '#8a5a32', a: '#5a3a22', n: '#ff3b3b' };
+      const SLEIGH = [
+        '..........rrr.........', '.........rrrrw........', '.........wwwww........', '.........sesss........',
+        '.........wwwww........', '..gg....rrwwwrr.......', '.gggg...rrrrrrr.......', 'gggggg..rrrkrrr.......',
+        'RRRRRRRRRRRRRRRRRR....', 'RRRRRRRRRRRRRRRRRRR...', '.RRRRRRRRRRRRRRRRR....', '..y............y......', '.yyyyyyyyyyyyyyyyyyy..',
+      ];
+      const DEER = [
+        ['.........a.a..', '.........aaa..', '........bbbb..', '........bebbn.', '.bbbbbbbbbb...', 'bbbbbbbbbb....', 'bbbbbbbbb.....', '.b.b...b.b....', 'b...b.b...b...'],
+        ['.........a.a..', '.........aaa..', '........bbbb..', '........bebbn.', '.bbbbbbbbbb...', 'bbbbbbbbbb....', 'bbbbbbbbb.....', '..bb...bb.....', '..b.b..b.b....'],
+      ];
+      const S = 3, SW = 22, DW = 14, GAP = 6, TOTAL = (SW + GAP + DW) * S, H = 13 * S;
+      const el = document.createElement('canvas'); el.className = 'santa-fly hidden'; el.width = TOTAL; el.height = H;
+      el.style.width = TOTAL + 'px'; el.style.height = H + 'px'; el.setAttribute('aria-label', 'サンタ');
+      document.body.appendChild(el);
+      const g = el.getContext('2d');
+      const px = (rows, ox, oy) => rows.forEach((r, y) => [...r].forEach((ch, x) => { if (ch !== '.') { g.fillStyle = PAL[ch]; g.fillRect(ox + x * S, oy + y * S, S, S); } }));
+      function draw(f) {
+        g.clearRect(0, 0, TOTAL, H);
+        px(SLEIGH, 0, 0);
+        g.strokeStyle = '#5a3a22'; g.lineWidth = 2; g.beginPath(); g.moveTo(18 * S, 7 * S); g.lineTo((SW + GAP + 2) * S, (4 + 4) * S + (f ? S : 0)); g.stroke();   // たづな
+        px(DEER[f], (SW + GAP) * S, 4 * S + (f ? S : 0));
+      }
+      let flying = false;
+      function fly() {
+        const busy = document.querySelector('.modal:not(.hidden), .pose-view:not(.hidden)') || document.getElementById('splash') || document.hidden;
+        if (flying || busy) return later(15000);
+        flying = true; el.classList.remove('hidden');
+        const y = innerHeight * (.14 + Math.random() * .18), dur = 7500, t0 = performance.now(), W = innerWidth;
+        (function step(now) {
+          const k = (now - t0) / dur; if (k >= 1) { el.classList.add('hidden'); flying = false; return later(); }
+          draw(Math.floor(now / 180) % 2);
+          const x = -TOTAL + (W + TOTAL) * k, yy = y + Math.sin(k * Math.PI * 4) * 10;
+          el.style.transform = `translate(${x}px, ${yy}px)`; el._x = x; el._y = yy;
+          requestAnimationFrame(step);
+        })(t0);
+      }
+      function later(ms) { setTimeout(fly, ms || 35000 + Math.random() * 40000); }
+      setTimeout(fly, 8000);
+      // タップで プレゼント
+      const MSG = ['メリークリスマス！', 'いい子にしてたね！', 'たのしい旅になりますように', 'ラプラスに会えるかな？', 'いちご いっぱい食べてね', '牛タン おいしいよ', '旅の 準備はOK？', 'みんなで いい思い出を！'];
+      const BOX = [['#e0414a', '#ffd34e'], ['#3a86c8', '#ffffff'], ['#2f9a5a', '#e0414a'], ['#9b63e0', '#ffd34e']];
+      el.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        const [c1, c2] = BOX[Math.floor(Math.random() * BOX.length)];
+        const gift = document.createElement('div'); gift.className = 'gift-drop';
+        gift.innerHTML = `<svg viewBox="0 0 9 9" width="27" height="27" shape-rendering="crispEdges"><rect x="0" y="2" width="9" height="7" fill="${c1}"/><rect x="0" y="2" width="9" height="2" fill="${c1}" opacity=".8"/><rect x="4" y="2" width="1" height="7" fill="${c2}"/><rect x="0" y="3" width="9" height="1" fill="${c2}"/><rect x="2" y="0" width="2" height="2" fill="${c2}"/><rect x="5" y="0" width="2" height="2" fill="${c2}"/></svg>`;
+        const sx = e.clientX - 13, sy = e.clientY;
+        gift.style.left = sx + 'px'; gift.style.top = sy + 'px';
+        document.body.appendChild(gift);
+        const footer = document.querySelector('.tabs-wrap'), fy = footer && getComputedStyle(footer).position === 'fixed' ? footer.getBoundingClientRect().top : innerHeight;
+        const land = fy - 30, dist = Math.max(0, land - sy), t0 = performance.now(), dur = 500 + dist * 1.2, rot = (Math.random() - .5) * 60;
+        (function fall(now) {
+          const k = Math.min(1, (now - t0) / dur);
+          gift.style.transform = `translateY(${dist * k * k}px) rotate(${rot * k}deg)`;
+          if (k < 1) return requestAnimationFrame(fall);
+          // ひらく
+          gift.classList.add('open');
+          const msg = document.createElement('div'); msg.className = 'gift-msg';
+          msg.textContent = '🎁 ' + MSG[Math.floor(Math.random() * MSG.length)];
+          msg.style.left = Math.max(8, Math.min(innerWidth - 220, sx - 90)) + 'px'; msg.style.top = (land - 46) + 'px';
+          document.body.appendChild(msg);
+          setTimeout(() => { gift.remove(); msg.remove(); }, 2400);
+        })(t0);
+      });
     })();
     /* ===== サブメニュー・ポップアップの ページ ===== */
     function openAdmin() { closeSubMenu(); document.getElementById('adminModal').classList.remove('hidden'); }
