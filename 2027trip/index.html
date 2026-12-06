@@ -4753,6 +4753,21 @@
     function openGuide(i) { guideAt = i || 0; document.getElementById('guideModal').classList.remove('hidden'); renderGuide(); }
     function closeGuide() { document.getElementById('guideModal').classList.add('hidden'); clearInterval(guideTimer); }
     function guideGo(d) { const n = guideAt + d; if (n >= GUIDE.length) { closeGuide(); return; } guideAt = Math.max(0, n); renderGuide(); }
+    // よこに フリックで まえ・つぎ
+    (function () {
+      let x0 = null, y0 = 0;
+      const box = () => document.querySelector('#guideModal .modal-card');
+      document.addEventListener('touchstart', e => {
+        const b = box(); if (!b || !b.contains(e.target) || document.getElementById('guideModal').classList.contains('hidden')) { x0 = null; return; }
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', e => {
+        if (x0 == null) return;
+        const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // よこに しっかり うごかした ときだけ
+        if (dx < 0) { if (guideAt < GUIDE.length - 1) guideGo(1); } else guideGo(-1);
+      });
+    })();
     function guideTry(go) {
       closeGuide();
       if (go === 'posts') openPosts(); else if (go === 'menu') openSubMenu(); else switchTab(go);
