@@ -1618,6 +1618,11 @@
     .guide-try { margin-top: 6px; }
     .guide-try:empty { display: none; }
     .guide-try .btn { width: 100%; height: 42px; padding: 0; background: var(--sea); }
+    .guide-stage.gs-next { animation: g-next .32s cubic-bezier(.2,.8,.3,1); }
+    .guide-stage.gs-prev { animation: g-prev .32s cubic-bezier(.2,.8,.3,1); }
+    @keyframes g-next { from { transform: translateX(60%) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes g-prev { from { transform: translateX(-60%) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+    .guide-card .modal-scroll { overflow-x: hidden; }
     .guide-dots { display: flex; justify-content: center; gap: 6px; margin: 10px 0 8px; }
     .guide-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--paper-line); cursor: pointer; }
     .guide-dots button.on { background: var(--stamp); width: 22px; border-radius: 5px; }
@@ -4752,7 +4757,7 @@
     let guideAt = 0, guideTimer = null;
     function openGuide(i) { guideAt = i || 0; document.getElementById('guideModal').classList.remove('hidden'); renderGuide(); }
     function closeGuide() { document.getElementById('guideModal').classList.add('hidden'); clearInterval(guideTimer); }
-    function guideGo(d) { const n = guideAt + d; if (n >= GUIDE.length) { closeGuide(); return; } guideAt = Math.max(0, n); renderGuide(); }
+    function guideGo(d) { const n = guideAt + d; if (n >= GUIDE.length) { closeGuide(); return; } if (n < 0) return; guideAt = n; renderGuide(d); }
     // よこに フリックで まえ・つぎ
     (function () {
       let x0 = null, y0 = 0;
@@ -4772,14 +4777,18 @@
       closeGuide();
       if (go === 'posts') openPosts(); else if (go === 'menu') openSubMenu(); else switchTab(go);
     }
-    function renderGuide() {
+    function renderGuide(dir) {
       const g = GUIDE[guideAt];
+      if (dir) {                                                                // ページが めくれる
+        const st = document.querySelector('.guide-stage');
+        st.classList.remove('gs-next', 'gs-prev'); void st.offsetWidth; st.classList.add(dir > 0 ? 'gs-next' : 'gs-prev');
+      }
       document.getElementById('guideTitle').textContent = g.t;
       const gt = document.getElementById('guideText');
       if (!gt.children.length) gt.innerHTML = GUIDE.map(x => `<div class="gpage">${guideHtml(x)}</div>`).join('');   // ぜんぶ かさねて いちばん ながい ページに あわせる
       [...gt.children].forEach((d, i) => d.classList.toggle('on', i === guideAt));
       document.getElementById('guideTry').innerHTML = g.go ? `<button class="btn" onclick="guideTry('${g.go}')">この画面を開いてみる</button>` : '<button class="btn" style="visibility:hidden" tabindex="-1" aria-hidden="true">-</button>';
-      document.getElementById('guideDots').innerHTML = GUIDE.map((_, i) => `<button class="${i === guideAt ? 'on' : ''}" onclick="guideAt=${i};renderGuide()" aria-label="${i + 1}ページ"></button>`).join('');
+      document.getElementById('guideDots').innerHTML = GUIDE.map((_, i) => `<button class="${i === guideAt ? 'on' : ''}" onclick="const d=${i}-guideAt; guideAt=${i}; renderGuide(Math.sign(d))" aria-label="${i + 1}ページ"></button>`).join('');
       document.getElementById('guidePrev').disabled = guideAt === 0;
       document.getElementById('guideNext').textContent = guideAt === GUIDE.length - 1 ? 'とじる' : 'つぎへ ›';
       const c = document.getElementById('guideKid'), art = window.KID_ART; if (!art) return;
