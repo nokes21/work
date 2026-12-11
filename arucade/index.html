@@ -14,8 +14,10 @@
    LAYOUT: 上に通り、下に移動パネル、会話ウィンドウは画面下 */
 :root{color-scheme:light;--wood:#f39a55;--wood2:#f0d6b2;--cream:#fffaf1;--ink:#4a3426;--acc:#f0784a;--gold:#f2b53e;--sky:#e8f4fb;--line:#f0d6b2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:linear-gradient(180deg,#e6f3fb 0,#fff6e8 260px) #fff6e8;color:var(--ink);font:16px/1.6 'DotGothic16',monospace;overflow-x:clip}
+body{margin:0;background:#fff6e8;color:var(--ink);font:16px/1.6 'DotGothic16',monospace;overflow-x:clip}
 #app{max-width:460px;margin:0 auto;padding:10px 12px 250px}
+body.tab-street #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.stage{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:5;background:#fff6e8;margin:-10px -12px 0;padding:10px 12px 8px;box-shadow:0 6px 8px -6px rgba(160,110,60,.25)}
 .appbar{position:sticky;top:0;z-index:26;background:rgba(255,253,248,.96);border-bottom:2px solid var(--line);box-shadow:0 2px 8px rgba(160,110,60,.12);padding-top:env(safe-area-inset-top)}
 .appbar .in{max-width:460px;margin:0 auto;height:52px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:0 8px 0 12px}
 .logo{margin:0;font-size:17px;font-weight:400;line-height:1;white-space:nowrap;color:var(--acc);letter-spacing:1px;text-shadow:0 2px 0 #ffe0c4}
@@ -217,6 +219,7 @@ button.adv:disabled{background:#8a9aaa}
 </div></header>
 <div id="app">
   <section class="tab" id="tab-street">
+  <div class="stage">
   <div class="status">
     <h1 id="hName">ひだまり商店街</h1>
     <div class="stats">
@@ -228,6 +231,7 @@ button.adv:disabled{background:#8a9aaa}
   <div id="visitBar" hidden><span id="visitText"></span><button id="homeBtn">自分の通りに戻る</button></div>
   <div id="wrap"><div id="inner"><canvas id="street"></canvas><div class="gname" id="gname">ひだまり</div><div class="kdname" id="kdname">小町堂</div></div></div>
   <canvas id="map" hidden aria-label="商店街を上から見た図"></canvas>
+  </div>
   <div class="tools"><p class="hint" id="hintText">← 通りは横にスクロールできます → ・ 空き地やお店、こまちをタップ</p><button id="viewBtn">上から見る</button></div>
   <section class="panel">
     <div class="btns">
