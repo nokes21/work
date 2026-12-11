@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
 <title>アルケード デモ版</title>
 <meta name="claude:search" content="アルケードは、移動した距離でコインを集め、さびれたドット絵の商店街を復興させる街づくりゲームのデモ版。看板娘のこまちがチュートリアルや雑談でサポートする。位置情報ゲーム、放置系、街づくりシミュレーション。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
@@ -252,7 +253,7 @@ body:not(.dev) .dev{display:none!important}
 .kpt td:first-child{white-space:nowrap;width:1%;background:#ffe9d2;color:#8a4a2a}
 #tripFab{position:fixed;right:max(12px,calc(50% - 218px));bottom:calc(160px + env(safe-area-inset-bottom));z-index:24;width:74px;height:74px;min-height:0;border-radius:50%;border:3px solid #fff;outline:2px solid #c0502a;background:linear-gradient(135deg,#f6a560,#e8643a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;box-shadow:0 6px 14px rgba(160,70,30,.4);line-height:1.1}
 #tripFab[hidden]{display:none}
-body.tab-street #tripFab{bottom:calc(92px + env(safe-area-inset-bottom))}
+body.tab-street #tripFab{bottom:calc(var(--stH,170px) + 74px + env(safe-area-inset-bottom))}
 #tripFab canvas{width:22px;height:22px;image-rendering:pixelated}
 #tripFab span{font-size:15px}#tripFab small{font-size:10px;opacity:.95}
 #tripFab.go{background:linear-gradient(135deg,#5cc08a,#2f8f5a);outline-color:#1f6a40;animation:fabp 1.6s ease-in-out infinite}
@@ -267,7 +268,7 @@ body.tab-street .stage{position:static;box-shadow:none}
 .sbtns button{min-height:40px;font-size:13px;padding:2px 6px;line-height:1.25;box-shadow:0 2px 0 var(--ink)}
 #rateBtn{background:var(--acc);color:#fff}
 .sbtns .adv small{font-size:10px}
-.view{position:relative;margin-top:8px}
+.view{position:relative;margin-top:0}#tab-street .status{margin-top:8px}
 .view #wrap{margin-top:0}
 .ovb{position:absolute;top:8px;right:8px;z-index:3;min-height:36px;font-size:13px;padding:2px 10px;background:rgba(255,255,255,.92);box-shadow:0 2px 0 var(--ink)}
 .ovh{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:3;margin:0;font-size:11px;color:#fff;background:rgba(40,30,20,.55);border-radius:999px;padding:2px 10px;white-space:nowrap;pointer-events:none}
@@ -283,6 +284,13 @@ body.tab-street .stage{position:static;box-shadow:none}
 <div id="app">
   <section class="tab" id="tab-street">
   <div class="stage">
+  <div id="visitBar" hidden><span id="visitText"></span><button id="homeBtn">自分の通りに戻る</button></div>
+  <div class="view">
+  <div id="wrap"><div id="inner"><canvas id="street"></canvas><div class="gname" id="gname">ひだまり</div><div class="kdname" id="kdname">小町堂</div></div></div>
+  <div id="mapWrap" hidden><canvas id="map" aria-label="商店街を上から見た図"></canvas></div>
+  <button id="viewBtn" class="ovb">上から見る</button>
+  <p class="ovh" id="hintText">← 横にスクロール → ・ お店や空き地をタップ</p>
+  </div>
   <div class="status">
     <div class="srow"><h1 id="hName">ひだまり商店街</h1>
     <div class="stats">
@@ -292,13 +300,6 @@ body.tab-street .stage{position:static;box-shadow:none}
     <div class="rankbar" id="rankBox"></div>
     <span class="stat boost" id="sBoost" hidden></span>
     <div class="sbtns"><button id="rateBtn">商店街の評価</button><button id="adBoost" class="adv"></button></div>
-  </div>
-  <div id="visitBar" hidden><span id="visitText"></span><button id="homeBtn">自分の通りに戻る</button></div>
-  <div class="view">
-  <div id="wrap"><div id="inner"><canvas id="street"></canvas><div class="gname" id="gname">ひだまり</div><div class="kdname" id="kdname">小町堂</div></div></div>
-  <div id="mapWrap" hidden><canvas id="map" aria-label="商店街を上から見た図"></canvas></div>
-  <button id="viewBtn" class="ovb">上から見る</button>
-  <p class="ovh" id="hintText">← 横にスクロール → ・ お店や空き地をタップ</p>
   </div>
   </div>
   </section>
@@ -446,7 +447,7 @@ function applyS(){cv.style.width=W*S+'px';cv.style.height=H*S+'px';$('inner').st
  kdn.style.left=(KDX+7)*S+'px';kdn.style.width=26*S+'px';kdn.style.top=(52+4)*S+'px';kdn.style.height=8*S+'px';kdn.style.lineHeight=8*S+'px';kdn.style.fontSize=Math.round(5*S)+'px'}
 /* 商店街の景色を、画面の下（フッター）まで目いっぱい使う */
 let mapReady=false;
-function fitStreet(){const w=$('wrap');if(!w||document.getElementById('tab-street').hidden)return;const top=document.querySelector('.view').getBoundingClientRect().top+scrollY,foot=document.querySelector('.foot').offsetHeight,avail=innerHeight-top-foot-10,ns=Math.max(2.4,Math.min(7,avail/H));
+function fitStreet(){const w=$('wrap');if(!w||document.getElementById('tab-street').hidden)return;const top=document.querySelector('.view').getBoundingClientRect().top+scrollY,foot=document.querySelector('.foot').offsetHeight,stEl=document.querySelector('#tab-street .status'),stH=stEl&&stEl.offsetParent?stEl.offsetHeight+8:0,avail=(document.body.style.setProperty('--stH',stH+'px'),innerHeight-top-foot-stH-10),ns=Math.max(2.4,Math.min(7,avail/H));
  if(mapReady){const m=$('map'),mh=Math.max(200,Math.floor(avail));m.style.height=mh+'px';m.style.width=Math.round(mh*MW/MH)+'px'}
  if(Math.abs(ns-S)<.01)return;const fr=w.scrollLeft/(W*S);S=ns;applyS();w.scrollLeft=fr*W*S}
 applyS();addEventListener('resize',fitStreet);
