@@ -82,7 +82,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sel label{font-size:13px;display:flex;flex-direction:column;gap:2px}
 select{font:inherit;min-height:44px;border:3px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);padding:4px 6px}
 #sbox h3{margin:14px 0 4px;font-size:16px;font-weight:400;color:#8a4a2a}
-.lvnote{min-height:3em;line-height:1.5}.lvmsg{box-sizing:border-box;min-height:62px;display:flex;align-items:center;line-height:1.45}.lvmsg.idle{background:#f6ecd9;border-color:#e6d2b0;color:#8a7360}.msg{background:#fff3c4;border:2px solid var(--gold);border-radius:6px;padding:8px 10px;font-size:14px;margin:0 0 8px}
+.row.bye .t small{color:#8a7360}button.ghost{background:#fff;color:#a0523a;border-color:#c98a74;box-shadow:none}.lvnote{min-height:3em;line-height:1.5}.lvmsg{box-sizing:border-box;min-height:62px;display:flex;align-items:center;line-height:1.45}.lvmsg.idle{background:#f6ecd9;border-color:#e6d2b0;color:#8a7360}.msg{background:#fff3c4;border:2px solid var(--gold);border-radius:6px;padding:8px 10px;font-size:14px;margin:0 0 8px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hd h2,.hd h3{margin-bottom:6px}
 .gbtn{flex:none;width:44px;height:44px;min-height:44px;padding:0;background:#fff var(--book) center/26px no-repeat;image-rendering:pixelated;box-shadow:0 2px 0 var(--ink);border-width:2px}
@@ -1031,8 +1031,15 @@ function shopSheet(i,msg,edit){const s=st.lots[i],t=T[s.k],kp=s.kp,bn=st.bonds.f
  openSheet(head+'<div class="shartw"></div><div class="shtype"><span data-icon="'+s.k+'"></span><span class="tn">'+t.n+'</span><span class="lvb">お店 <b>Lv.'+s.lv+'</b><i>/3</i></span></div>'+(msg?'<p class="msg">'+msg+'</p>':'')+
  '<div class="kphero"><span data-face="0"></span><div class="kpi"><span class="lvb kl">店主 <b>Lv.'+kp.lv+'</b><i>/10</i></span>'+kpHTML(kp)+'</div></div>'+(bn.length?'<p class="note" style="margin:0 0 6px">仲良し：'+bn.join('、')+'（売上+'+bn.length*5+'%）</p>':'')+
  '<div class="row"><div class="t">場所：'+(i+1)+'番<small>コインを使って、ほかの場所へ移動できます</small></div><button data-a="mvSheet" data-i="'+i+'">場所を移動</button></div>'+'<div class="row"><div class="t">いまの売上 <b>+'+shopInc(s)+'</b> コイン／分<small>看板メニュー：'+signature(s)+'</small></div><button class="lvup" data-a="lvSheet" data-i="'+i+'">▲ Lv UP</button></div>'+
- '<h3>お店の特徴</h3><div class="rbox feat">'+featHTML(s)+'</div><h3>お店の評判</h3><div class="rbox"><div class="rtop"><b>'+rating(s).toFixed(1)+'</b><div>'+rStars(rating(s))+'<small>'+rLabel(rating(s))+'</small></div></div>'+reviews(s,3,true).map(v=>'<div class="rvw"><small>'+v.who+'　'+'★'.repeat(v.sc)+'<u>'+'★'.repeat(5-v.sc)+'</u></small>「'+v.t+'」</div>').join('')+'<p class="note" style="margin:6px 0 0">評判は、店主の腕前★・接客★・お店Lv.・店主Lv.・仲良しの数で上がります。口コミは毎日入れかわります。</p></div>');
+ '<h3>お店の特徴</h3><div class="rbox feat">'+featHTML(s)+'</div><h3>お店の評判</h3><div class="rbox"><div class="rtop"><b>'+rating(s).toFixed(1)+'</b><div>'+rStars(rating(s))+'<small>'+rLabel(rating(s))+'</small></div></div>'+reviews(s,3,true).map(v=>'<div class="rvw"><small>'+v.who+'　'+'★'.repeat(v.sc)+'<u>'+'★'.repeat(5-v.sc)+'</u></small>「'+v.t+'」</div>').join('')+'<p class="note" style="margin:6px 0 0">評判は、店主の腕前★・接客★・お店Lv.・店主Lv.・仲良しの数で上がります。口コミは毎日入れかわります。</p></div>'+
+ '<h3>お店をたたむ</h3><div class="row bye"><div class="t">'+kp.name+'さんとお別れします<small>お店はなくなり、空き地になります。お店の道具を引き取ってもらえます（+'+byeBack(s)+' コイン）</small></div><button class="ghost" data-a="byeSheet" data-i="'+i+'">お別れ…</button></div>');
  sbox.querySelector('.shartw').append(shopArt(s));fillIcons();fillFaces([kp]);const f=sbox.querySelector('.kphero canvas');if(f)f.classList.add('big');if(edit){const n=$('shopNameIn');n.focus();n.select()}}
+/* お店をたたむ（店主さんとお別れ） */
+const byeBack=s=>Math.round(T[s.k].cost*(1+(s.lv-1)*1.2)*.3);
+const BYE=['いままでありがとうございました。この通りでお店ができて、楽しかったです！','お世話になりました。今度はお客さんとして、遊びに来ますね！','ここで過ごした毎日は宝物です。商店街、もっとにぎやかにしてくださいね！','さみしいけど、新しいことに挑戦してみます。みなさんによろしく！','長いあいだ、ごひいきにしてもらって…。本当にありがとうございました！'];
+function byeSheet(i){const s=st.lots[i],kp=s.kp;openSheet(HD('お店をたたむ','shop')+'<div class="kphero"><span data-face="0"></span><div class="kpi"><div class="t"><b>'+esc(shopName(s))+'</b><small>'+(i+1)+'番・'+T[s.k].n+'・お店Lv.'+s.lv+'・店主 '+kp.name+' Lv.'+kp.lv+'</small></div></div></div>'+
+ '<p class="msg">本当にお店をたたみますか？<br>'+kp.name+'さんとはお別れになり、お店Lv.と店主Lv.は元に戻せません。</p><p class="note" style="margin:0 0 10px">'+(i+1)+'番は空き地になり、また新しいお店を建てられます。お店の道具を引き取ってもらえるので、<b>'+byeBack(s)+' コイン</b>が戻ってきます。</p>'+
+ '<button class="main" style="width:100%" data-a="bye" data-i="'+i+'">お店をたたむ（+'+byeBack(s)+' コイン）</button><button class="close" data-a="byeNo" data-i="'+i+'" style="margin-top:8px">やめておく</button>',true);fillFaces([kp])}
 /* お店詳細のドット絵（通りと同じ描き方で、1軒だけ） */
 function shopArt(s){const c=document.createElement('canvas');c.width=120;c.height=108;const x=c.getContext('2d'),old=cx;x.imageSmoothingEnabled=false;x.setTransform(2,0,0,2,0,0);
  x.fillStyle='#bfe6f7';x.fillRect(0,0,60,54);x.fillStyle='#e9f6fc';x.fillRect(4,6,12,3);x.fillRect(40,10,14,3);x.fillStyle='#d8c39a';x.fillRect(0,46,60,8);x.fillStyle='#c4ab7e';for(let i=0;i<60;i+=6)x.fillRect(i,49,3,1);
@@ -1123,6 +1130,10 @@ sbox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  if(a==='shopEdit'){shopSheet(+b.dataset.i,null,true);return}
  if(a==='lvSheet'){lvSheet(+b.dataset.i);return}
  if(a==='mvSheet'){mvSheet(+b.dataset.i);return}
+ if(a==='byeSheet'){byeSheet(+b.dataset.i);return}
+ if(a==='byeNo'){shopSheet(+b.dataset.i);return}
+ if(a==='bye'){const i=+b.dataset.i,s=st.lots[i];if(!s)return;const kp=s.kp,sn=shopName(s),back=byeBack(s);st.lots[i]=null;st.bonds=st.bonds.filter(x=>!x.includes(kp.name));st.coins+=back;closeSheet();hud();save();renderShops();syncPeople();float(GATE+i*LOT+6,'+'+back);
+  say([{t:pick(BYE),kp,sn},'さみしくなりますね…。'+kp.name+'さん、おつかれさまでした！',(i+1)+'番は空き地になりました。お店の道具を引き取ってもらって、'+back+' コインが戻ってきましたよ。また新しいお店を建てましょう！']);return}
  if(a==='mv'){const i=+b.dataset.i,j=+b.dataset.j;if(st.coins<MOVEFEE||i===j||!st.lots[i])return;st.coins-=MOVEFEE;const t=st.lots[j];st.lots[j]=st.lots[i];st.lots[i]=t;hud();save();renderShops();syncPeople();float(GATE+j*LOT+6,'移動！');shopSheet(j,'お店を'+(j+1)+'番に移動しました。'+(t?esc(shopName(t))+'は'+(i+1)+'番になりました。':''));return}
  if(a==='shopName'){const i=+b.dataset.i,v=clean($('shopNameIn').value).slice(0,10);if(!v)return;st.lots[i].nm=v;save();shopSheet(i,'お店の名前を「'+v+'」にしました。');return}
  if(a==='build'){candSheet(+b.dataset.i,b.dataset.k,0);return}
