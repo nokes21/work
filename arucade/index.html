@@ -420,7 +420,7 @@ function person(h,t,p,style,skirt,o){o=o||{};const sk='#f2c29b',sd='#dca07c',ink
   if(o.glasses){const g='#4a3a30';R(g,4,5,6,1);R(g,4,6,1,1);R(g,9,6,1,1);R(g,6,6,2,1)}
   R(sk,6,10,2,1);
   R(t,3,11,8,6);R(shade(t,.8),9,11,2,6);R(t,2,11,1,5);R(t,11,11,1,5);R(sk,2,16,1,1);R(sk,11,16,1,1);
-  if(o.sec){R('#ffffff',6,11,2,2);R('#a0703a',10,12,3,5);R('#f5f0e0',10,13,3,3)}
+  if(o.sec){R('#ffffff',5,11,1,3);R('#ffffff',8,11,1,3);R('#f7f2e8',6,11,2,2);R('#a0703a',10,12,3,5);R('#f5f0e0',10,13,3,3)}
   if(o.apron){R('#f3ead2',4,13,6,4);R('#f3ead2',5,11,1,2);R('#f3ead2',8,11,1,2);R('#d8cba8',6,15,2,1)}
   const sh='#3a2a22';
   if(skirt){R(p,3,17,8,3);R(shade(p,.8),3,19,8,1);if(step){R(sk,5,20,2,2);R(sk,7,20,2,2);R(sh,5,22,2,2);R(sh,7,22,2,2)}else{R(sk,4,20,2,2);R(sk,8,20,2,2);R(sh,4,22,2,2);R(sh,8,22,2,2)}}
@@ -432,17 +432,14 @@ const KOMACHI={sec:true,name:'こまち',age:20,sex:'f',look:{hair:2,style:'pony
 /* こまちの顔（64×64・元気でかわいい系） */
 function komaFace(open,oops){const c=mkc(64,64),x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},
  E=(col,cx,cy,rx,ry,y0,y1)=>{x.fillStyle=col;for(let y=Math.ceil(cy-ry);y<=cy+ry;y++){if(y0!=null&&(y<y0||y>y1))continue;const d=1-((y+.5-cy)/ry)**2;if(d<0)continue;const w=rx*Math.sqrt(d);x.fillRect(Math.round(cx-w),y,Math.round(cx+w)-Math.round(cx-w),1)}};
- const H='#9a5a2e',Hl='#c27e46',Hh='#e0a46a',Hd='#6a3a1c',sk='#ffe4cf',sd='#f5c6a8',ink='#3a2219',rib='#e8453c',ribd='#b83028';
+ const H='#26222c',Hl='#3e3a4a',Hh='#6e6c84',Hd='#141117',sk='#ffe4cf',sd='#f5c6a8',ink='#3a2219',rib='#e8453c',ribd='#b83028';
  // ポニーテール（頭のうしろ・ぴょこんと跳ねる）
  for(let t=0;t<=26;t++){const cx=52+5*Math.sin(t/26*Math.PI*.8),w=Math.max(1.5,6-t/6);x.fillStyle=H;x.fillRect(Math.round(cx-w),14+t,Math.round(2*w),1);x.fillStyle=Hd;x.fillRect(Math.round(cx+w)-1,14+t,1,1);if(t>3&&t<20){x.fillStyle=Hl;x.fillRect(Math.round(cx-w/3),14+t,1,1)}}
  R(H,55,40,3,2);R(H,57,42,2,1);
- // 服：オレンジのカーディガン、白い丸襟、赤いリボン
- E('#f08a4b',32,70,23,16);E('#d0703a',32,72,23,9,62,64);
+ // 服：商店街の法被（はっぴ）。青地に白い襟
+ E('#2f6a9a',32,70,23,16);E('#245580',32,72,23,9,62,64);
  R(sk,28,46,8,7);R(sd,28,46,8,2);
- E('#ffffff',27,55,6,3.5);E('#ffffff',37,55,6,3.5);R('#ffffff',28,55,8,9);R('#e8e0d8',31,58,2,6);
- R(rib,28,55,3,4);R(rib,33,55,3,4);R(ribd,31,56,2,2);
- // 名札
- R('#ffffff',40,59,7,5);R('#2f6f8f',40,59,7,1);R('#c9d3de',41,61,5,1);
+ for(let k=0;k<12;k++){const y=52+k,lx=Math.round(23+k*.7),rx=Math.round(41-k*.7);R('#f7f2e8',lx+3,y,rx-lx-3,1);R('#ffffff',lx,y,3,1);R('#ffffff',rx-3,y,3,1);if(k%3===1){R('#2f6a9a',lx+1,y,1,1);R('#2f6a9a',rx-2,y,1,1)}}
  // 頭（髪のかたち）
  E(H,32,28,21,20);R(H,11,28,42,12);
  // 顔（丸くて大きめ）
@@ -473,10 +470,10 @@ function komaFace(open,oops){const c=mkc(64,64),x=c.getContext('2d'),R=(col,a,b,
  }else{
   // 目（まるくて大きい）
   for(const ex of[19,38]){
-   E(ink,ex+3.5,36.5,3.6,4.6);
-   E('#6a3a22',ex+3.5,38,2.6,3,37,41);
-   R('#ffffff',ex+1,33,3,3);R('#ffffff',ex+5,39,1,1);
-   ex===19?R(ink,ex-1,33,1,1):R(ink,ex+7,33,1,1)}
+   E(ink,ex+3.5,37,2.6,3.4);
+   E('#5a3a2a',ex+3.5,38.5,1.8,1.8,38,40);
+   R('#ffffff',ex+2,35,2,2);
+   ex===19?R(ink,ex,34,1,1):R(ink,ex+6,34,1,1)}
   // 口（にっこり）
   if(open){E('#9a3a32',32,43,3.5,2.6,42,46);R('#f08a80',30,45,4,1);R('#ffffff',30,42,4,1)}
   else{R('#9a3a32',29,43,1,1);R('#9a3a32',30,44,4,1);R('#9a3a32',34,43,1,1)}
@@ -615,7 +612,7 @@ const FN=[['ユイ','メイ','ヒナ','リナ','カエデ','ミク','サクラ',
 const HAIRC=['#2b1d14','#5a3a22','#8a5a33','#b07a4a','#1a1a1a','#c9c9c9','#e6e6e6','#9a9a9a'];
 const GRANMA={age:78,sex:'f',look:{hair:6,style:'bob',shirt:7,glasses:true}},gmA=portrait(GRANMA,false),gmB=portrait(GRANMA,true);
 const faceA=portrait(KOMACHI,false),faceB=portrait(KOMACHI,true),faceO=portrait(KOMACHI,true,true);
-const OWN=person('#9a5a2e','#f08a4b','#3b4a6a','pony',true,{f:true,sec:true});
+const OWN=person('#26222c','#2f6a9a','#3b4a6a','pony',true,{f:true,sec:true});
 const HOBBY=['将棋','カラオケ','猫','盆栽','釣り','ゲーム','ラジオ体操','お笑い','銭湯','ガーデニング','落語','プロ野球'];
 const PREF=['北海道','青森','岩手','宮城','秋田','山形','福島','茨城','栃木','群馬','埼玉','千葉','東京','神奈川','新潟','富山','石川','福井','山梨','長野','岐阜','静岡','愛知','三重','滋賀','京都','大阪','兵庫','奈良','和歌山','鳥取','島根','岡山','広島','山口','徳島','香川','愛媛','高知','福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄'];
 const TRAIT=[
