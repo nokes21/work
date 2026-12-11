@@ -213,6 +213,9 @@ button.adv:disabled{background:#8a9aaa}
 @media (prefers-reduced-motion:reduce){.tplate,#spWalk,.dots::after{animation:none}}
 .jmap{background:#cfe8f5;border:2px solid var(--ink);border-radius:10px;padding:8px;margin:6px 0 10px}
 .jmap canvas{display:block;width:100%;max-width:300px;margin:0 auto;height:auto;image-rendering:pixelated}
+.jdone{margin:8px 0 0;padding:8px 10px;background:#fff3c4;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.jdone b{font-weight:400;color:#c0532e;font-size:16px}.jdone small{color:#6b5440;font-size:12px}.jdone button{margin:2px 0 0;flex-basis:100%;padding:8px 10px;font-size:14px}
+.jpdone{background:#cfe8f5;border:2px solid var(--ink);border-radius:10px;padding:8px;text-align:center}.jpdone canvas{width:100%;max-width:240px;image-rendering:pixelated}.jpt{margin:4px 0 0;font-size:18px;color:#c0532e}
+.letter{margin:10px 0 0;padding:12px 14px;background:#fffdf6;border:2px solid #e6d2b0;border-radius:8px;font-size:14px;line-height:1.7}.letter p{margin:0 0 8px}.letter .sig{text-align:right;margin:10px 0 0;color:#6b5440;font-size:13px}
 .jlg{margin:6px 0 0;font-size:12px;color:#4a3626;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.jlg i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:2px}.jlg i.v{background:#8fcf6b}.jlg i.f{background:#ffd66b;margin-left:8px}.jlg span{margin-left:auto}
 body:not(.dev) .dev{display:none!important}
 .ver{text-align:center;font-size:11px;color:#a08868;margin:8px 0 0;user-select:none}
@@ -344,7 +347,7 @@ body.tab-street .stage{position:static;box-shadow:none}
     <div class="hd"><h2>ご当地図鑑</h2><button class="gbtn" data-g="book" aria-label="ガイド：ご当地図鑑"></button></div>
     <p style="margin:0 0 4px">到着した都道府県で、はじめての訪問なら<b style="font-weight:400;color:#c0392b">お土産</b>がもらえます（+50コイン）。行った県は地図に色がつきます。</p>
     <p style="margin:0">大阪・京都・静岡・香川・北海道では、その土地の<b style="font-weight:400;color:#c0392b">ご当地のお店</b>を呼べるようになり、地図に旗が立ちます。</p>
-    <div class="jmap"><canvas id="jmap" role="img" aria-label="日本地図"></canvas><p class="jlg"><i class="v"></i>訪れた<i class="f"></i>ご当地のお店<span id="jCount"></span></p></div>
+    <div class="jmap"><canvas id="jmap" role="img" aria-label="日本地図"></canvas><p class="jlg"><i class="v"></i>訪れた<i class="f"></i>ご当地のお店<span id="jCount"></span></p><div id="jDone" class="jdone" hidden></div></div>
     <div class="btns"><button id="bookBtn" style="grid-column:1/-1">ご当地のお店を見る</button></div>
   </section>
   </section>
@@ -398,6 +401,7 @@ body.tab-street .stage{position:static;box-shadow:none}
       <button id="guideBtn" class="gbtn2" style="grid-column:1/-1">ゲームガイド</button>
       <button id="lbTest" class="dev" style="grid-column:1/-1">ログインボーナスを試す（デモ用）</button>
       <button id="dayTest" class="dev" style="grid-column:1/-1">1日すすめる（デモ用・留守中の売上とログインボーナス）</button>
+      <button id="jpTest" class="dev" style="grid-column:1/-1">日本全国踏破を試す（テスト用）</button>
       <button id="coinTest" class="dev" style="grid-column:1/-1">コインを99,999増やす（テスト用）</button>
       <button id="kdTest" class="dev" style="grid-column:1/-1">ランクAにする（デモ用・小町堂イベント）</button>
       <button id="resetBtn" style="grid-column:1/-1">最初からやり直す</button>
@@ -1194,13 +1198,18 @@ const JPREF=[['北海道',10,0,2,2],['青森県',11,2],['秋田県',10,3],['岩�
 const MIYAGE={'北海道':'とうもろこし','青森県':'りんご','秋田県':'きりたんぽ','岩手県':'南部せんべい','山形県':'さくらんぼ','宮城県':'笹かまぼこ','石川県':'棒茶','富山県':'ますずし','新潟県':'笹だんご','福島県':'桃','福井県':'羽二重餅','岐阜県':'栗きんとん','長野県':'おやき','群馬県':'焼きまんじゅう','栃木県':'いちご','島根県':'しじみ','鳥取県':'梨','兵庫県':'瓦せんべい','京都府':'八つ橋','滋賀県':'赤こんにゃく','愛知県':'ういろう','山梨県':'ぶどう','埼玉県':'草加せんべい','茨城県':'干しいも','山口県':'ふぐせんべい','広島県':'もみじまんじゅう','岡山県':'きびだんご','大阪府':'たこせんべい','奈良県':'柿の葉ずし','三重県':'伊勢うどん','静岡県':'お茶','神奈川県':'しゅうまい','東京都':'人形焼','千葉県':'落花生','佐賀県':'丸ぼうろ','福岡県':'明太子','愛媛県':'みかん','香川県':'讃岐うどん','徳島県':'すだち','和歌山県':'梅干し','長崎県':'カステラ','熊本県':'からし蓮根','大分県':'かぼす','高知県':'かつおぶし','鹿児島県':'かるかん','宮崎県':'マンゴー','沖縄県':'ちんすこう'};
 const prefOf=t=>(JPREF.find(p=>t.startsWith(p[0]))||[''])[0];
 function drawJmap(cv){if(!cv)return;const TS=14,G=2,cols=12,rows=12,sc=2;cv.width=cols*TS*sc;cv.height=rows*TS*sc;const c=cv.getContext('2d');c.setTransform(sc,0,0,sc,0,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,cols*TS,rows*TS);
- const vis=new Set(st.towns.map(prefOf)),fl={};LOCAL.forEach(k=>{fl[prefOf(T[k].town)]=st.unlocked.includes(k)?k:null});
+ const vis=new Set(st.towns.map(prefOf).filter(Boolean)),fl={};LOCAL.forEach(k=>{fl[prefOf(T[k].town)]=st.unlocked.includes(k)?k:null});
  c.strokeStyle='#7a9ab0';c.lineWidth=1;c.setLineDash([2,2]);c.strokeRect(.5,6*TS-1.5,TS+2,TS+2);c.setLineDash([]);
  JPREF.forEach(([n,x,y,w=1,h=1])=>{const X=x*TS+G/2,Y=y*TS+G/2,Wd=w*TS-G,Hd=h*TS-G,v=vis.has(n),f=fl[n];
   c.fillStyle='#3b2a1e';c.fillRect(X,Y,Wd,Hd);c.fillStyle=f?'#ffd66b':v?'#8fcf6b':'#f3ead6';c.fillRect(X+1,Y+1,Wd-2,Hd-2);
   if(v||f){c.fillStyle='rgba(255,255,255,.5)';c.fillRect(X+1,Y+1,Wd-2,1)}
   if(f!==undefined){const fx=X+Wd/2-3,fy=Y+Hd/2-5;if(f){c.fillStyle='#3b2a1e';c.fillRect(fx,fy,1,10);c.fillStyle=T[f].c;c.fillRect(fx+1,fy,6,4);c.fillStyle='#fff';c.fillRect(fx+2,fy+1,2,1)}else{c.fillStyle='#b9a27c';c.fillRect(fx+2,fy+1,3,1);c.fillRect(fx+4,fy+2,1,2);c.fillRect(fx+3,fy+4,1,2);c.fillRect(fx+3,fy+7,1,1)}}});
- const jc=document.getElementById('jCount');if(jc)jc.textContent=vis.size+'/47 都道府県'}
+ const jc=document.getElementById('jCount');if(jc)jc.textContent=vis.size+'/47 都道府県';const jd=document.getElementById('jDone');if(jd){jd.hidden=!st.allJp;if(st.allJp)jd.innerHTML='<b>日本全国 踏破！</b><small>'+st.allJp.replace(/-/g,'.')+' 達成</small><button data-a="allJp" class="close">記念の手紙を読む</button>'}}
+/* 日本全国踏破（47都道府県ぜんぶ訪れた） */
+const prefN=()=>new Set(st.towns.map(prefOf).filter(Boolean)).size;
+function jpDone(){if(st.allJp||prefN()<47)return [];st.allJp=today();save();const ss=shops().slice().sort(()=>Math.random()-.5).slice(0,3),KL=['全国のみなさんに、この商店街のことが伝わったんですね！','まさか本当に日本中を回るなんて…。ずっと応援してましたよ！','今日はお祝いです！お店をあげてサービスしちゃいます！'];
+ return ['えっ…ちょっと待ってください。いまので…47都道府県、ぜんぶです！！',{t:'わわっ、日本全国踏破です！すごい、すごいです…！',face:'oops'},...ss.map((o,j)=>({t:KL[j],kp:o.kp,sn:shopName(o)})),'商店街振興会から、記念の手紙をあずかってます。読んでくださいね！',{fn:allJpSheet}]}
+function allJpSheet(){const n=shops().length;openSheet(HD('日本全国 踏破','move')+'<div class="jpdone"><canvas class="jpm"></canvas><p class="jpt">47 / 47 都道府県</p></div><div class="letter"><p>'+esc(st.player||'あなた')+'さんへ</p><p>北は北海道から、南は沖縄まで。47の都道府県を、ぜんぶ歩いてくれて、本当にありがとうございました。</p><p>はじめは空き地ばかりの、さみしい通りでした。それがいまでは'+(n?n+'軒のお店と':'')+'たくさんのお客さんでにぎわう、'+esc(stName())+'です。</p><p>あなたが歩いたぶんだけ、この商店街の名前が日本中に届きました。全国のお土産も、みんなで大切に飾っています。</p><p>これからも、いっしょに歩いてくださいね。</p><p class="sig">'+(st.allJp||today()).replace(/-/g,'.')+'<br>'+esc(stName())+' 振興会　こまち</p></div>');drawJmap(sbox.querySelector('.jpm'))}
 function renderMove(){drawJmap($('jmap'));renderFab();const box=$('moveBtns'),fb=document.querySelector('.foot [data-tab="move"]');if(fb)fb.classList.toggle('pulse',false);
  if(!st.trip){$('moveText').textContent='出かけるときに「出発」、着いたら「到着」を押そう。右下のボタンからも押せます。';box.innerHTML='<button class="main'+(st.tut===2?' pulse':'')+'" data-m="go"'+(st.tut<2?' disabled':'')+'>出発する</button>'}
  else if(!isDev()){$('moveText').textContent='おでかけ中…　着いたら「到着」を押してね。';box.innerHTML='<button class="main" data-m="arrive">到着した</button><button data-m="cancel">やめる</button>'}
@@ -1220,7 +1229,7 @@ function arrive(mv){st.trip=null;const km=Math.round((mv.a+Math.random()*(mv.b-m
  openSheet(HD('到着！','move')+'<div class="row"><div class="t">移動距離<small>出発地から到着地までの直線距離</small></div><b>'+km+' km</b></div><div class="row"><div class="t">宣伝を見て来てくれたお客さん<small>遠くまで出かけるほど、たくさんの人に知ってもらえます</small></div><b>+'+coin+'</b></div>'+(town?'<div class="row"><div class="t">初めての町：'+town+'<small>'+(gift?'お土産「'+gift+'」をもらいました':'初訪問ボーナス')+'</small></div><b>+50</b></div>':'')+(local?'<div class="row"><span data-icon="'+local+'"></span><div class="t">ご当地のお店が解放されました<small>'+T[local].n+'を建てられます</small></div></div>':'')+adBtn('arrive','コインを2倍にする（+'+coin+'）'));fillIcons();
  if(st.tut===2){st.tut=3;save();renderMove();lines.push('おかえりなさい！'+km+'kmの移動で'+coin+'コインです。すごいです！','それに、初めての町に行くと、その土地の「ご当地のお店」を呼べることがあるんです。','大阪ならたこ焼き屋さん、香川ならうどん屋さん…全国を回って、日本一の商店街にしちゃいましょう！','お店の一覧は「お店」、友だちの商店街は「フレンド」から見られます。','わからないことがあったら、あちこちにある本のマークを押してくださいね。わたしがまとめたガイドです！','それと…毎日来てくれたら、ログインボーナスを用意してます！さっそく今日のぶんです！',{fn:lbSheet})}
  else lines.push(local?'えっ、'+town+'に行ってきたんですか！'+T[local].n+'さんを呼べるようになりましたよ！':town?town+'は初めてですね！'+(gift?'お土産の'+gift+'、ありがとうございます！50コインぶんです！':'初訪問ボーナスで50コインです！'):km<3?'ご近所のお散歩もいいですね。'+coin+'コインです！':'おかえりなさい！'+km+'kmで'+coin+'コインです！');
- say(lines)}
+ lines.push(...jpDone());say(lines)}
 
 
 const KPROF=[['名前','小町（こまち）ひより。商店街のみんなからは「こまち」と呼ばれています'],['年齢','22歳'],['誕生日','3月3日（ひな祭り）'],['仕事','商店街振興会の新人職員。商店街の看板娘'],['出身','この商店街。実家は角の和菓子屋「小町堂」（いまは閉店中）'],['性格','元気で前向き。ちょっとドジ'],['好きなもの','おばあちゃんのいちご大福、夏祭り、商店街のみんな'],['苦手なもの','早起き、機械の操作、高いところ'],['口ぐせ','「わわっ！」「がんばりましょう！」'],['ドジの例','書類を逆さまに持つ、コインを落としかける、何もないところでつまずく'],['夢','にぎやかな商店街を取り戻して、小町堂をもう一度開くこと']];
@@ -1355,6 +1364,8 @@ $('kdTest').addEventListener('click',()=>{const m=$('setMsg');if(st.tut<3){m.tex
 {let vt=0,vtT=0;const devOn=on=>{document.body.classList.toggle('dev',on);try{on?localStorage.setItem('arucade-dev','1'):localStorage.removeItem('arucade-dev')}catch(e){}};
  if(/[?&]dev\b/.test(location.search))devOn(true);else try{devOn(localStorage.getItem('arucade-dev')==='1')}catch(e){}
  $('verTap').addEventListener('click',()=>{clearTimeout(vtT);vtT=setTimeout(()=>vt=0,1500);if(++vt>=5){vt=0;const on=!document.body.classList.contains('dev');devOn(on);const m=$('setMsg');m.textContent=on?'テスト用の表示をオンにしました。':'テスト用の表示をオフにしました。';m.hidden=false}})}
+$('jDone').addEventListener('click',e=>{if(e.target.closest('button'))allJpSheet()});
+$('jpTest').addEventListener('click',()=>{st.allJp=null;JPREF.forEach(p=>{if(!st.towns.some(t=>prefOf(t)===p[0]))st.towns.push(p[0]+'（テスト）')});save();renderMove();say(jpDone())});
 $('coinTest').addEventListener('click',()=>{st.coins+=99999;hud();save();const m=$('setMsg');m.textContent='コインを99,999増やしました（いま '+st.coins.toLocaleString()+' コイン）。';m.hidden=false});
 $('lbTest').addEventListener('click',()=>{if(st.tut<3){$('setMsg').textContent='チュートリアルが終わると試せます。';$('setMsg').hidden=false;return}if(st.lb)st.lb.last='';save();lbSheet()});
 $('talkBtn').addEventListener('click',()=>{if(st.tut>=3)chatter();else if(!cur)say(['まずは一緒に、最初のお店を建てましょう！'])});
