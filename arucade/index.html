@@ -433,10 +433,12 @@ const KOMACHI={sec:true,name:'こまち',age:20,sex:'f',look:{hair:2,style:'pony
 function komaFace(open,oops){const c=mkc(64,64),x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},
  E=(col,cx,cy,rx,ry,y0,y1)=>{x.fillStyle=col;for(let y=Math.ceil(cy-ry);y<=cy+ry;y++){if(y0!=null&&(y<y0||y>y1))continue;const d=1-((y+.5-cy)/ry)**2;if(d<0)continue;const w=rx*Math.sqrt(d);x.fillRect(Math.round(cx-w),y,Math.round(cx+w)-Math.round(cx-w),1)}};
  const H='#26222c',Hl='#3e3a4a',Hh='#77758c',Hd='#141117',sk='#fde6d4',sd='#f3c9b0',ink='#3a2219',ir='#7a4a2e',ir2='#c08a5c';
- // 後ろ髪（肩より下まで）
- E(H,32,30,22,24);R(H,10,30,44,30);E(Hd,32,58,22,6);R(Hd,10,44,3,16);R(Hd,51,44,3,16);
+ // ポニーテール（右うしろで結んで、肩の後ろへ流れる）
+ for(let t=0;t<=38;t++){const cx=50+6*Math.sin(t/38*Math.PI*.9),w=Math.max(1.2,5.5-t/9);x.fillStyle=H;x.fillRect(Math.round(cx-w),12+t,Math.round(2*w),1);x.fillStyle=Hd;x.fillRect(Math.round(cx+w)-1,12+t,1,1);if(t>4&&t<30){x.fillStyle=Hl;x.fillRect(Math.round(cx-w/3),12+t,1,1)}}
+ // 後ろ髪（頭の形）
+ E(H,32,28,19,19);R(H,14,28,36,12);
  // 服：白いブラウスの襟とアプリコットのカーディガン
- E('#f2a77e',32,66,24,12);R('#f2a77e',8,56,48,8);R('#d98a62',8,62,48,2);
+ E('#f2a77e',32,68,22,15);E('#d98a62',32,70,22,8,62,64);
  R('#ffffff',25,52,14,12);E('#ffffff',32,53,8,3);R('#e6dfd6',31,54,2,10);
  R('#d9463b',29,55,6,3);R('#b8352c',31,56,2,1);R('#d9463b',30,58,2,3);R('#d9463b',33,58,2,3);
  // 首
@@ -444,17 +446,15 @@ function komaFace(open,oops){const c=mkc(64,64),x=c.getContext('2d'),R=(col,a,b,
  // 顔
  E(sk,32,30,14,16);R(sk,18,24,28,8);E(sd,32,45,6,1.4);
  R(sk,16,30,3,5);R(sk,45,30,3,5);R(sd,16,33,1,2);R(sd,47,33,1,2);
- // 前髪（ななめに流す）
- E(H,32,18,17,10,8,22);R(Hl,21,14,8,1);R(Hl,24,13,4,1);R(Hl,35,14,5,1);
- for(const[a,w,h]of[[17,5,12],[21,4,8],[25,5,7],[30,5,6],[35,4,7],[39,5,9],[43,4,13]])R(H,a,18,w,h);
- R(H,15,20,4,24);R(H,45,20,4,24);R(Hl,16,22,1,16);R(Hd,47,26,1,16);
- R(sk,22,26,3,1);R(sk,29,24,2,1);R(sk,38,25,1,1);
- // 横の髪の束（胸の前に流れる）
- R(H,12,40,6,18);R(H,46,40,6,18);R(Hl,13,42,1,12);R(Hd,50,44,1,12);R(H,13,58,4,2);R(H,47,58,4,2);
+ // 前髪（ぱっつん）
+ E(H,32,18,17,10,8,22);R(H,17,18,30,6);R(Hl,21,14,8,1);R(Hl,24,13,4,1);R(Hl,35,14,5,1);
+ for(const a of[21,26,31,36,41])R(Hd,a,22,1,2);R(H,18,24,28,1);
+ // 顔の横の髪（あごまで）
+ R(H,15,20,4,20);R(H,45,20,4,20);R(H,16,40,2,2);R(H,46,40,2,2);R(Hl,16,23,1,14);R(Hd,47,26,1,14);
  // 髪飾り（小さなリボン）
  R('#d9463b',43,11,1,5);R('#d9463b',44,12,1,3);R('#d9463b',45,12,1,3);R('#d9463b',46,13,2,1);R('#b8352c',48,12,2,3);R('#d9463b',50,13,2,1);R('#d9463b',52,11,1,5);R('#d9463b',51,12,1,3);R('#d9463b',50,12,1,3);R('#f08078',44,12,1,1);R('#f08078',51,12,1,1);R('#b8352c',47,15,1,3);R('#b8352c',50,15,1,3);
  // 眉
- R(Hd,21,25,6,1);R(Hd,37,25,6,1);
+ R(Hd,21,26,6,1);R(Hd,37,26,6,1);
  if(oops){
   // ぎゅっと目をつぶる（＞＜）
   for(const[a,s]of[[21,1],[42,-1]]){R(ink,a,29,2,1);R(ink,a+s*2,30,2,1);R(ink,a+s*4,31,2,1);R(ink,a+s*2,32,2,1);R(ink,a,33,2,1)}
@@ -600,7 +600,7 @@ const FN=[['ユイ','メイ','ヒナ','リナ','カエデ','ミク','サクラ',
 const HAIRC=['#2b1d14','#5a3a22','#8a5a33','#b07a4a','#1a1a1a','#c9c9c9','#e6e6e6','#9a9a9a'];
 const GRANMA={age:78,sex:'f',look:{hair:6,style:'bob',shirt:7,glasses:true}},gmA=portrait(GRANMA,false),gmB=portrait(GRANMA,true);
 const faceA=portrait(KOMACHI,false),faceB=portrait(KOMACHI,true),faceO=portrait(KOMACHI,true,true);
-const OWN=person('#26222c','#f2a77e','#5a6a8a','long',true,{f:true,sec:true});
+const OWN=person('#26222c','#f2a77e','#5a6a8a','pony',true,{f:true,sec:true});
 const HOBBY=['将棋','カラオケ','猫','盆栽','釣り','ゲーム','ラジオ体操','お笑い','銭湯','ガーデニング','落語','プロ野球'];
 const PREF=['北海道','青森','岩手','宮城','秋田','山形','福島','茨城','栃木','群馬','埼玉','千葉','東京','神奈川','新潟','富山','石川','福井','山梨','長野','岐阜','静岡','愛知','三重','滋賀','京都','大阪','兵庫','奈良','和歌山','鳥取','島根','岡山','広島','山口','徳島','香川','愛媛','高知','福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄'];
 const TRAIT=[
