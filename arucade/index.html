@@ -398,6 +398,7 @@ body.tab-street .stage{position:static;box-shadow:none}
       <button id="guideBtn" class="gbtn2" style="grid-column:1/-1">ゲームガイド</button>
       <button id="lbTest" class="dev" style="grid-column:1/-1">ログインボーナスを試す（デモ用）</button>
       <button id="dayTest" class="dev" style="grid-column:1/-1">1日すすめる（デモ用・留守中の売上とログインボーナス）</button>
+      <button id="coinTest" class="dev" style="grid-column:1/-1">コインを99,999増やす（テスト用）</button>
       <button id="kdTest" class="dev" style="grid-column:1/-1">ランクAにする（デモ用・小町堂イベント）</button>
       <button id="resetBtn" style="grid-column:1/-1">最初からやり直す</button>
     </div>
@@ -1343,6 +1344,7 @@ $('kdTest').addEventListener('click',()=>{const m=$('setMsg');if(st.tut<3){m.tex
 {let vt=0,vtT=0;const devOn=on=>{document.body.classList.toggle('dev',on);try{on?localStorage.setItem('arucade-dev','1'):localStorage.removeItem('arucade-dev')}catch(e){}};
  if(/[?&]dev\b/.test(location.search))devOn(true);else try{devOn(localStorage.getItem('arucade-dev')==='1')}catch(e){}
  $('verTap').addEventListener('click',()=>{clearTimeout(vtT);vtT=setTimeout(()=>vt=0,1500);if(++vt>=5){vt=0;const on=!document.body.classList.contains('dev');devOn(on);const m=$('setMsg');m.textContent=on?'テスト用の表示をオンにしました。':'テスト用の表示をオフにしました。';m.hidden=false}})}
+$('coinTest').addEventListener('click',()=>{st.coins+=99999;hud();save();const m=$('setMsg');m.textContent='コインを99,999増やしました（いま '+st.coins.toLocaleString()+' コイン）。';m.hidden=false});
 $('lbTest').addEventListener('click',()=>{if(st.tut<3){$('setMsg').textContent='チュートリアルが終わると試せます。';$('setMsg').hidden=false;return}if(st.lb)st.lb.last='';save();lbSheet()});
 $('talkBtn').addEventListener('click',()=>{if(st.tut>=3)chatter();else if(!cur)say(['まずは一緒に、最初のお店を建てましょう！'])});
 $('rateBtn').addEventListener('click',()=>rateSheet());
