@@ -321,7 +321,7 @@ button.adv:disabled{background:#8a9aaa}
 </div></nav>
 
 <div id="dlg" role="dialog" aria-live="polite">
-  <canvas id="face" width="64" height="64" aria-hidden="true"></canvas>
+  <canvas id="face" width="96" height="96" aria-hidden="true"></canvas>
   <div style="flex:1">
     <div id="dname">こまち（秘書）</div>
     <div id="dtext"></div>
@@ -430,7 +430,7 @@ function person(h,t,p,style,skirt,o){o=o||{};const sk='#f2c29b',sd='#dca07c',ink
 /* 顔（32×32） */
 const KOMACHI={sec:true,name:'こまち',age:20,sex:'f',look:{hair:2,style:'pony',shirt:3}};
 /* こまちの顔（64×64・元気でかわいい系） */
-function komaFace(open,oops){const c=mkc(64,64),x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},
+function komaFace(open,oops){const c=mkc(48,48),x=c.getContext('2d');{/* 64×64の下絵を48×48の少し荒いドットに落とす */const k=.75,fr=x.fillRect.bind(x);x.fillRect=(a,b,w,h)=>{if(x.raw)return fr(a,b,w,h);const a2=Math.round(a*k),b2=Math.round(b*k);fr(a2,b2,Math.max(1,Math.round((a+w)*k)-a2),Math.max(1,Math.round((b+h)*k)-b2))}}const R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},
  E=(col,cx,cy,rx,ry,y0,y1)=>{x.fillStyle=col;for(let y=Math.ceil(cy-ry);y<=cy+ry;y++){if(y0!=null&&(y<y0||y>y1))continue;const d=1-((y+.5-cy)/ry)**2;if(d<0)continue;const w=rx*Math.sqrt(d);x.fillRect(Math.round(cx-w),y,Math.round(cx+w)-Math.round(cx-w),1)}};
  const H='#26222c',Hl='#3e3a4a',Hh='#6e6c84',Hd='#141117',sk='#ffe4cf',sd='#f5c6a8',ink='#3a2219',rib='#e8453c',ribd='#b83028';
  // ポニーテール（頭のうしろ・ぴょこんと跳ねる）
@@ -456,28 +456,23 @@ function komaFace(open,oops){const c=mkc(64,64),x=c.getContext('2d'),R=(col,a,b,
  R(Hh,20,14,8,2);R(Hh,23,13,4,1);R(Hl,18,16,3,1);R(Hh,36,14,6,2);R(Hl,42,16,3,1);
  // アホ毛
  R(H,32,5,2,3);R(H,34,4,2,2);
- // 小さなリボン（ポニーテールの結び目）
- R(rib,46,10,4,4);R(rib,52,10,4,4);R(ribd,50,11,2,2);R('#ff8a80',47,11,1,1);R('#ff8a80',53,11,1,1);R(ribd,48,14,1,2);R(ribd,53,14,1,2);
- // 眉（元気に、少し上がり気味）
- R(Hd,21,31,6,1);R(Hd,37,31,6,1);
+ // ここから目・口などは48×48で1ドットずつ置く
+ x.raw=true;
+ R(rib,35,8,3,3);R(rib,40,8,3,3);R(ribd,38,9,2,1);R('#ff8a80',35,8,1,1);R('#ff8a80',40,8,1,1);R(ribd,36,11,1,1);R(ribd,41,11,1,1);
  if(oops){
-  // ＞＜
-  for(const[a,d]of[[21,1],[41,-1]]){R(ink,a,33,2,1);R(ink,a+d*2,34,2,1);R(ink,a+d*4,35,2,1);R(ink,a+d*2,36,2,1);R(ink,a,37,2,1)}
-  // あわあわした口
-  R(ink,28,43,2,1);R(ink,30,42,2,1);R(ink,32,43,2,1);R(ink,34,42,2,1);
-  R('#9fd3f0',51,22,3,5);R('#9fd3f0',52,20,1,2);R('#ffffff',51,23,1,2);
-  R('#f9b8b0',17,40,6,1);R('#f9b8b0',41,40,6,1);
+  for(const[a,d]of[[16,1],[31,-1]]){R(ink,a,25,1,1);R(ink,a+d,26,1,1);R(ink,a+d*2,27,1,1);R(ink,a+d,28,1,1);R(ink,a,29,1,1)}
+  R(ink,21,33,1,1);R(ink,22,32,1,1);R(ink,23,33,1,1);R(ink,24,32,1,1);R(ink,25,33,1,1);R(ink,26,32,1,1);
+  R('#9fd3f0',38,16,2,3);R('#9fd3f0',38,15,1,1);R('#ffffff',38,17,1,1);
+  R('#f9b8b0',13,30,3,1);R('#f9b8b0',32,30,3,1);
  }else{
-  // 目（まるくて大きい）
-  for(const ex of[21,36]){
-   R(ink,ex,34,7,1);E('#3a2a2a',ex+3.5,37.5,2.7,3.2,35,40);E('#6a4a3a',ex+3.5,39.5,1.6,1,38,40);R('#ffffff',ex+2,36,2,2);
-   ex===21?R(ink,ex-1,35,1,1):R(ink,ex+7,35,1,1)}
-  // 口（にっこり）
-  if(open){E('#9a3a32',32,44,2.5,1.8,43,46);R('#f08a80',31,45,2,1)}
-  else{R('#b0504a',30,44,4,1);R('#b0504a',29,43,1,1);R('#b0504a',34,43,1,1)}
-  R('#f9c4bc',17,40,5,1);R('#f9c4bc',42,40,5,1);
+  for(const ex of[16,28]){
+   R(ink,ex,25,4,1);R('#3a2a2a',ex,26,4,3);R('#6a4a3a',ex+1,28,2,1);R('#ffffff',ex+1,26,1,1);
+   ex===16?R(ink,ex-1,26,1,1):R(ink,ex+4,26,1,1)}
+  if(open){R('#9a3a32',22,32,4,2);R('#f08a80',23,33,2,1)}
+  else{R('#b0504a',23,33,2,1);R('#b0504a',22,32,1,1);R('#b0504a',25,32,1,1)}
+  R('#f9c4bc',13,30,3,1);R('#f9c4bc',32,30,3,1);
  }
- R(sd,32,40,1,1);
+ R(sd,24,30,1,1);
  return c}
 function portrait(kp,open,oops){if(kp.sec)return komaFace(open,oops);const c=mkc(32,32),x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},L=kp.look||{},hc=HAIRC[L.hair],old=kp.age>=60,f=kp.sex==='f',sk='#f2c29b',sd='#dca07c',ink='#2b1d14',stl=L.style||'short',shirt=kp.sec?'#e8955a':SHIRT[L.shirt],hd=shade(hc,.72);
  if(stl==='long')R(hc,5,6,22,22);if(stl==='pony'){R(hc,24,7,5,14);R(hd,27,9,2,10)}
@@ -741,7 +736,7 @@ function float(x,txt){if(mapMode)return;const d=document.createElement('div');d.
 
 /* 会話 */
 const dlg=$('dlg'),dtext=$('dtext'),face=$('face').getContext('2d');let q=[],cur=null,typed=0,timer=null;
-function drawFace(open){face.imageSmoothingEnabled=false;face.clearRect(0,0,64,64);const gm=cur&&cur.who==='gm';face.drawImage(gm?(open?gmB:gmA):cur&&cur.face==='oops'?faceO:open?faceB:faceA,0,0,64,64)}
+function drawFace(open){face.imageSmoothingEnabled=false;face.clearRect(0,0,96,96);const gm=cur&&cur.who==='gm';face.drawImage(gm?(open?gmB:gmA):cur&&cur.face==='oops'?faceO:open?faceB:faceA,0,0,96,96)}
 function say(lines){q.push(...lines);if(!cur)next()}
 function next(){clearInterval(timer);const it=q.shift();if(!it){cur=null;dlg.classList.remove('on');drawFace(false);return}
  cur=typeof it==='string'?{t:it}:it;if(cur.fn)cur.fn();if(!cur.t){next();return}
