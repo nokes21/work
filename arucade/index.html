@@ -53,7 +53,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .note{font-size:12px;color:#6b5440;margin:16px 0 0}
 #dlg{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(436px,calc(100% - 24px));background:#fff8e6;color:var(--ink);border:4px solid var(--ink);border-radius:8px;box-shadow:0 0 0 3px #fff8e6,0 8px 0 rgba(0,0,0,.4);padding:12px;display:none;gap:12px;align-items:flex-start;z-index:20;cursor:pointer}
 #dlg.on{display:flex}
-#face{width:72px;height:72px;image-rendering:pixelated;border:2px solid var(--ink);border-radius:8px;background:#fde8e4;flex:none}
+#face{width:72px;height:72px;image-rendering:pixelated;border:2px solid var(--ink);border-radius:8px;background:#d6ebf7;flex:none}
 #dname{font-size:13px;color:#8a4a2a}
 #dtext{font-size:16px;min-height:52px}
 #dnext{font-size:12px;text-align:right;color:#8a6a50;animation:blink 1s steps(2) infinite}
@@ -69,7 +69,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row button{min-height:44px;min-width:84px}
 .close{width:100%;margin-top:12px}
 .row.cand{flex-wrap:wrap}.row.cand .t{flex:1 1 200px}.row.cand button{flex:1 1 100%}
-.row canvas.pf{width:52px;height:52px;background:#fdebd8}
+.row canvas.pf{width:52px;height:52px;background:#d6ebf7}
 .row .t b{font-weight:400;font-size:16px}
 .bub{position:absolute;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:6px;font-size:13px;line-height:1.4;padding:4px 8px;width:max-content;max-width:210px;pointer-events:none;animation:fade 4.5s forwards}
 @keyframes fade{0%{opacity:0;transform:translateY(6px)}10%,85%{opacity:1;transform:none}100%{opacity:0}}
@@ -149,8 +149,8 @@ select{font:inherit;min-height:44px;border:3px solid var(--ink);border-radius:6p
 .foot button.center.on canvas{animation:none}
 .foot button.center.on .ball{animation:hop .5s ease-out}
 .foot button.pulse{animation:pulse 1s ease-in-out infinite}
-.kpro canvas.pf{width:72px;height:72px;background:#fde8e4;border:2px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none}
-.kpro{display:flex;gap:12px;align-items:center;margin-bottom:8px}.kpro p{margin:0;font-size:14px}.row canvas.pf.big,.kpro canvas.pf.big{width:96px;height:96px;background:#fde8e4;border:3px solid var(--ink);border-radius:6px;image-rendering:pixelated;flex:none}
+.kpro canvas.pf{width:72px;height:72px;background:#d6ebf7;border:2px solid var(--ink);border-radius:4px;image-rendering:pixelated;flex:none}
+.kpro{display:flex;gap:12px;align-items:center;margin-bottom:8px}.kpro p{margin:0;font-size:14px}.row canvas.pf.big,.kpro canvas.pf.big{width:96px;height:96px;background:#d6ebf7;border:3px solid var(--ink);border-radius:6px;image-rendering:pixelated;flex:none}
 .stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
 .stamps div{position:relative;background:#fff;border:2px solid #d9c29a;border-radius:6px;padding:6px 4px;text-align:center;line-height:1.2}
 .stamps small{display:block;font-size:11px;color:#6b5440}.stamps b{display:block;font-weight:400;font-size:18px;color:var(--ink)}
@@ -447,7 +447,7 @@ function komaFace(open,oops){const c=mkc(48,48),x=c.getContext('2d');{/* 64×64�
  // 頭（髪のかたち）
  E(H,32,28,21,20);R(H,11,28,42,12);
  // 顔（少しほっそり）
- E(sk,32,34,15,16);R(sk,17,30,30,6);
+ E('#d9a487',32,34,16,17);E(sk,32,34,15,16);R(sk,17,30,30,6);
  R(sk,14,32,3,6);R(sk,47,32,3,6);R(sd,14,35,1,2);R(sd,49,35,1,2);
  // 前髪（ふんわり、ギザギザ）
  E(H,32,20,19,12,8,24);
