@@ -1088,6 +1088,9 @@ $('viewBtn').addEventListener('click',()=>{mapMode=!mapMode;$('wrap').hidden=map
 const MOVES=[{n:'近所へ',a:0.8,b:2.5,p:.1},{n:'通勤・通学',a:5,b:15,p:.2},{n:'おでかけ',a:20,b:60,p:.5},{n:'旅行',a:150,b:600,p:1}];
 function renderFab(){const f=$('tripFab');if(!f)return;f.hidden=!booted||st.tut<2||view!=null;f.classList.toggle('go',!!st.trip);f.classList.toggle('tut',st.tut===2&&!st.trip);if(st.trip){const m=Math.floor((Date.now()-st.trip.at)/60000);$('fabT').textContent='到着';$('fabS').textContent=m<1?'移動中':m<60?m+'分':Math.floor(m/60)+'時間'}else{$('fabT').textContent='出発';$('fabS').textContent='おでかけ'}f.setAttribute('aria-label',st.trip?'到着した（移動中）':'おでかけに出発する')}
 function tripGo(){st.trip={at:Date.now()};save();renderMove();say(['いってらっしゃい！チラシ、ちゃんと持ちました？出かけた先で「'+stName()+'」を宣伝してきてくださいね！'])}
+const isDev=()=>document.body.classList.contains('dev');
+/* ふだん（テスト用表示オフ）は、アプリ版のGPSの代わりに移動の種類を自動で決める */
+function autoArrive(){if(regOpen)return;const r=Math.random(),i=r<.4?0:r<.7?1:r<.9?2:3;openSheet(HD('到着','move')+'<p class="note" style="margin:0;text-align:center">現在地を確認しています…</p>',true);regOpen=true;setTimeout(()=>{regOpen=false;closeSheet();arrive(MOVES[i])},900)}
 function arriveSheet(){openSheet(HD('到着しました？','move')+'<p class="note dev" style="margin:0 0 8px">デモ版のため、どんな移動だったかを選んでください（アプリ版は位置情報で距離を自動で計ります）。</p><div class="btns">'+MOVES.map((m,i)=>'<button data-a="arr" data-i="'+i+'">'+m.n+'<small style="display:block;font-size:11px">'+m.a+'〜'+m.b+'km</small></button>').join('')+'<button data-a="tripCancel" style="grid-column:1/-1">おでかけをやめる</button></div>')}
 
 /* ご当地図鑑：都道府県タイルの日本地図 */
@@ -1104,11 +1107,13 @@ function drawJmap(cv){if(!cv)return;const TS=14,G=2,cols=12,rows=12,sc=2;cv.widt
  const jc=document.getElementById('jCount');if(jc)jc.textContent=vis.size+'/47 都道府県'}
 function renderMove(){drawJmap($('jmap'));renderFab();const box=$('moveBtns'),fb=document.querySelector('.foot [data-tab="move"]');if(fb)fb.classList.toggle('pulse',false);
  if(!st.trip){$('moveText').textContent='出かけるときに「出発」、着いたら「到着」を押そう。右下のボタンからも押せます。';box.innerHTML='<button class="main'+(st.tut===2?' pulse':'')+'" data-m="go"'+(st.tut<2?' disabled':'')+'>出発する</button>'}
- else{$('moveText').textContent='おでかけ中…　着いたら、どんな移動だったかを選んでね。';box.innerHTML=MOVES.map((m,i)=>'<button data-m="'+i+'">到着した：'+m.n+'</button>').join('')+'<button data-m="cancel" style="grid-column:1/-1">やめる</button>'}}
-$('tripFab').addEventListener('click',()=>{if(cur)return;st.trip?arriveSheet():tripGo()});
+ else if(!isDev()){$('moveText').textContent='おでかけ中…　着いたら「到着」を押してね。';box.innerHTML='<button class="main" data-m="arrive">到着した</button><button data-m="cancel">やめる</button>'}
+ else{$('moveText').textContent='おでかけ中…　着いたら、どんな移動だったかを選んでね（テスト用）。';box.innerHTML=MOVES.map((m,i)=>'<button data-m="'+i+'">到着した：'+m.n+'</button>').join('')+'<button data-m="cancel" style="grid-column:1/-1">やめる</button>'}}
+$('tripFab').addEventListener('click',()=>{if(cur)return;st.trip?(isDev()?arriveSheet():autoArrive()):tripGo()});
 setInterval(renderFab,20000);
 $('moveBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;
  if(m==='go'){tripGo();return}
+ if(m==='arrive'){autoArrive();return}
  if(m==='cancel'){st.trip=null;save();renderMove();return}
  arrive(MOVES[+m])});
 function arrive(mv){st.trip=null;const km=Math.round((mv.a+Math.random()*(mv.b-mv.a))*10)/10,coin=Math.round(25+20*Math.sqrt(km));st.coins+=coin;lastArrive=coin;
