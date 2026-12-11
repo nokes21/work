@@ -82,7 +82,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sel label{font-size:13px;display:flex;flex-direction:column;gap:2px}
 select{font:inherit;min-height:44px;border:3px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);padding:4px 6px}
 #sbox h3{margin:14px 0 4px;font-size:16px;font-weight:400;color:#8a4a2a}
-.msg{background:#fff3c4;border:2px solid var(--gold);border-radius:6px;padding:8px 10px;font-size:14px;margin:0 0 8px}
+.lvnote{min-height:3em;line-height:1.5}.lvmsg{box-sizing:border-box;min-height:62px;display:flex;align-items:center;line-height:1.45}.lvmsg.idle{background:#f6ecd9;border-color:#e6d2b0;color:#8a7360}.msg{background:#fff3c4;border:2px solid var(--gold);border-radius:6px;padding:8px 10px;font-size:14px;margin:0 0 8px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hd h2,.hd h3{margin-bottom:6px}
 .gbtn{flex:none;width:44px;height:44px;min-height:44px;padding:0;background:#fff var(--book) center/26px no-repeat;image-rendering:pixelated;box-shadow:0 2px 0 var(--ink);border-width:2px}
@@ -1043,13 +1043,13 @@ function mvSheet(i){const s=st.lots[i];openSheet(HD('お店の場所を移動','
  '<div class="mvgrid">'+st.lots.map((x,j)=>{const L=st.lots.slice();L[j]=s;L[i]=x;const cb=j===i?[]:combosAt(L,j,s.k);return'<button data-a="mv" data-i="'+i+'" data-j="'+j+'"'+(j===i||st.coins<MOVEFEE?' disabled':'')+' class="'+(j===i?'cur':x?'shop':'lot')+'"><b>'+(j+1)+'番</b><small>'+(j===i?'いまの場所':x?esc(shopName(x))+'と入れかえ':'空き地')+'</small>'+(cb.length?'<span class="chip cb">'+cb[0]+'</span>':'')+'</button>'}).join('')+'</div>'+(st.coins<MOVEFEE?'<p class="note">コインが足りません。</p>':''))}
 /* レベルアップ（改装・研修）のポップアップ */
 function canLv(s){return(s.lv<3&&st.coins>=upCost(s))||(s.kp.lv<10&&st.coins>=trainCost(s.kp))}
-function lvSheet(i,msg){const s=st.lots[i],kp=s.kp,cost=upCost(s),tc=trainCost(kp),bar=(v,m)=>'<span class="lvbar"><i style="width:'+Math.round(v/m*100)+'%"></i></span>';
- openSheet(HD('レベルアップ','shop')+'<p class="note" style="margin:-4px 0 8px">'+esc(shopName(s))+'（'+T[s.k].n+'）</p>'+(msg?'<p class="msg">'+msg+'</p>':'')+
+function lvSheet(i,msg){const sc=msg&&sheet.classList.contains('on')?sbox.scrollTop:0,s=st.lots[i],kp=s.kp,cost=upCost(s),tc=trainCost(kp),bar=(v,m)=>'<span class="lvbar"><i style="width:'+Math.round(v/m*100)+'%"></i></span>';
+ openSheet(HD('レベルアップ','shop')+'<p class="note" style="margin:-4px 0 8px">'+esc(shopName(s))+'（'+T[s.k].n+'）</p><p class="msg lvmsg'+(msg?'':' idle')+'">'+(msg||'コインを使って、お店と店主を育てられます。')+'</p>'+
  '<div class="lvcard"><div class="lvh"><span data-icon="'+s.k+'"></span><div><b>お店の改装</b><span class="lvb">Lv.'+s.lv+(s.lv<3?' → <b>Lv.'+(s.lv+1)+'</b>':'（最高）')+'</span></div></div>'+bar(s.lv,3)+
- '<p class="note" style="margin:6px 0 8px">'+(s.lv<3?'売上が増え、見た目もにぎやかに（Lv.2 植木鉢、Lv.3 は'+(s.lv>=2?'お店ごとの特別な飾り。何が付くかはお楽しみ':'お店ごとの特別な飾り')+'）':'これ以上は改装できません。')+'</p>'+(s.lv<3?'<button class="main" data-a="up" data-i="'+i+'"'+(st.coins<cost?' disabled':'')+'>'+cost+' コインで改装する</button>':'')+'</div>'+
+ '<p class="note lvnote" style="margin:6px 0 8px">'+(s.lv<3?'売上が増え、見た目もにぎやかに（Lv.2 植木鉢、Lv.3 は'+(s.lv>=2?'お店ごとの特別な飾り。何が付くかはお楽しみ':'お店ごとの特別な飾り')+'）':'これ以上は改装できません。')+'</p>'+(s.lv<3?'<button class="main" data-a="up" data-i="'+i+'"'+(st.coins<cost?' disabled':'')+'>'+cost+' コインで改装する</button>':'<button class="main" disabled>最高レベルです</button>')+'</div>'+
  '<div class="lvcard"><div class="lvh"><span data-face="0"></span><div><b>店主の研修</b><span class="lvb">'+kp.name+' Lv.'+kp.lv+(kp.lv<10?' → <b>Lv.'+(kp.lv+1)+'</b>':'（最高）')+'</span></div></div>'+bar(kp.lv<10?kp.xp:1,kp.lv<10?kp.lv*30:1)+
- '<p class="note" style="margin:6px 0 8px">'+(kp.lv<10?'経験 '+kp.xp+'/'+kp.lv*30+'。働いていても経験がたまり、自然にLv.が上がります。Lv.3・6・9で腕前★アップ':'これ以上は研修できません。')+'</p>'+(kp.lv<10?'<button class="main" data-a="train" data-i="'+i+'"'+(st.coins<tc?' disabled':'')+'>'+tc+' コインで研修する</button>':'')+'</div>');
- fillIcons();fillFaces([kp])}
+ '<p class="note lvnote" style="margin:6px 0 8px">'+(kp.lv<10?'経験 '+kp.xp+'/'+kp.lv*30+'。働いていても経験がたまり、自然にLv.が上がります。Lv.3・6・9で腕前★アップ':'これ以上は研修できません。')+'</p>'+(kp.lv<10?'<button class="main" data-a="train" data-i="'+i+'"'+(st.coins<tc?' disabled':'')+'>'+tc+' コインで研修する</button>':'<button class="main" disabled>最高レベルです</button>')+'</div>');
+ fillIcons();fillFaces([kp]);sbox.scrollTop=sc}
 function bookSheet(){openSheet(HD('ご当地のお店 '+st.unlocked.length+'/'+LOCAL.length,'book')+LOCAL.map(k=>{const u=st.unlocked.includes(k);return'<div class="row"><span data-icon="'+k+'"></span><div class="t">'+(u?T[k].n:'？？？')+'<small>'+(u?T[k].town+' で解放':T[k].town.slice(0,T[k].town.match(/[都道府県]/).index+1)+' のどこかで解放')+'</small></div></div>'}).join('')+'<h3>集めたお土産</h3><p class="note">'+([...new Set(st.towns.map(prefOf))].filter(Boolean).map(p=>p+'：'+MIYAGE[p]).join('、')||'まだありません')+'</p><p class="note">訪れた町：'+(st.towns.length?st.towns.join('、'):'まだありません')+'</p>');fillIcons();
  sbox.querySelectorAll('.row').forEach((r,j)=>{if(!st.unlocked.includes(LOCAL[j]))r.querySelector('canvas').style.filter='brightness(0)'})}
 function friendsSheet(){openSheet(HD('フレンド','friend')+st.friends.map((f,n)=>'<div class="row"><span data-face="'+n+'"></span><div class="t"><b>'+f.name+'</b><small>'+f.street+'・お店 '+f.lots.filter(Boolean).length+'軒</small></div><button data-a="visit" data-i="'+n+'">見に行く</button></div>').join('')+'<p class="note">試作版のフレンドはサンプルです。アプリ版では、フレンドコードやQRコードで友だちを追加します。</p>');fillFaces(st.friends.map(f=>f.me))}
