@@ -911,19 +911,50 @@ function float(x,txt){if(mapMode)return;const d=document.createElement('div');d.
 
 /* 会話 */
 const dlg=$('dlg'),dtext=$('dtext'),face=$('face').getContext('2d');let q=[],cur=null,typed=0,timer=null;
-function drawFace(open){face.imageSmoothingEnabled=false;face.clearRect(0,0,96,96);const gm=cur&&cur.who==='gm';face.drawImage(gm?(open?gmB:gmA):cur&&cur.face==='oops'?faceO:open?faceB:faceA,0,0,96,96)}
+function drawFace(open){face.imageSmoothingEnabled=false;face.clearRect(0,0,96,96);if(cur&&cur.kp&&cur.fa){face.fillStyle='#d6ebf7';face.fillRect(0,0,96,96);face.drawImage(open?cur.fb:cur.fa,0,0,96,96);return}const gm=cur&&cur.who==='gm';face.drawImage(gm?(open?gmB:gmA):cur&&cur.face==='oops'?faceO:open?faceB:faceA,0,0,96,96)}
 function say(lines){q.push(...lines);if(!cur)next()}
 function next(){clearInterval(timer);const it=q.shift();if(!it){cur=null;dlg.classList.remove('on');drawFace(false);return}
  cur=typeof it==='string'?{t:it}:it;if(cur.fn)cur.fn();if(!cur.t){next();return}
- $('dname').textContent=cur.who==='gm'?'おばあちゃん（小町堂の先代）':'こまち（'+stName()+'の看板娘）';
+ $('dname').textContent=cur.kp?cur.kp.name+'（'+cur.sn+'）':cur.who==='gm'?'おばあちゃん（小町堂の先代）':'こまち（'+stName()+'の看板娘）';if(cur.kp&&!cur.fa){cur.fa=portrait(cur.kp,false);cur.fb=portrait(cur.kp,true)}
  dlg.classList.add('on');typed=0;dtext.textContent='';
  timer=setInterval(()=>{typed++;dtext.textContent=cur.t.slice(0,typed);drawFace(typed%4<2&&typed<cur.t.length);if(typed>=cur.t.length){clearInterval(timer);drawFace(false)}},35)}
 dlg.addEventListener('click',()=>{if(cur&&typed<cur.t.length){typed=cur.t.length;dtext.textContent=cur.t;clearInterval(timer);drawFace(false)}else next()});
 
 const CHAT=['通勤の行き帰りも、立派な移動ですよ！','お店をタップすると改装できます。Lv.3になると、お店ごとにちがう飾りが付きますよ！',{t:'さっき大事な書類をシュレッダーにかけそうになりました…あぶなかったです。',face:'oops'},'遠くに出かける予定はありますか？ご当地のお店が待ってますよ！','店主さんは働くほど経験を積みます。研修に出してあげるのもアリです！','フレンドの商店街で買い物すると、こっちの売上も上がるんですって！','わからないことがあったら、本のマークを押してみてください。わたしがまとめたガイドです！',{t:'コロッケの試食、3個目で止められちゃいました…。',face:'oops'},'みんなの笑顔を見ると、元気が出ます！この商店街、絶対にむかしみたいにしましょうね！','おばあちゃんのいちご大福、また食べたいなあ…。','いつか小町堂をもう一度開くのが、わたしの夢なんです。',{t:'今朝も目覚まし3個止めちゃいました…早起き、苦手で…。',face:'oops'},'わたしのこと、もっと知りたかったら「こまちのプロフィール」を見てくださいね。えへへ。'];
+const CHAT2=['商店街の名前、ちゃんと看板に書いてもらいました！どうですか？','お客さんに道を聞かれて、うまく説明できました！ちょっと成長したかも。',{t:'チラシを配りすぎて、手がインクで真っ黒です…。',face:'oops'},'今日はどこまでお出かけしますか？おみやげ話、楽しみにしてます！','空き地を見ると、どんなお店が来るかワクワクしちゃいます。','お店同士、となりの相性ってあるんですよ。コロッケとパン、最強です！',
+ 'このはっぴ、おばあちゃんが若いころに着てたものなんです。',{t:'ポニーテール、今日は右に傾いてるって言われました…。',face:'oops'},'看板娘のお仕事って、笑顔がいちばん大事なんですって！','商店街の朝って、シャッターの開く音が好きなんです。','雨の日はアーケードがあってよかった〜って思います！','店主さんたちの研修、わたしも一緒に受けようかな…。',
+ {t:'さっき、自分の影にびっくりしちゃいました…。',face:'oops'},'お客さんの「また来るね」が、いちばんうれしい言葉です！','昔はこの通り、お祭りの日は歩けないくらい混んでたんですよ。',''+'夢は、この商店街を「日本一」にすることです！…大きすぎますか？','たくさん歩いた日は、ごはんがおいしいですよね！','季節のイベント、次はなにかなあ。飾りつけ、手伝いますね！'];
+/* 店主さんとの会話（店主さんも話す） */
+const KT=[
+ {a:['こまちちゃん、今日もいい天気だね！張り切っていこう！','声が大きすぎるって？元気がとりえだからさ！','さっきのお客さん、3回も「おいしい」って言ってくれたよ！'],r:['はい！わたしも負けてられません！','その元気、通りじゅうに届いてますよ！','すごい！わたしまでうれしくなっちゃいます！']},
+ {a:['……今日の仕込み、うまくいった。','……弟子？まだ早い。','……こまち、つまみ食いはほどほどにな。'],r:['職人さんって、かっこいいです…！','いつか弟子入りさせてください！',{t:'え、見てたんですか…！',face:'oops'}]},
+ {a:['こまちちゃん聞いて！さっきのお客さん、隣町から来たんだって！','ねえねえ、新しいお店の噂、聞いた？','お隣さんと話してたら、店番忘れちゃってた！'],r:['えっ、隣町からですか！宣伝の成果ですね！','聞きたいです！こっそり教えてください！','あはは…お客さん、待ってませんでした？']},
+ {a:['ふぁ〜…こまちちゃん、おはよう…もうお昼？','急がなくても、お客さんはちゃんと来てくれるよ〜。','日なたぼっこしてたら、猫がひざに乗ってきてね…。'],r:['もうすぐお昼です！起きてください〜！','その落ち着き、見習いたいです…。','猫さん、うらやましいです！']},
+ {a:['こまちちゃん、レシートの裏、メモに使えるよ。','電気はこまめに消す！これが大事。','仕入れ、まとめて買うと安くなるんだよ。'],r:['なるほど…！生活の知恵ですね！','わたしも小町堂でやってみます！','さすがです！商店街の財務大臣ですね！']},
+ {a:['こまちちゃん、朝4時の商店街って静かでいいよ。','もう今日の仕込みは終わっちゃった！','早く寝て早く起きる、これが一番！'],r:['4時…！わたしはまだ夢の中です…。','はやい！もうお昼ごはんの時間みたいですね！',{t:'目覚まし3個でも起きられないんです…。',face:'oops'}]},
+ {a:['こまちちゃん、いつかこの商店街にテレビの取材が来ると思うんだ！','昨日、宝くじが当たる夢を見たよ！','このお店、いつか海外にも出したいなあ。'],r:['取材…！わたし、看板娘として映っちゃいます！？','正夢になったらいいですね！','世界の看板娘…じゃなくて、世界の名店ですね！']},
+ {a:['こまちちゃん、ちゃんとごはん食べてる？','困ったことがあったら、いつでも言ってね。','お隣さんにおすそ分けしてきたよ。'],r:['はい！今日はコロッケ2個食べました！','ありがとうございます…心強いです！','商店街のこういうところ、大好きです！']}
+];
+const KPH={morning:['朝の仕込み、いい匂いでしょ？','朝いちばんのお客さん、常連さんだったよ。'],day:['お昼は戦場だよ！','お昼のピーク、なんとか乗り切った！'],eve:['夕方は買い物帰りのお客さんが多いね。','夕焼けの商店街、きれいだよね。'],night:['そろそろ店じまいかな。','夜の明かり、なんだか落ちつくね。']};
+function keeperTalk(){const ss=shops();if(!ss.length)return null;const s=pick(ss),kp=s.kp,K=t=>({t,kp,sn:shopName(s)}),KK=(o,t)=>({t,kp:o.kp,sn:shopName(o)}),tr=KT[kp.trait]||KT[0],ix=st.lots.indexOf(s),opts=[];
+ const j=Math.floor(Math.random()*tr.a.length);opts.push([K(tr.a[j]),tr.r[j]]);
+ opts.push([K(pick(TRAIT[kp.trait].lines)),pick(['今日も絶好調ですね！','その調子です！','お客さん、たくさん来てますよ！'])]);
+ opts.push([K('今日の「'+signature(s)+'」、自信作なんだ。こまちちゃんもどう？'),'いただきます！…ん〜っ、おいしい！',K('ふふ、お客さんにもそう言ってもらえるようにがんばるよ。')]);
+ opts.push([K(pick(KPH[curPh()]))]);
+ opts.push(['そういえば'+kp.name+'さん、'+kp.from+'の出身なんですよね？',K('そうそう、'+kp.from+'はいいところだよ。今度おみやげ持ってくるね！'),'わあ、楽しみにしてます！']);
+ opts.push([kp.name+'さんの趣味って、'+kp.hobby+'なんですよね？',K('そう！休みの日はずっと'+kp.hobby+'。こまちちゃんも今度どう？'),'ぜひ！教えてください！']);
+ if(isPeak(s.k))opts.push([K('いまがいちばん売れる時間！手が足りないくらいだよ！'),'手伝いましょうか？',K('…こまちちゃんが手伝うと、お皿が減るからなあ。'),{t:'そ、そんなことないです…たぶん…。',face:'oops'}]);
+ const si=seasonItem(s.k);if(si)opts.push([K('季節限定の「'+si+'」、出したよ！'),'季節限定って、つい買っちゃいますよね〜。']);
+ const cb=combosOf(s);if(cb.length)opts.push([K('お隣といっしょに「'+cb[0]+'」って呼ばれてるらしいよ！'),'お客さん、行ったり来たりしてますもんね！']);
+ if(rating(s)>=4.2)opts.push([kp.name+'さんのお店、口コミで「'+rLabel(rating(s))+'」って書かれてました！',K('ほんとに？うれしいなあ！もっとがんばらなきゃ。')]);
+ if(s.lv<3)opts.push([K('そろそろお店、改装したいなあ…。'),'「お店」の画面の「Lv UP」から改装できますよ！']);
+ const nb=[st.lots[ix-1],st.lots[ix+1]].filter(Boolean);if(nb.length){const o=pick(nb);opts.push([K('お隣の'+o.kp.name+'さん、今日も早いねえ。'),KK(o,pick(['お互いさまですよ！','負けてられませんからね！','おはようございます！今日もよろしく！'])),'お隣同士、仲良しですね！'])}
+ const bd=st.bonds.find(b=>b.includes(kp.name));if(bd){const on=bd[0]===kp.name?bd[1]:bd[0],o=ss.find(x=>x.kp.name===on);if(o)opts.push([K(o.kp.name+'さんとお昼に行ってくるね！'),KK(o,'こまちちゃんも来る？'),'行きたいです！…あ、店番が…。'])}
+ if(st.kd==='open')opts.push([K('小町堂のいちご大福、うちの家族も大好きでね。'),'ほんとですか！おばあちゃんに伝えておきます！']);
+ return pick(opts)}
 const PHL={morning:'おはようございます！朝の商店街は、仕込みの音でにぎやかですね。',day:'お昼どきは、どのお店もかきいれ時です！',eve:'夕方の商店街って、いい匂いがしますよね〜。',night:'夜の商店街も素敵です。明かりがあったかいですね。'};
 function chatter(){if(cur||!booted)return;const n=shops().length,ev=curEv();const cheap=Object.keys(T).filter(k=>!T[k].town||st.unlocked.includes(k)).some(k=>buildCost(k)<=st.coins);
- const pool=CHAT.slice();pool.push(PHL[curPh()]);if(ev)pool.push(...EV[ev].line);
+ if(n&&Math.random()<.5){const kt=keeperTalk();if(kt){say(kt);return}}const pool=CHAT.concat(CHAT2);pool.push(PHL[curPh()]);if(ev)pool.push(...EV[ev].line);
  if(n){const s=pick(shops());pool.push(s.kp.name+'さんは'+TRAIT[s.kp.trait].n+'なんです。'+s.kp.hobby+'が趣味なんですって！','そういえば'+s.kp.name+'さん、'+s.kp.from+'の出身なんですよ。',n+'軒目ですね…ずいぶんにぎやかになってきました！')}
  if(st.kd==='open')pool.push('いちご大福、今日も完売です！おばあちゃんのレシピ、すごいなあ。','おばあちゃん、毎朝こっそり小町堂をのぞきに来るんですよ。','今月の限定は'+KDSEASON[new Date().getMonth()]+'です！'+P()+'のぶん、取っておきますね。');else if(st.tut>=3)pool.push('商店街が「町いちばん」になったら…小町堂のこと、相談してもいいですか？');
  if(st.bonds.length){const b=pick(st.bonds);pool.push(b[0]+'さんと'+b[1]+'さん、今日も一緒にお昼を食べてましたよ！')}
