@@ -627,7 +627,11 @@ const hasBook=()=>shops().some(x=>ROLE[x.k]==='book');
 const LOCAL=["kaisen", "ringo", "wanko", "gyutan", "kiritan", "sakuran", "momo", "natto", "gyoza", "yakiman", "senbei", "rakka", "monja", "shumai", "onigiri", "masu", "kinpaku", "megane", "houtou", "oyaki", "gohei", "ocha", "misokatsu", "shinju", "yakimono", "wagashi", "takoyaki", "steak", "kakinoha", "ume", "nashi", "shijimi", "kibidango", "okonomi", "fugu", "sudachi", "udon", "mikan", "katsuo", "ramen", "ika", "kasutera", "suika", "toriten", "mango", "imo", "andagi"];
 const DK={ringo:["crate", "#d63a3a"],wanko:["lant", 0],gyutan:["lant", 1],kiritan:["bench", "#6b4226"],sakuran:["crate", "#d0263a"],momo:["crate", "#f6a5a0"],natto:["lant", 0],gyoza:["lant", 1],yakiman:["nobori", "#8a4b1f"],senbei:["bench", "#d9463b"],rakka:["crate", "#d6b07a"],monja:["lant", 1],shumai:["lant", 1],onigiri:["nobori", "#4a8a4a"],masu:["flag"],kinpaku:["bench", "#d4a020"],megane:["nobori", "#3a5a8a"],houtou:["lant", 0],oyaki:["bench", "#8a5a33"],gohei:["nobori", "#a0703a"],misokatsu:["lant", 1],shinju:["flag"],yakimono:["tanuki"],steak:["terrace"],kakinoha:["bench", "#3f7a3a"],ume:["crate", "#c0303a"],nashi:["crate", "#d8c860"],shijimi:["flag"],kibidango:["nobori", "#d9463b"],okonomi:["lant", 1],fugu:["flag"],sudachi:["crate", "#4a9a3a"],mikan:["crate", "#f0901e"],katsuo:["flag"],ramen:["lant", 1],ika:["flag"],kasutera:["terrace"],suika:["crate", "#3f9a3f"],toriten:["nobori", "#e0a040"],mango:["terrace"],imo:["nobori", "#8a3a7a"],andagi:["bench", "#2f9ab0"]};
 const TOWNS=['埼玉県川口市','千葉県船橋市','神奈川県藤沢市','東京都八王子市','茨城県つくば市','栃木県宇都宮市','群馬県高崎市','山梨県甲府市','長野県松本市','新潟県新潟市'];
-const ic={};for(const k in ICON)ic[k]=spr(ICON[k][0],ICON[k][1]);
+/* 明るい色のアイコンは、看板（クリーム色）と見分けやすいように、ふちを濃くする */
+function iconRows(rows,pal){const lum=c=>{const n=parseInt(c.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};const P={...pal},dk={};let nx=0;const keys='0123456789';
+ const out=rows.map((r,y)=>[...r].map((ch,x)=>{if(ch==='.'||!pal[ch]||lum(pal[ch])<.78)return ch;const e=[[0,-1],[0,1],[-1,0],[1,0]].some(([a,b])=>{const rr=rows[y+b];const c2=rr&&rr[x+a];return!c2||c2==='.'});if(!e)return ch;
+  if(!dk[ch]){dk[ch]=keys[nx++];P[dk[ch]]=shade(pal[ch],lum(pal[ch])>.85?.62:.72)}return dk[ch]}).join(''));return[out,P]}
+const ic={};for(const k in ICON)ic[k]=spr(...iconRows(ICON[k][0],ICON[k][1]));
 
 function shade(c,f){const n=parseInt(c.slice(1),16),m=v=>Math.max(0,Math.min(255,Math.round(v*f)));return'#'+((1<<24)|(m(n>>16)<<16)|(m(n>>8&255)<<8)|m(n&255)).toString(16).slice(1)}
 function mkc(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
@@ -944,7 +948,27 @@ function guest(t){const fm=Math.random()<.5,R=a=>pick(a);let h=R(HAIR.slice(0,3)
  const v=((kid?.3:t==='old'?.1:.15)+Math.random()*.2)*(Math.random()<.5?-1:1);return{sp,h,c,kid,x:Math.random()*W,y:86+Math.floor(Math.random()*12),v,f:Math.floor(Math.random()*20)}}
 function syncPeople(){const ls=viewLots().filter(Boolean),ev=curEv();let want=4+ls.length*3+ls.reduce((a,s)=>a+(s.kp.hosp-3)+(TRAIT[s.kp.trait].ppl||0),0);want=Math.round(want*(ev?EV[ev].ppl:1)*(curPh()==='night'?.5:1));want=Math.max(ev==='typhoon'?0:2,Math.min(want,44));
  const cl=ls.map(x=>CLIENT[x.k]);while(ppl.length<want){if(cl.length&&Math.random()<.5){ppl.push(guest(pick(cl)));continue}const fm=Math.random()<.5,h=pick(HAIR),c=pick(SHIRT),sp=person(h,c,pick(PANTS),fm?pick(['long','pony','bob']):'short',fm&&Math.random()<.6,{f:fm,old:h==='#c9c9c9',glasses:Math.random()<.15});ppl.push({sp,h,c,x:Math.random()*W,y:86+Math.floor(Math.random()*12),v:(0.15+Math.random()*0.25)*(Math.random()<.5?-1:1),f:Math.floor(Math.random()*20)})}ppl.length=want;ppl.sort((a,b)=>a.y-b.y)}
-function movePeople(){for(const p of ppl){p.x+=p.v;if(p.x>W+8)p.x=-8;if(p.x<-8)p.x=W+8}}
+/* お客さんの動き：ふつうに歩く(walk)／お店へ向かう(go)／行列に並ぶ(q)／お店の中(in) */
+const DOORX=i=>GATE+i*LOT+2+25,QX=(i,j)=>GATE+i*LOT+2+25-j*6;
+const qWant=s=>Math.min(4,(isPeak(s.k)?2:0)+(s.lv>=3?1:0)+(s.lv>=2&&isPeak(s.k)?1:0));
+let qT={};
+function goTo(p,tx,ty,ns){p.st='go';p.tx=tx;p.ty=ty;p.ns=ns}
+function movePeople(){const lots=viewLots();
+ for(const p of ppl){if(p.y0==null)p.y0=p.y;const st_=p.st||'walk';
+  if(st_!=='walk'&&(p.qi==null||!lots[p.qi])){p.st='walk';p.qi=null;p.hide=false}
+  if(!p.st||p.st==='walk'){p.x+=p.v;if(p.x>W+8)p.x=-8;if(p.x<-8)p.x=W+8;if(p.y!==p.y0)p.y+=Math.sign(p.y0-p.y)*.25;if(Math.abs(p.y-p.y0)<.3)p.y=p.y0;if(p.bag&&--p.bag.t<=0)p.bag=null;
+   /* ときどき、近くのお店にふらっと入る */
+   if(!mapMode&&Math.random()<.0015){const i=Math.floor((p.x-GATE)/LOT);if(lots[i]&&Math.abs(DOORX(i)-p.x)<26){p.qi=i;goTo(p,DOORX(i),84,'in')}}}
+  else if(p.st==='go'){const dx=p.tx-p.x,dy=p.ty-p.y,sp=Math.max(.35,Math.abs(p.v));p.face=dx>=0?1:-1;
+   if(Math.abs(dx)<=sp&&Math.abs(dy)<=.4){p.x=p.tx;p.y=p.ty;if(p.ns==='in'){p.st='in';p.hide=true;p.t=90+Math.floor(Math.random()*160)}else p.st='q'}
+   else{p.x+=Math.sign(dx)*Math.min(sp,Math.abs(dx));p.y+=Math.sign(dy)*Math.min(.3,Math.abs(dy))}}
+  else if(p.st==='in'){if(--p.t<=0){p.hide=false;p.st='walk';p.x=DOORX(p.qi);p.y=84;const s=lots[p.qi];p.bag={c:s?T[s.k].c:'#d9463b',t:600};p.qi=null;if(Math.random()<.5)p.v=-p.v}}}
+ /* 行列：人気の時間やLv.3のお店の前に並ぶ。先頭から順にお店に入る */
+ lots.forEach((s,i)=>{if(!s)return;const Q=ppl.filter(p=>p.qi===i&&(p.st==='q'||(p.st==='go'&&p.ns==='q'))).sort((a,b)=>a.qn-b.qn),want=mapMode?0:qWant(s);
+  Q.forEach((p,j)=>{p.qn=j;if(p.st==='q'&&Math.abs(p.x-QX(i,j))>.5)goTo(p,QX(i,j),88,'q')});
+  if(Q.length<want&&Math.random()<.02){const c=ppl.filter(p=>(!p.st||p.st==='walk')&&!p.kid&&Math.abs(p.x-QX(i,Q.length))<60);if(c.length){const p=pick(c);p.qi=i;p.qn=Q.length;goTo(p,QX(i,Q.length),88,'q')}}
+  qT[i]=(qT[i]||0)+1;if(Q.length&&qT[i]>200+(i*37)%90){qT[i]=0;const f=Q[0];if(f.st==='q')goTo(f,DOORX(i),84,'in')}
+  if(Q.length>want+1){const l=Q[Q.length-1];l.st='walk';l.qi=null}})}
 
 /* 描画 */
 let tick=0,lastEv,mapMode=false,fw=[];
@@ -963,7 +987,8 @@ function frame(){tick++;const[ph,ev]=scene(),lots=viewLots(),night=ph==='night';
    if(ev==='halloween'){G('#2b1d14',x+13,81,2,2);G('#2b1d14',x+12,83,4,1);G('#2b1d14',x+10,84,8,1);G('#e0762b',x+12,84,4,1)}}
   else drawLot(x,view==null&&st.tut===1&&Math.floor(tick/20)%2===0)});
  if(view==null)dh(OWN.r[0],25,84+(Math.floor(tick/30)%2));
- for(const p of ppl){const fr=Math.floor((tick+p.f)/12)%2,im=p.v>0?p.sp.r[fr]:p.sp.l[fr];if(p.kid)cx.drawImage(im,Math.round(p.x),p.y+3,im.width*.36,im.height*.36);else dh(im,Math.round(p.x),p.y)}
+ for(const p of [...ppl].sort((a,b)=>a.y-b.y)){if(p.hide)continue;const still=p.st==='q',dir=p.st==='go'?p.face:still?1:p.v>0?1:-1,fr=still?0:Math.floor((tick+p.f)/12)%2,im=dir>0?p.sp.r[fr]:p.sp.l[fr],X=Math.round(p.x),Y=Math.round(p.y);
+  if(p.kid)cx.drawImage(im,X,Y+3,im.width*.36,im.height*.36);else{dh(im,X,Y);if(p.bag){G('#3b2a1e',dir>0?X+5:X,Y+6,2,1);G(p.bag.c,dir>0?X+5:X,Y+7,2,3)}}}
  if(night||ev==='typhoon'){G(night?'rgba(10,14,44,.38)':'rgba(40,50,70,.2)',0,0,W,H)}
  if(night){for(const[x,y]of wins)G('#ffd27a',x,y,2,2);
   if(view==null&&st.kd==='open'){G('#ffe2a0',KDX+28,77,7,7);G('#e8f6fb',KDX+4,83,20,7);G('rgba(255,226,160,.2)',KDX+2,96,36,6);G('#ff7a5a',KDX+36,68,3,6);G('#ffe9a8',KDX+37,69,1,4)}
@@ -1008,7 +1033,7 @@ function drawMap(ph,ev,lots){const R=(col,x,y,w,h)=>{mx.fillStyle=col;mx.fillRec
   if(s.lv>=2){R('#3f9a3f',x-1,n?y+h:y-2,2,2);R('#3f9a3f',x+w-1,n?y+h:y-2,2,2)}
   if(s.lv>=3){R('#d9463b',x+1,n?y+h-6:y+4,2,2);R('#d9463b',x+w-3,n?y+h-6:y+4,2,2)}
   const L=s.kp.look,ky=n?y+h+1:y-4;R(HAIRC[L.hair],x+11,ky,2,1);R(SHIRT[L.shirt],x+11,ky+1,2,2)});
- for(const p of ppl){const X=Math.round(p.x/W*MW),Y=48+Math.round((p.y-86)/12*12);R(p.h,X,Y,2,1);R(p.c,X,Y+1,2,2)}
+ for(const p of ppl){if(p.hide)continue;const X=Math.round(p.x/W*MW),Y=48+Math.round((p.y-86)/12*12);R(p.h,X,Y,2,1);R(p.c,X,Y+1,2,2)}
  if(view==null){const o=st.kd==='open';R('#3a3a48',1,14,12,24);R(o?'#2c3e6a':'#6b6b78',2,15,10,22);R(o?'#f4a6c0':'#9a9aa6',4,34,6,3);if(o){R('#ffffff',6,24,2,2)}}
  if(view==null){R('#ffffff',13,52,3,1);R('#d9463b',14,52,1,1);R('#2f5d8a',13,53,3,2)}
  if(night||ev==='typhoon')R(night?'rgba(10,14,44,.42)':'rgba(40,50,70,.22)',0,0,MW,MH);
