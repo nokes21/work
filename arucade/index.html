@@ -22,7 +22,7 @@ body.tab-street #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .stage{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:5;background:#fff6e8;margin:-10px -12px 0;padding:10px 12px 8px;box-shadow:0 6px 8px -6px rgba(160,110,60,.25)}
 .appbar{position:sticky;top:0;z-index:26;background:rgba(255,253,248,.96);border-bottom:2px solid var(--line);box-shadow:0 2px 8px rgba(160,110,60,.12);padding-top:env(safe-area-inset-top)}
 .appbar .in{max-width:460px;margin:0 auto;height:52px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;padding:0 8px 0 12px}
-.logo{margin:0;font-size:17px;font-weight:400;line-height:1;white-space:nowrap;color:var(--acc);letter-spacing:1px;text-shadow:0 2px 0 #ffe0c4}
+.logo{margin:0;overflow:hidden;font-size:17px;font-weight:400;line-height:1;white-space:nowrap;color:var(--acc);letter-spacing:1px;text-shadow:0 2px 0 #ffe0c4}
 #barTitle{font-size:16px;letter-spacing:2px;color:var(--ink);white-space:nowrap}
 .barR{display:flex;justify-content:flex-end;align-items:center;gap:6px}
 .coin{display:flex;align-items:center;gap:4px;background:#fff3d6;border:2px solid var(--gold);border-radius:999px;padding:0 10px 0 4px;height:32px;font-size:15px;white-space:nowrap}
@@ -89,7 +89,7 @@ select{font:inherit;min-height:44px;border:3px solid var(--ink);border-radius:6p
 .arttip{position:absolute;right:8px;bottom:6px;margin:0;padding:3px 8px;background:rgba(43,29,20,.7);color:#fff;font-size:11px;line-height:1.4;border-radius:999px;pointer-events:none}
 .artsay{position:absolute;left:8px;right:8px;bottom:40%;margin:0;padding:6px 10px;background:#fff;border:2px solid var(--ink);border-radius:10px;font-size:13px;line-height:1.45;pointer-events:none}.artsay:before,.artsay:after{content:"";position:absolute;border-style:solid;border-color:transparent;border-bottom:0}.artsay:before{right:calc(15% - 2px);bottom:-12px;border-width:12px 10px 0;border-top-color:var(--ink)}.artsay:after{right:15%;bottom:-8px;border-width:9px 8px 0;border-top-color:#fff}
 .artsay.pop{animation:pop .18s ease-out}
-.barR .coin{cursor:pointer;position:relative;padding-right:4px;flex:none}.barR .coin:after{content:'+';flex:none;width:20px;height:20px;margin-left:2px;border-radius:50%;background:#e8643a;color:#fff;font-size:16px;line-height:20px;text-align:center;font-weight:700}
+.barR .coin{cursor:pointer;position:relative;padding-right:4px;flex:none;width:max-content;min-width:max-content}.barR .coin b{flex:none}.barR .cplus{flex:none;display:inline-block;width:20px;height:20px;margin-left:4px;border-radius:50%;background:#e8643a;color:#fff;font:700 16px/20px sans-serif;text-align:center}
 .kphero .hire{width:100%;margin:10px 0 0}.kpd{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:13px;align-items:baseline}.kpd dt{color:#8a7360;font-size:12px}.kpd dd{margin:0}.kpd dd small{display:block;color:#6b5440;font-size:12px}
 .lvnote{min-height:3em;line-height:1.5}.lvmsg{box-sizing:border-box;min-height:62px;display:flex;align-items:center;line-height:1.45}.lvmsg.idle{background:#f6ecd9;border-color:#e6d2b0;color:#8a7360}.msg{background:#fff3c4;border:2px solid var(--gold);border-radius:6px;padding:8px 10px;font-size:14px;margin:0 0 8px}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -315,7 +315,7 @@ body.tab-street .stage{position:static;box-shadow:none}
 <header class="appbar"><div class="in">
   <p class="logo">アルケード</p>
   <div id="barTitle">商店街</div>
-  <div class="barR"><span class="coin" id="coinBtn" role="button" tabindex="0" aria-label="コイン（タップで動画を見てコインをもらう）"><i aria-hidden="true"></i><b id="sCoin" style="font-weight:400">0</b></span><button class="gbtn" id="barGuide" aria-label="ゲームガイド"></button></div>
+  <div class="barR"><span class="coin" id="coinBtn" role="button" tabindex="0" aria-label="コイン（タップで動画を見てコインをもらう）"><i aria-hidden="true"></i><b id="sCoin" style="font-weight:400">0</b><span class="cplus" aria-hidden="true">+</span></span><button class="gbtn" id="barGuide" aria-label="ゲームガイド"></button></div>
 </div></header>
 <div id="app">
   <section class="tab" id="tab-street">
