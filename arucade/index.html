@@ -861,13 +861,18 @@ const faceA=portrait(KOMACHI,false),faceB=portrait(KOMACHI,true),faceO=portrait(
 const OWN=person('#26222c','#2f6a9a','#3b4a6a','pony',true,{f:true,sec:true});
 const HOBBY=['将棋','カラオケ','猫','盆栽','釣り','ゲーム','ラジオ体操','お笑い','銭湯','ガーデニング','落語','プロ野球'];
 const PREF=['北海道','青森','岩手','宮城','秋田','山形','福島','茨城','栃木','群馬','埼玉','千葉','東京','神奈川','新潟','富山','石川','福井','山梨','長野','岐阜','静岡','愛知','三重','滋賀','京都','大阪','兵庫','奈良','和歌山','鳥取','島根','岡山','広島','山口','徳島','香川','愛媛','高知','福岡','佐賀','長崎','熊本','大分','宮崎','鹿児島','沖縄'];
+/* お店の種類に合わせて、店主さんのセリフの言葉を入れかえる（本屋さんが「仕込み」と言わないように） */
+const RW={food:['仕込み','うまいもんを作る','「おいしい」','つまみ食い','いい匂いでしょ？'],goods:['品出し','いい品をそろえる','「いい品だね」','店先でのうたた寝','ばっちりだよ。'],flower:['水あげ','きれいな花をそろえる','「きれいだね」','店先でのうたた寝','いい香りでしょ？'],book:['本の整理','いい本をそろえる','「おもしろかった」','立ち読み','ばっちりだよ。']};
+const rw=(t,k)=>{if(typeof t!=='string')return t;const w=RW[ROLE[k]]||RW.food;return t.replace(/\{w\}/g,w[0]).replace(/\{g\}/g,w[1]).replace(/\{p\}/g,w[2]).replace(/\{s\}/g,w[3]).replace(/\{x\}/g,w[4])};
+function kOf(kp){for(const L of[st.lots,...(Array.isArray(st.friends)?st.friends.map(f=>f.lots):[])]){const x=L.find(y=>y&&y.kp===kp);if(x)return x.k}return null}
+const tLine=(kp,k)=>rw(pick(TRAIT[kp.trait].lines),k||kOf(kp));
 const TRAIT=[
  {n:'元気者',d:'売上+10%',inc:.1,lines:['いらっしゃいませー！今日も元気にいきましょう！','声出していきますよー！']},
- {n:'職人気質',d:'売上+20%',inc:.2,lines:['……うまいもんを作る。それだけだ。','……今日の出来は、まあまあだな。']},
+ {n:'職人気質',d:'売上+20%',inc:.2,lines:['……{g}。それだけだ。','……今日の出来は、まあまあだな。']},
  {n:'話し好き',d:'通りのお客さん+2人',ppl:2,lines:['ねえ聞いて、さっきのお客さんがね…','お隣さんとのおしゃべりが楽しくって！']},
  {n:'のんびり屋',d:'留守中の売上アップ',away:.5,lines:['ふぁ〜…いい天気ですねえ。','あわてず、ゆっくりでいいんですよ。']},
  {n:'倹約家',d:'改装費用-20%',cheap:.2,lines:['1円を笑う者は1円に泣くんですよ。','包装紙、ちゃんと再利用してます！']},
- {n:'早起き',d:'売上+5%',inc:.05,lines:['朝5時から仕込みしてますよ。','早起きは三文の徳、ってね！']},
+ {n:'早起き',d:'売上+5%',inc:.05,lines:['朝5時から{w}してますよ。','早起きは三文の徳、ってね！']},
  {n:'夢見がち',d:'たまに売上3倍の大当たり',lucky:true,lines:['いつかこの店を全国チェーンに…なんてね！','今日はなんだか、いいことが起きそう！']},
  {n:'人情家',d:'ほかのお店の売上+3%',aura:.03,lines:['困ったことがあったら、いつでも言ってね。','この商店街のみんなが大好きなんです。']}
 ];
@@ -910,7 +915,7 @@ function reviews(s,n,own){const kp=s.kp,m=MENU[s.k]||['名物'],r=rating(s),rnd=
  for(let i=pool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
  if(isPeak(s.k))pool.splice(2,0,PHN[PEAK[s.k]]+'に行くと、いつもにぎわってる！');const si=seasonItem(s.k);if(si)pool.unshift('季節限定の「'+si+'」、売り切れる前に買えた！');
  for(let i=0;i<n;i++){const sc=Math.max(1,Math.min(5,Math.round(r+(rnd()-.5)*1.4)));out.push({who:rnd()<.65?pk(GUESTK[CLIENT[s.k]]||GUEST):pk(GUEST),sc,t:pool[i]})}
- if(own&&st.tut>=3&&Array.isArray(st.friends)&&st.friends.length&&rnd()<.6){const f=pk(st.friends);out[out.length-1]={who:f.name+'さん（'+f.street+'・フレンド）',sc:Math.min(5,Math.max(3,Math.round(r))),t:pk(FRV).replace('{n}',kp.name).replace('{m}',pk(m)),fr:true}}
+ if(own&&st.tut>=3&&Array.isArray(st.friends)&&st.friends.length&&rnd()<.6){const f=pk(st.friends);out[out.length-1]={who:f.name+'さん（'+f.street+'・フレンド）',sc:Math.min(5,Math.max(3,Math.round(r))),t:pk(FRV).replace('{n}',kp.name).replace('{m}',pk(m)).replace('おいしかったです',ROLE[s.k]==='food'?'おいしかったです':'すてきでした'),fr:true}}
  return out}
 const FRV=['遊びに来ました！{m}、おいしかったです','{n}さんの笑顔に元気をもらいました','うちの商店街にもほしいお店！','{m}をおみやげに買って帰りました','また来ます！お店、すてきになりましたね'];
 const trainCost=kp=>kp.lv*50,rrCost=n=>20+10*n;
@@ -918,7 +923,7 @@ const trainCost=kp=>kp.lv*50,rrCost=n=>20+10*n;
 function lvUp(kp){kp.lv++;kp.xp=0;let sk=false;if(kp.lv%3===0&&kp.skill<5){kp.skill++;sk=true}return sk}
 function addXp(kp,n){const ups=[];while(n>0&&kp.lv<10){const need=kp.lv*30-kp.xp;if(n>=need){n-=need;ups.push(lvUp(kp))}else{kp.xp+=n;n=0}}return ups}
 const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
-function kpHTML(c,line,pre){const tr=TRAIT[c.trait];return'<div class="t">'+(pre?'<small>'+pre+'</small>':'')+'<b>'+c.name+'</b>（'+c.age+'歳・'+c.from+'出身）<small>店主Lv.'+(c.lv||1)+(c.xp!=null&&c.lv<10?'（経験 '+c.xp+'/'+c.lv*30+'）':'')+'</small><small>腕前 '+stars(c.skill)+'</small><small>接客 '+stars(c.hosp)+'</small><small>個性：'+tr.n+'（'+tr.d+'）／趣味：'+c.hobby+'</small>'+(line===false?'':'<small>「'+(line||pick(tr.lines))+'」</small>')+'</div>'}
+function kpHTML(c,line,pre){const tr=TRAIT[c.trait];return'<div class="t">'+(pre?'<small>'+pre+'</small>':'')+'<b>'+c.name+'</b>（'+c.age+'歳・'+c.from+'出身）<small>店主Lv.'+(c.lv||1)+(c.xp!=null&&c.lv<10?'（経験 '+c.xp+'/'+c.lv*30+'）':'')+'</small><small>腕前 '+stars(c.skill)+'</small><small>接客 '+stars(c.hosp)+'</small><small>個性：'+tr.n+'（'+tr.d+'）／趣味：'+c.hobby+'</small>'+(line===false?'':'<small>「'+(line||tLine(c))+'」</small>')+'</div>'}
 function bubble(i,txt){if(mapMode||!onPg(i))return;const d=document.createElement('div');d.className='bub';d.textContent=txt;d.style.left=Math.max(4,(LX(i)+2)*S-30)+'px';d.style.top=26*S+'px';$('inner').appendChild(d);setTimeout(()=>d.remove(),4600)}
 function rankUI(){const b=$('rankBox');if(!b||typeof RANKS==='undefined')return;const sc=score(),rk=rankOf(sc),ix=RANKS.indexOf(rk),nx=RANKS[ix+1],pct=nx?Math.round((sc-rk[0])/(nx[0]-rk[0])*100):100;
  b.innerHTML='<span class="rb" style="background:'+rk[3]+'">'+rk[1]+'</span><span class="rt"><b>'+rk[2]+'</b><span class="rg"><i style="width:'+pct+'%;background:'+rk[3]+'"></i></span><small>'+(nx?'ランク'+nx[1]+'「'+nx[2]+'」まで あと '+(nx[0]-sc).toLocaleString()+'pt':'最高ランクです！')+'</small></span>'}
@@ -1067,20 +1072,20 @@ const CHAT2=['妹のあかりに「お姉ちゃん、また書類さかさま」
  {t:'さっき、自分の影にびっくりしちゃいました…。',face:'oops'},'お客さんの「また来るね」が、いちばんうれしい言葉です！','昔はこの通り、お祭りの日は歩けないくらい混んでたんですよ。',''+'夢は、この商店街を「日本一」にすることです！…大きすぎますか？','たくさん歩いた日は、ごはんがおいしいですよね！','季節のイベント、次はなにかなあ。飾りつけ、手伝いますね！'];
 /* 店主さんとの会話（店主さんも話す） */
 const KT=[
- {a:['こまちちゃん、今日もいい天気だね！張り切っていこう！','声が大きすぎるって？元気がとりえだからさ！','さっきのお客さん、3回も「おいしい」って言ってくれたよ！'],r:['はい！わたしも負けてられません！','その元気、通りじゅうに届いてますよ！','すごい！わたしまでうれしくなっちゃいます！']},
- {a:['……今日の仕込み、うまくいった。','……弟子？まだ早い。','……こまち、つまみ食いはほどほどにな。'],r:['職人さんって、かっこいいです…！','いつか弟子入りさせてください！',{t:'え、見てたんですか…！',face:'oops'}]},
+ {a:['こまちちゃん、今日もいい天気だね！張り切っていこう！','声が大きすぎるって？元気がとりえだからさ！','さっきのお客さん、3回も{p}って言ってくれたよ！'],r:['はい！わたしも負けてられません！','その元気、通りじゅうに届いてますよ！','すごい！わたしまでうれしくなっちゃいます！']},
+ {a:['……今日の{w}、うまくいった。','……弟子？まだ早い。','……こまち、{s}はほどほどにな。'],r:['職人さんって、かっこいいです…！','いつか弟子入りさせてください！',{t:'え、見てたんですか…！',face:'oops'}]},
  {a:['こまちちゃん聞いて！さっきのお客さん、隣町から来たんだって！','ねえねえ、新しいお店の噂、聞いた？','お隣さんと話してたら、店番忘れちゃってた！'],r:['えっ、隣町からですか！宣伝の成果ですね！','聞きたいです！こっそり教えてください！','あはは…お客さん、待ってませんでした？']},
  {a:['ふぁ〜…こまちちゃん、おはよう…もうお昼？','急がなくても、お客さんはちゃんと来てくれるよ〜。','日なたぼっこしてたら、猫がひざに乗ってきてね…。'],r:['もうすぐお昼です！起きてください〜！','その落ち着き、見習いたいです…。','猫さん、うらやましいです！']},
  {a:['こまちちゃん、レシートの裏、メモに使えるよ。','電気はこまめに消す！これが大事。','仕入れ、まとめて買うと安くなるんだよ。'],r:['なるほど…！生活の知恵ですね！','わたしも小町堂でやってみます！','さすがです！商店街の財務大臣ですね！']},
- {a:['こまちちゃん、朝4時の商店街って静かでいいよ。','もう今日の仕込みは終わっちゃった！','早く寝て早く起きる、これが一番！'],r:['4時…！わたしはまだ夢の中です…。','はやい！もうお昼ごはんの時間みたいですね！',{t:'目覚まし3個でも起きられないんです…。',face:'oops'}]},
+ {a:['こまちちゃん、朝4時の商店街って静かでいいよ。','もう今日の{w}は終わっちゃった！','早く寝て早く起きる、これが一番！'],r:['4時…！わたしはまだ夢の中です…。','はやい！もうお昼ごはんの時間みたいですね！',{t:'目覚まし3個でも起きられないんです…。',face:'oops'}]},
  {a:['こまちちゃん、いつかこの商店街にテレビの取材が来ると思うんだ！','昨日、宝くじが当たる夢を見たよ！','このお店、いつか海外にも出したいなあ。'],r:['取材…！わたし、看板娘として映っちゃいます！？','正夢になったらいいですね！','世界の看板娘…じゃなくて、世界の名店ですね！']},
  {a:['こまちちゃん、ちゃんとごはん食べてる？','困ったことがあったら、いつでも言ってね。','お隣さんにおすそ分けしてきたよ。'],r:['はい！今日はコロッケ2個食べました！','ありがとうございます…心強いです！','商店街のこういうところ、大好きです！']}
 ];
-const KPH={morning:['朝の仕込み、いい匂いでしょ？','朝いちばんのお客さん、常連さんだったよ。'],day:['お昼は戦場だよ！','お昼のピーク、なんとか乗り切った！'],eve:['夕方は買い物帰りのお客さんが多いね。','夕焼けの商店街、きれいだよね。'],night:['そろそろ店じまいかな。','夜の明かり、なんだか落ちつくね。']};
-function keeperTalk(){const ss=shops();if(!ss.length)return null;const s=pick(ss),kp=s.kp,K=t=>({t,kp,sn:shopName(s)}),KK=(o,t)=>({t,kp:o.kp,sn:shopName(o)}),tr=KT[kp.trait]||KT[0],ix=st.lots.indexOf(s),opts=[];
+const KPH={morning:['朝の{w}、{x}','朝いちばんのお客さん、常連さんだったよ。'],day:['お昼は戦場だよ！','お昼のピーク、なんとか乗り切った！'],eve:['夕方は買い物帰りのお客さんが多いね。','夕焼けの商店街、きれいだよね。'],night:['そろそろ店じまいかな。','夜の明かり、なんだか落ちつくね。']};
+function keeperTalk(){const ss=shops();if(!ss.length)return null;const s=pick(ss),kp=s.kp,K=t=>({t:rw(t,s.k),kp,sn:shopName(s)}),KK=(o,t)=>({t:rw(t,o.k),kp:o.kp,sn:shopName(o)}),tr=KT[kp.trait]||KT[0],ix=st.lots.indexOf(s),opts=[];
  const j=Math.floor(Math.random()*tr.a.length);opts.push([K(tr.a[j]),tr.r[j]]);
  opts.push([K(pick(TRAIT[kp.trait].lines)),pick(['今日も絶好調ですね！','その調子です！','お客さん、たくさん来てますよ！'])]);
- opts.push([K('今日の「'+signature(s)+'」、自信作なんだ。こまちちゃんもどう？'),'いただきます！…ん〜っ、おいしい！',K('ふふ、お客さんにもそう言ってもらえるようにがんばるよ。')]);
+ opts.push(ROLE[s.k]==='food'?[K('今日の「'+signature(s)+'」、自信作なんだ。こまちちゃんもどう？'),'いただきます！…ん〜っ、おいしい！',K('ふふ、お客さんにもそう言ってもらえるようにがんばるよ。')]:[K('今日の「'+signature(s)+'」、自信作なんだ。こまちちゃんも見ていって！'),'わあ…！すてきです！',K('ふふ、お客さんにもそう言ってもらえるようにがんばるよ。')]);
  opts.push([K(pick(KPH[curPh()]))]);
  opts.push(['そういえば'+kp.name+'さん、'+kp.from+'の出身なんですよね？',K('そうそう、'+kp.from+'はいいところだよ。今度おみやげ持ってくるね！'),'わあ、楽しみにしてます！']);
  opts.push([kp.name+'さんの趣味って、'+kp.hobby+'なんですよね？',K('そう！休みの日はずっと'+kp.hobby+'。こまちちゃんも今度どう？'),'ぜひ！教えてください！']);
@@ -1163,7 +1168,7 @@ function buildSheet(i){const keys=Object.keys(T).filter(k=>!T[k].town||st.unlock
  openSheet(HD('空き地 '+(i+1)+'番 にお店を建てる','shop')+'<div class="bcount"><b>'+shops().length+'</b>/'+st.lots.length+'軒 建っています</div><div class="lineup" aria-label="いまの通りのならび">'+st.lots.map((x,j)=>Math.floor(j/LOTS)!==Math.floor(i/LOTS)?'':'<span class="lu'+(x?'':' e')+(j===i?' here':'')+'">'+(x?'<span data-icon="'+x.k+'"></span>':'<i>'+(j===i?'ここ':'')+'</i>')+'<small>'+(j+1)+'</small></span>').join('')+'</div><p class="note" style="margin:0 0 6px">'+(openFee()?'4軒目からは、お店の代金に開業の手続き代 '+openFee()+' コインがかかります（建てるほど少しずつ上がります）。':'最初の3軒までは、お店の代金だけで建てられます。')+'</p>'+keys.map(k=>{const own=st.lots.map((x,j)=>x&&x.k===k?j+1:0).filter(Boolean);return '<div class="row'+(own.length?' built':'')+'"><span data-icon="'+k+'"></span><div class="t">'+T[k].n+(T[k].town?'（ご当地）':'')+(own.length?'<span class="chip bt">建てています ×'+own.length+'（'+own.join('・')+'番）</span>':'')+'<small>売上 +'+T[k].inc+' コイン／分・'+ROLEN[ROLE[k]][0]+'のお店：'+ROLEN[ROLE[k]][1]+'</small><small>よく売れる時間：'+PHN[PEAK[k]]+'　お客さん：'+CLN[CLIENT[k]]+'</small>'+combosAt(st.lots,i,k).map(n=>'<span class="chip cb">となりと「'+n+'」！</span>').join('')+(seasonItem(k)?'<span class="chip ss">いまは季節限定「'+seasonItem(k)+'」</span>':'')+'</div><button data-a="build" data-k="'+k+'" data-i="'+i+'"'+(st.coins<buildCost(k)?' disabled':'')+'>'+buildCost(k)+' コイン</button></div>'}).join('')+(st.unlocked.length<LOCAL.length?'<p class="note">ご当地のお店は、初めての町を訪れると解放されます。</p>':''));fillIcons()}
 let cands=[];
 function candSheet(i,k,rr){cands=[];while(cands.length<3){const c=genKeeper(k);if(!cands.some(x=>x.name===c.name)&&!shops().some(x=>x.kp.name===c.name))cands.push(c)}cands.i=i;cands.k=k;cands.rr=rr;const rc=rrCost(rr);
- openSheet(HD(T[k].n+'を開きたい人が来ました','keeper')+'<p class="note" style="margin:0 0 6px">店主を1人選んでください（開店費 '+buildCost(k)+' コイン）</p>'+cands.map((c,j)=>kpHero(c,null,j,'<button class="hire" data-a="hire" data-j="'+j+'"'+(st.coins<buildCost(k)?' disabled':'')+'>'+c.name+'さんに任せる</button>')).join('')+'<button class="close" data-a="reroll"'+(st.coins<rc?' disabled':'')+'>ほかの人を探す（'+rc+' コイン）</button>'+adBtn('reroll','ほかの人を探す（無料）'));fillFaces(cands);sbox.querySelectorAll('.kptop canvas').forEach(c=>c.classList.add('big'))}
+ openSheet(HD(T[k].n+'を開きたい人が来ました','keeper')+'<p class="note" style="margin:0 0 6px">店主を1人選んでください（開店費 '+buildCost(k)+' コイン）</p>'+cands.map((c,j)=>kpHero(c,null,j,'<button class="hire" data-a="hire" data-j="'+j+'"'+(st.coins<buildCost(k)?' disabled':'')+'>'+c.name+'さんに任せる</button>',k)).join('')+'<button class="close" data-a="reroll"'+(st.coins<rc?' disabled':'')+'>ほかの人を探す（'+rc+' コイン）</button>'+adBtn('reroll','ほかの人を探す（無料）'));fillFaces(cands);sbox.querySelectorAll('.kptop canvas').forEach(c=>c.classList.add('big'))}
 function featHTML(s){const cb=combosOf(s),si=seasonItem(s.k),pk=isPeak(s.k);
  return'<div><b>'+ROLEN[ROLE[s.k]][0]+'のお店</b>'+ROLEN[ROLE[s.k]][1]+'</div>'+
  '<div><b>よく売れる時間</b>'+PHN[PEAK[s.k]]+'（売上1.5倍）'+(pk?'<span class="chip pk">いまが稼ぎどき！</span>':'')+'</div>'+
@@ -1181,9 +1186,9 @@ function shopSheet(i,msg,edit){const s=st.lots[i],t=T[s.k],kp=s.kp,bn=st.bonds.f
  '<h3>お店をたたむ</h3><div class="row bye"><div class="t">'+kp.name+'さんとお別れします<small>お店はなくなり、空き地になります。お店の道具を引き取ってもらえます（+'+byeBack(s)+' コイン）</small></div><button class="ghost" data-a="byeSheet" data-i="'+i+'">お別れ…</button></div>');
  sbox.querySelector('.shartw').append(shopArt(s));artTalk(s);fillIcons();fillFaces([kp]);const f=sbox.querySelector('.kphero canvas');if(f)f.classList.add('big');if(edit){const n=$('shopNameIn');n.focus();n.select()}}
 /* お店詳細の店主カード：顔の横に名前とLv.、その下を横いっぱいに使う */
-function kpHero(kp,bn,fi,extra){bn=bn||[];const tr=TRAIT[kp.trait],R=(l,v)=>'<dt>'+l+'</dt><dd>'+v+'</dd>';
+function kpHero(kp,bn,fi,extra,k){bn=bn||[];const tr=TRAIT[kp.trait],R=(l,v)=>'<dt>'+l+'</dt><dd>'+v+'</dd>';
  return '<div class="kphero"><div class="kptop"><span data-face="'+(fi||0)+'"></span><div class="kpi"><span class="lvb kl">店主 <b>Lv.'+kp.lv+'</b><i>/10</i></span><b class="kpn">'+kp.name+'</b><small>'+kp.age+'歳・'+kp.from+'出身</small>'+'</div></div>'+
- '<p class="kpq">「'+pick(tr.lines)+'」</p><dl class="kpd">'+R('腕前',stars(kp.skill))+R('接客',stars(kp.hosp))+R('個性',tr.n+'<small>'+tr.d+'</small>')+R('趣味',kp.hobby)+(bn.length?R('仲良し',bn.join('、')+'<small>売上+'+bn.length*5+'%</small>'):'')+'</dl>'+(extra||'')+'</div>'}
+ '<p class="kpq">「'+tLine(kp,k)+'」</p><dl class="kpd">'+R('腕前',stars(kp.skill))+R('接客',stars(kp.hosp))+R('個性',tr.n+'<small>'+tr.d+'</small>')+R('趣味',kp.hobby)+(bn.length?R('仲良し',bn.join('、')+'<small>売上+'+bn.length*5+'%</small>'):'')+'</dl>'+(extra||'')+'</div>'}
 /* ヘッダーのコインをタップ：動画を見てコインをもらう */
 const coinAdGain=()=>Math.max(100,Math.round(shops().reduce((a,s)=>a+shopInc(s),0)*30));
 function coinAdSheet(msg){openSheet(HD('コインをもらう','ads')+(msg?'<p class="msg">'+msg+'</p>':'')+'<div class="row"><div class="t">いまのコイン<small>お店の売上・おでかけ・おすそ分けでたまります</small></div><b>'+st.coins.toLocaleString()+'</b></div><p class="note" style="margin:6px 0 10px">動画を1本見ると、お店の売上30分ぶん（最低100コイン）がもらえます。</p>'+adBtn('coin','コインをもらう（+'+coinAdGain().toLocaleString()+'）'))}
@@ -1195,7 +1200,7 @@ function byeSheet(i){const s=st.lots[i],kp=s.kp;openSheet(HD('お店をたたむ
  '<button class="main" style="width:100%" data-a="bye" data-i="'+i+'">お店をたたむ（+'+byeBack(s)+' コイン）</button><button class="close" data-a="byeNo" data-i="'+i+'" style="margin-top:8px">やめておく</button>',true);fillFaces([kp])}
 /* お店詳細：絵の中の店主さんをタップすると、いろんなセリフ */
 function kpLines(s){const kp=s.kp,tr=TRAIT[kp.trait],m=MENU[s.k]||['名物'];
- return [...tr.lines,...((KT[kp.trait]||KT[0]).a||[]).filter(t=>typeof t==='string'),'今日のおすすめは「'+signature(s)+'」です！','「'+m[1]+'」も、ぜひ食べてみてくださいね。'.replace('食べて',ROLE[s.k]==='food'?'食べて':'見て'),
+ return [...tr.lines.map(t=>rw(t,s.k)),...((KT[kp.trait]||KT[0]).a||[]).filter(t=>typeof t==='string').map(t=>rw(t,s.k)),'今日のおすすめは「'+signature(s)+'」です！','「'+m[1]+'」も、ぜひ食べてみてくださいね。'.replace('食べて',ROLE[s.k]==='food'?'食べて':'見て'),
   'お休みの日は、'+kp.hobby+'をしてるんですよ。',kp.from+'から出てきて、この商店街でお店を開けるなんて…夢みたいです。','お客さんに「'+(PRAISE[s.k]||'また来ます')+'」って言ってもらえたんです！',
   (PEAK[s.k]?PHN[PEAK[s.k]]+'がいちばん忙しいんです。':'')+'手が足りないときは、こまちちゃんに手伝ってもらってます。','お店Lv.'+s.lv+'…まだまだ、これからですよ！'.replace('まだまだ、これからですよ！',s.lv>=3?'ここまで来られたのは、みなさんのおかげです。':'まだまだ、これからですよ！'),
   isPeak(s.k)?'いまが稼ぎどき！いらっしゃいませー！':'いまはちょっとひと息。お茶でもいかがですか？'].filter(Boolean)}
@@ -1548,7 +1553,7 @@ $('evSel').addEventListener('change',e=>{evSel=e.target.value;updScene()});
 /* タイマー */
 setInterval(()=>{let tot=0;const own=view==null;if(st.kd==='open'){const v=kdInc();tot+=v;own&&pg===0&&float(KDX+12,'+'+v)}st.lots.forEach((s,i)=>{if(!s)return;let v=shopInc(s);if(TRAIT[s.kp.trait].lucky&&Math.random()<.1){v*=3;own&&bubble(i,'大当たり！')}tot+=v;own&&onPg(i)&&float(LX(i)+10,'+'+v);
   const ups=addXp(s.kp,1+(hasBook()&&Math.random()<.5?1:0));if(ups.length&&own)bubble(i,'店主Lv.'+s.kp.lv+'になりました！'+(ups[0]?'腕前も★アップ！':''))});hud();if(!tot)return;addSales(tot);st.coins+=tot;hud();save()},60000);
-setInterval(()=>{const lots=pgLots(),idx=lots.map((s,i)=>s?i:-1).filter(i=>i>=0);if(!idx.length||sheet.classList.contains('on'))return;const i=pick(idx);bubble(PB()+i,pick(TRAIT[lots[i].kp.trait].lines))},12000);
+setInterval(()=>{const lots=pgLots(),idx=lots.map((s,i)=>s?i:-1).filter(i=>i>=0);if(!idx.length||sheet.classList.contains('on'))return;const i=pick(idx);bubble(PB()+i,rw(pick(TRAIT[lots[i].kp.trait].lines),lots[i].k))},12000);
 setInterval(()=>{if(st.tut>=3&&view==null&&!sheet.classList.contains('on')&&Math.random()<.5)chatter(true)},40000);
 setInterval(()=>{if(Math.random()<.45)staffEvent()},45000);
 setInterval(kdCheck,5000);
