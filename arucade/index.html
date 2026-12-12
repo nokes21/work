@@ -205,21 +205,20 @@ button.adv:disabled{background:#8a9aaa}
 /* タイトル */
 #title{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;background:#e6f3fb;overflow:auto;padding:0 16px calc(70px + env(safe-area-inset-bottom))}
 #title.on{display:flex}
-#tBg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;z-index:-1}
-#title::before{content:'';position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,250,241,.85) 75%);z-index:-1;pointer-events:none}
-.tplate{margin-top:max(56px,10vh);background:#fffdf8;border:3px solid #fff;outline:3px solid var(--acc);border-radius:18px;padding:14px 26px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 8px 20px rgba(60,40,20,.25);animation:float 3s ease-in-out infinite}
+#tBg{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+.tplate{margin-top:max(28px,5vh);background:#fffdf8;border:3px solid #fff;outline:3px solid var(--acc);border-radius:18px;padding:14px 26px 16px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 8px 20px rgba(60,40,20,.25);animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
 .tplate canvas{width:48px;height:48px;padding:10px;box-sizing:content-box;background:#f0784a;border:3px solid #fff;outline:2px solid var(--gold);border-radius:50%;image-rendering:pixelated}
 .tplate h2{margin:0;font-weight:400;font-size:38px;line-height:1.1;color:var(--acc);letter-spacing:5px;text-shadow:0 3px 0 #ffe0c4}
 .tpill{margin-top:10px;background:#e8692e;color:#fff;border-radius:999px;padding:4px 16px;font-size:14px;letter-spacing:2px;font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif;font-weight:700}
-.tplate h2{line-height:0}.wmk{display:block;width:min(64vw,260px);height:auto}.splogo .wmk{width:min(70vw,280px)}.splogo small{margin-top:6px}
+.tplate h2{line-height:0}.wmk{display:block;width:min(56vw,220px);height:auto}.tplate{padding:12px 20px 12px}.splogo .wmk{width:min(70vw,280px)}.splogo small{margin-top:6px}
 .tmenu{margin-top:auto;width:min(360px,100%);background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px;box-shadow:0 6px 16px rgba(60,40,20,.18)}
 .tmenu>button{width:100%}
 .tmenu h3{margin:0;font-weight:400;font-size:18px}
 .tg{margin:0;font-size:13px;background:#eef6fb;border-left:4px solid #2f6f8f;border-radius:6px;padding:6px 10px;color:#2f4f62}
 .tmenu .fl{margin-top:0}
 .tmenu[hidden]{display:none}
-.tcopy{margin:12px 0 0;font-size:12px;color:#8a6a50}
+.tcopy{margin:12px 0 0;font-size:12px;color:#f3e6d3;text-shadow:0 1px 0 rgba(0,0,0,.5)}
 .tad{position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateX(-50%);width:320px;max-width:calc(100% - 16px);height:50px;display:flex;align-items:center;justify-content:center;gap:8px;background:repeating-linear-gradient(45deg,#e9e2d2,#e9e2d2 8px,#ddd4c0 8px,#ddd4c0 16px);border:2px dashed #8a7a62;color:#5a4a3a;font-size:13px;border-radius:4px}
 .namebox button{min-height:44px;font-size:14px;flex:none}
 .aid{font-size:22px!important;letter-spacing:2px}
@@ -1534,7 +1533,16 @@ $('barGuide').addEventListener('click',()=>openGuide(TABG[tab]||'basics'));
 const tEl=$('title'),tBg=$('tBg');let tTimer=null;
 for(const id of['spIcon','tIcon']){const e=$(id);if(e){const ic=spr(...NI.street);e.getContext('2d').drawImage(ic,0,0)}}
 {const w=$('spWalk').getContext('2d');let f=0;const t=setInterval(()=>{if(!document.body.contains($('spWalk'))){clearInterval(t);return}w.clearRect(0,0,14,24);w.drawImage(OWN.r[f^=1],0,0)},260)}
-function drawTitleBg(){const r=innerWidth/innerHeight,h=H*2,w=Math.min(cv.width,Math.round(h*r));tBg.width=w;tBg.height=h;const x=tBg.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(cv,0,0,w,h,0,0,w,h)}
+/* タイトルの背景：ゲートと手前のお店3軒ぶんを、ロゴとボタンのあいだに収めて見せる */
+function drawTitleBg(){const k=cv.width/W,vw=innerWidth,vh=innerHeight;if(tBg.width!==vw||tBg.height!==vh){tBg.width=vw;tBg.height=vh}
+ const x=tBg.getContext('2d');x.imageSmoothingEnabled=false;
+ const pl=document.querySelector('.tplate').getBoundingClientRect(),mn=($('tMenu').hidden?$('tLog'):$('tMenu')).getBoundingClientRect(),gap=Math.max(120,mn.top-pl.bottom);
+ const sc=Math.max(vw/(GATE+LOT*3),gap/(H*.8)),dh=Math.round(H*sc),y=Math.round(pl.bottom-H*.16*sc),sw=Math.min(W,vw/sc);
+ const px=(a,b)=>{const d=cv.getContext('2d').getImageData(a,b,1,1).data;return'rgb('+d[0]+','+d[1]+','+d[2]+')'};
+ x.fillStyle=px(Math.round(GATE*k*.5),2);x.fillRect(0,0,vw,vh);x.fillStyle=px(Math.round(GATE*k*.5),cv.height-2);x.fillRect(0,y+dh-2,vw,vh);
+ x.drawImage(cv,0,0,Math.round(sw*k),cv.height,0,y,Math.round(sw*sc),dh);
+ x.font=Math.round(5*sc)+"px 'DotGothic16',monospace";x.textAlign='center';x.textBaseline='middle';const gt=st.name||'ひだまり';x.fillStyle='#000';x.fillText(gt,28*sc,y+36.5*sc+2);x.fillStyle='#fff6dc';x.fillText(gt,28*sc,y+36.5*sc)}
+addEventListener('resize',()=>{if(tEl.classList.contains('on'))drawTitleBg()});
 function showTitle(){booted=false;$('tripFab').hidden=true;q=[];cur=null;dlg.classList.remove('on');closeSheet();regOpen=false;$('tStart').textContent=st.tut>0?'つづきから':'はじめる';$('tMenu').hidden=false;$('tLog').hidden=true;tEl.classList.add('on');drawTitleBg();clearInterval(tTimer);tTimer=setInterval(drawTitleBg,150);$('tStart').focus()}
 function boot(){clearInterval(tTimer);tEl.classList.remove('on');booted=true;setTab('street');renderFab();start();setTimeout(checkInvite,900)}
 $('tStart').addEventListener('click',boot);
