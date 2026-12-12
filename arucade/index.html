@@ -224,7 +224,7 @@ button.adv:disabled{background:#8a9aaa}
 .aid{font-size:22px!important;letter-spacing:2px}
 @media (prefers-reduced-motion:reduce){.tplate,#spWalk,.dots::after{animation:none}}
 .jmap{background:#cfe8f5;border:2px solid var(--ink);border-radius:10px;padding:8px;margin:6px 0 10px}
-.jmap canvas{display:block;width:100%;max-width:300px;margin:0 auto;height:auto;image-rendering:pixelated}
+.jmap canvas{display:block;width:100%;max-width:300px;margin:0 auto;height:auto;image-rendering:pixelated}#jmap{cursor:pointer}.jtap{margin:2px 0 0;text-align:center;font-size:11px;color:#4a6a80}.pfst{display:inline-block;margin:0 0 4px;padding:2px 10px;border-radius:999px;background:#eee4d2;color:#6b5440;font-size:12px}.pfst.v{background:#ffe9a8;color:#6b4a10}
 .jdone[hidden]{display:none}.jdone{margin:8px 0 0;padding:8px 10px;background:#fff3c4;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.jdone b{font-weight:400;color:#c0532e;font-size:16px}.jdone small{color:#6b5440;font-size:12px}.jdone button{margin:2px 0 0;flex-basis:100%;padding:8px 10px;font-size:14px}
 .jpdone{background:#cfe8f5;border:2px solid var(--ink);border-radius:10px;padding:8px;text-align:center}.jpdone canvas{width:100%;max-width:240px;image-rendering:pixelated}.jpt{margin:4px 0 0;font-size:18px;color:#c0532e}
 .letter{margin:10px 0 0;padding:12px 14px;background:#fffdf6;border:2px solid #e6d2b0;border-radius:8px;font-size:14px;line-height:1.7}.letter p{margin:0 0 8px}.letter .sig{text-align:right;margin:10px 0 0;color:#6b5440;font-size:13px}
@@ -361,7 +361,7 @@ body.tab-street .stage{position:static;box-shadow:none}
     <div class="hd"><h2>ご当地図鑑</h2><button class="gbtn" data-g="book" aria-label="ガイド：ご当地図鑑"></button></div>
     <p style="margin:0 0 4px">到着した都道府県で、はじめての訪問なら<b style="font-weight:400;color:#c0392b">お土産</b>がもらえます（+50コイン）。行った県は地図に色がつきます。</p>
     <p style="margin:0">47都道府県それぞれに<b style="font-weight:400;color:#c0392b">ご当地のお店</b>があります。初めての県に着くと、そこのお店を呼べるようになり、地図に旗が立ちます。</p>
-    <div class="jmap"><canvas id="jmap" role="img" aria-label="日本地図"></canvas><p class="jlg"><i class="f" style="margin-left:0"></i>訪れた県（旗はご当地のお店）<span id="jCount"></span></p><div id="jDone" class="jdone" hidden></div></div>
+    <div class="jmap"><canvas id="jmap" role="img" aria-label="日本地図"></canvas><p class="jlg"><i class="f" style="margin-left:0"></i>訪れた県（旗はご当地のお店）<span id="jCount"></span></p><p class="jtap">都道府県をタップすると、お店やお土産が見られます</p><div id="jDone" class="jdone" hidden></div></div>
     <div class="btns"><button id="bookBtn" style="grid-column:1/-1">ご当地のお店を見る</button></div>
   </section>
   </section>
@@ -1551,6 +1551,15 @@ $('kdTest').addEventListener('click',()=>{const m=$('setMsg');if(st.tut<3){m.tex
  $('verTap').addEventListener('click',()=>{clearTimeout(vtT);vtT=setTimeout(()=>vt=0,1500);if(++vt>=5){vt=0;const on=!document.body.classList.contains('dev');devOn(on);const m=$('setMsg');m.textContent=on?'テスト用の表示をオンにしました。':'テスト用の表示をオフにしました。';m.hidden=false}})}
 $('coinBtn').addEventListener('click',()=>{if(!cur&&!sheet.classList.contains('on'))coinAdSheet()});$('coinBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('coinBtn').click()}});
 $('jDone').addEventListener('click',e=>{if(e.target.closest('button'))allJpSheet()});
+/* 日本地図の都道府県をタップ → その県のご当地のお店・お土産・訪れた町 */
+function prefAt(cv,e){const r=cv.getBoundingClientRect(),gx=(e.clientX-r.left)/r.width*12,gy=(e.clientY-r.top)/r.height*12;const p=JPREF.find(([n,x,y,w=1,h=1])=>gx>=x&&gx<x+w&&gy>=y&&gy<y+h);return p?p[0]:null}
+$('jmap').addEventListener('click',e=>{const pf=prefAt($('jmap'),e);if(pf)prefSheet(pf)});
+function prefSheet(pf){const k=localOf(pf),u=k&&st.unlocked.includes(k),tw=st.towns.filter(t=>prefOf(t)===pf),v=tw.length>0,own=k?st.lots.filter(x=>x&&x.k===k).length:0;
+ openSheet(HD(pf,'move')+'<p class="pfst'+(v?' v':'')+'">'+(v?'訪れた県・'+tw.length+'回':'まだ訪れていません')+'</p>'+
+ '<h3>ご当地のお店</h3>'+(k?'<div class="row"><span data-icon="'+k+'"></span><div class="t">'+(u?T[k].n+(own?'<span class="chip bt">建てています ×'+own+'</span>':''):'？？？')+
+  (u?'<small>看板メニュー：'+MENU[k].join('・')+'</small><small>よく売れる時間：'+PHN[PEAK[k]]+'　お客さん：'+CLN[CLIENT[k]]+'</small><small>「'+PRAISE[k]+'」</small>':'<small>'+pf+'に行くと解放されます</small>')+'</div></div>':'<p class="note">ありません</p>')+
+ '<h3>お土産</h3><div class="row"><div class="t">'+(v?MIYAGE[pf]:'？？？')+'<small>'+(v?pf+'でもらったお土産です':pf+'に行くともらえます')+'</small></div></div>'+
+ '<h3>訪れた町</h3><p class="note">'+(v?[...new Set(tw.map(t=>t.slice(pf.length)||t))].join('、'):'まだありません')+'</p>');fillIcons();if(k&&!u){const c=sbox.querySelector('.row canvas');if(c)c.style.filter='brightness(0)'}}
 $('jpTest').addEventListener('click',()=>{st.allJp=null;JPREF.forEach(p=>{if(!st.towns.some(t=>prefOf(t)===p[0]))st.towns.push(p[0]+'（テスト）')});save();renderMove();say(jpDone())});
 $('coinTest').addEventListener('click',()=>{st.coins+=99999;hud();save();const m=$('setMsg');m.textContent='コインを99,999増やしました（いま '+st.coins.toLocaleString()+' コイン）。';m.hidden=false});
 $('lbTest').addEventListener('click',()=>{if(st.tut<3){$('setMsg').textContent='チュートリアルが終わると試せます。';$('setMsg').hidden=false;return}if(st.lb)st.lb.last='';save();lbSheet()});
