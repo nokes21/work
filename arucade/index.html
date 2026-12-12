@@ -217,7 +217,7 @@ button.adv:disabled{background:#8a9aaa}
 @media (prefers-reduced-motion:reduce){.tplate,#spWalk,.dots::after{animation:none}}
 .jmap{background:#cfe8f5;border:2px solid var(--ink);border-radius:10px;padding:8px;margin:6px 0 10px}
 .jmap canvas{display:block;width:100%;max-width:300px;margin:0 auto;height:auto;image-rendering:pixelated}
-.jdone{margin:8px 0 0;padding:8px 10px;background:#fff3c4;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.jdone b{font-weight:400;color:#c0532e;font-size:16px}.jdone small{color:#6b5440;font-size:12px}.jdone button{margin:2px 0 0;flex-basis:100%;padding:8px 10px;font-size:14px}
+.jdone[hidden]{display:none}.jdone{margin:8px 0 0;padding:8px 10px;background:#fff3c4;border:2px solid var(--gold);border-radius:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.jdone b{font-weight:400;color:#c0532e;font-size:16px}.jdone small{color:#6b5440;font-size:12px}.jdone button{margin:2px 0 0;flex-basis:100%;padding:8px 10px;font-size:14px}
 .jpdone{background:#cfe8f5;border:2px solid var(--ink);border-radius:10px;padding:8px;text-align:center}.jpdone canvas{width:100%;max-width:240px;image-rendering:pixelated}.jpt{margin:4px 0 0;font-size:18px;color:#c0532e}
 .letter{margin:10px 0 0;padding:12px 14px;background:#fffdf6;border:2px solid #e6d2b0;border-radius:8px;font-size:14px;line-height:1.7}.letter p{margin:0 0 8px}.letter .sig{text-align:right;margin:10px 0 0;color:#6b5440;font-size:13px}
 .jlg{margin:6px 0 0;font-size:12px;color:#4a3626;display:flex;align-items:center;gap:4px;flex-wrap:wrap}.jlg i{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);border-radius:2px}.jlg i.v{background:#8fcf6b}.jlg i.f{background:#ffd66b;margin-left:8px}.jlg span{margin-left:auto}
@@ -350,8 +350,8 @@ body.tab-street .stage{position:static;box-shadow:none}
   <section class="panel">
     <div class="hd"><h2>ご当地図鑑</h2><button class="gbtn" data-g="book" aria-label="ガイド：ご当地図鑑"></button></div>
     <p style="margin:0 0 4px">到着した都道府県で、はじめての訪問なら<b style="font-weight:400;color:#c0392b">お土産</b>がもらえます（+50コイン）。行った県は地図に色がつきます。</p>
-    <p style="margin:0">大阪・京都・静岡・香川・北海道では、その土地の<b style="font-weight:400;color:#c0392b">ご当地のお店</b>を呼べるようになり、地図に旗が立ちます。</p>
-    <div class="jmap"><canvas id="jmap" role="img" aria-label="日本地図"></canvas><p class="jlg"><i class="v"></i>訪れた<i class="f"></i>ご当地のお店<span id="jCount"></span></p><div id="jDone" class="jdone" hidden></div></div>
+    <p style="margin:0">47都道府県それぞれに<b style="font-weight:400;color:#c0392b">ご当地のお店</b>があります。初めての県に着くと、そこのお店を呼べるようになり、地図に旗が立ちます。</p>
+    <div class="jmap"><canvas id="jmap" role="img" aria-label="日本地図"></canvas><p class="jlg"><i class="f" style="margin-left:0"></i>訪れた県（旗はご当地のお店）<span id="jCount"></span></p><div id="jDone" class="jdone" hidden></div></div>
     <div class="btns"><button id="bookBtn" style="grid-column:1/-1">ご当地のお店を見る</button></div>
   </section>
   </section>
@@ -496,7 +496,49 @@ const ICON={
  ocha:[["...s....","....s...","...s....",".gggggg.",".gwwwwg.",".gwwwwgg",".gggggg.","..gggg.."],{s:'#cccccc',g:'#3f7a3f',w:'#8fcf6f'}],
  udon:[["........",".wwwwww.","wwwwwwww","rrrrrrrr",".rrrrrr.","..rrrr..","...dd...","........"],{w:'#f5f0dc',r:'#c0392b',d:'#6b4226'}],
  kaisen:[["........",".oooooo.","oorooroo","kkkkkkkk",".kkkkkk.","..kkkk..","........","........"],{o:'#f39c12',r:'#e74c3c',k:'#2c3e50'}],
- wagashi:[["...pp...","...pp...","...ww...","...ww...","...gg...","...gg...","....d...","....d..."],{p:'#f4a6c0',w:'#fdf6e3',g:'#8fbf6f',d:'#8a6d3b'}]
+ wagashi:[["...pp...","...pp...","...ww...","...ww...","...gg...","...gg...","....d...","....d..."],{p:'#f4a6c0',w:'#fdf6e3',g:'#8fbf6f',d:'#8a6d3b'}],
+ ringo:[["...g....", "..gd....", ".rrrrr..", "rrwrrrr.", "rrrrrrr.", "rrrrrrr.", ".rrrrr..", "..r.r..."],{"r": "#d63a3a", "w": "#ff9a9a", "g": "#3f9a3f", "d": "#6b4226"}],
+ wanko:[["........", "..rrrr..", ".rssssr.", "..rrrr..", "..rrrr..", ".rssssr.", "..rrrr..", "........"],{"r": "#b03a2e", "s": "#8a7a5a"}],
+ gyutan:[["........", ".pppp...", "pppppp..", ".pppppp.", "..pppppp", "...pppp.", "wwwwwwww", "........"],{"p": "#c9756b", "w": "#ffffff"}],
+ kiritan:[["......d.", ".....d..", "....wc..", "...wcw..", "..wcw...", ".cw.....", "d.......", "........"],{"w": "#f1d9a0", "c": "#c98a3e", "d": "#8a6d3b"}],
+ sakuran:[["....g...", "...gg...", "..g..g..", ".g....g.", "rr...rr.", "rwr.rwr.", "rrr.rrr.", ".r...r.."],{"r": "#d0263a", "w": "#ff8a9a", "g": "#3f9a3f"}],
+ momo:[["....g...", "...gg...", ".pppppp.", "pppwpppp", "ppppppkp", "pppppkpp", ".pppppp.", "..pppp.."],{"p": "#f6a5a0", "w": "#fff0f0", "k": "#e97a80", "g": "#3f9a3f"}],
+ natto:[["...d....", "..yyy...", ".yyyyy..", ".ybbby..", ".ybbby..", ".yyyyy..", "..yyy...", "...d...."],{"y": "#d8b860", "b": "#a06a2a", "d": "#8a6d3b"}],
+ gyoza:[["........", "..wwww..", ".wwwwww.", "wwwwwwww", "wwwwwwww", "bbbbbbbb", ".bbbbbb.", "........"],{"w": "#f3e3c0", "b": "#c9852e"}],
+ yakiman:[["........", "........", "bb.bb.bb", "bmbbmbbm", "bb.bb.bb", "dddddddd", "........", "........"],{"b": "#8a4b1f", "m": "#c97a3a", "d": "#c9a77a"}],
+ senbei:[["........", "..bbbb..", ".bbccbb.", "bbbccbbb", "bbbbbbbb", ".bbbbbb.", "..bbbb..", "........"],{"b": "#c98a3e", "c": "#3a3a3a"}],
+ rakka:[["...pp...", "..pppp..", "..pkpp..", "...pp...", "..pppp..", "..ppkp..", "...pp...", "........"],{"p": "#d6b07a", "k": "#a8803a"}],
+ monja:[["......s.", ".....s..", "..mmmm..", ".mmymmm.", "mmmmmymm", "kkkkkkkk", "k......k", "........"],{"m": "#b8864a", "y": "#f2c14e", "s": "#aaaaaa", "k": "#3a3a3a"}],
+ shumai:[["...gg...", "..wwww..", ".wwwwww.", ".wyyyyw.", ".wyyyyw.", ".wwwwww.", "dddddddd", "........"],{"w": "#f3e3c0", "y": "#e2b07a", "g": "#7bbf5a", "d": "#c0392b"}],
+ onigiri:[["...ww...", "..wwww..", ".wwwwww.", ".wwwwww.", "wwwwwwww", "wwkkkkww", "wwkkkkww", "........"],{"w": "#fbfbf2", "k": "#2c3e2c"}],
+ masu:[["........", ".dddddd.", "dppppppd", "dpwppwpd", "dppppppd", ".dddddd.", "..gggg..", "........"],{"p": "#f08a8a", "w": "#ffd0d0", "d": "#8a6d3b", "g": "#3f9a3f"}],
+ kinpaku:[["y......y", ".yyyyyy.", ".yYYYYy.", ".yYyyYy.", ".yYyyYy.", ".yYYYYy.", ".yyyyyy.", "y......y"],{"y": "#e0b020", "Y": "#fff0a0"}],
+ megane:[["........", "........", "kkk..kkk", "kbkkkkbk", "kbk..kbk", "kkk..kkk", "........", "........"],{"k": "#2c2c2c", "b": "#bfe3f0"}],
+ houtou:[["........", ".nnonnn.", "nnnnoonn", "bbbbbbbb", ".bbbbbb.", "..bbbb..", "...dd...", "........"],{"n": "#e8d8a8", "o": "#e8892e", "b": "#3a3a3a", "d": "#6b4226"}],
+ oyaki:[["........", "..bbbb..", ".bwwwwb.", "bwwbwwwb", "bwwwwbwb", ".bwwwwb.", "..bbbb..", "........"],{"b": "#b07a4a", "w": "#f0dcb0"}],
+ gohei:[["...bb...", "..bmmb..", "..bmmb..", "..bmmb..", "..bmmb..", "...bb...", "...dd...", "...dd..."],{"b": "#8a4b1f", "m": "#d8b070", "d": "#c9a77a"}],
+ misokatsu:[["........", ".kkkkkk.", "kmmmmmmk", "kmmmmmmk", "kkkkkkkk", "gggggggg", "........", "........"],{"k": "#5a3018", "m": "#c98a3e", "g": "#7bbf5a"}],
+ shinju:[["........", "...ww...", "..wWWw..", ".wWWWWw.", ".wWWWWw.", "..wWWw..", "..ssss..", ".ssssss."],{"w": "#d8d0e8", "W": "#ffffff", "s": "#8a7a9a"}],
+ yakimono:[["........", "..bbbb..", "...bb...", "..bbbb..", ".bbccbb.", ".bbbbbb.", "..bbbb..", "........"],{"b": "#a0603a", "c": "#d89a60"}],
+ steak:[["........", "........", ".mmmmmm.", "mmwmmmmm", "mmmmmwmm", ".mmmmmm.", "kkkkkkkk", "........"],{"m": "#8a2e22", "w": "#e8b0a0", "k": "#3a3a3a"}],
+ kakinoha:[["........", "...gg...", "..gGGg..", ".gGGGGg.", ".gGGGGg.", "..gGGg..", "...gg...", "....d..."],{"g": "#2f6a2f", "G": "#6aaa4a", "d": "#8a6d3b"}],
+ ume:[["...dd...", "..dddd..", ".wwwwww.", ".wrwrrw.", ".wrrwrw.", ".wwwwww.", "..wwww..", "........"],{"w": "#efe6d0", "r": "#c0303a", "d": "#8a6d3b"}],
+ nashi:[["....d...", "...yy...", "..yyyy..", "..yyyy..", ".yyyyyy.", "yyyyyyyy", ".yyyyyy.", "..yyyy.."],{"y": "#d8c860", "d": "#6b4226"}],
+ shijimi:[["........", "........", "..kkkk..", ".kKkKkk.", "kkkkkkkk", "k.kkkk.k", "........", "........"],{"k": "#3a3a40", "K": "#6a6a78"}],
+ kibidango:[["........", "........", "yy.yy.yy", "yyyyyyyy", "yy.yy.yy", "dddddddd", "........", "........"],{"y": "#e8d090", "d": "#c9a77a"}],
+ okonomi:[["........", "..g..g..", ".bbbbbb.", "bkkbkkbb", "bbbbbbbb", ".bbbbbb.", "........", "........"],{"b": "#c98a3e", "k": "#5a3018", "g": "#7bbf5a"}],
+ fugu:[[".s.s.s..", "sbbbbbs.", ".bwbbbbb", "bbbbbbbt", ".wwwwwbt", "swwwwws.", ".s.s.s..", "........"],{"b": "#d8b060", "w": "#ffffff", "t": "#c99a40", "s": "#8a6d3b"}],
+ sudachi:[["....g...", "...g....", "..gggg..", ".gGgggg.", ".gggggg.", ".gggggg.", "..gggg..", "........"],{"g": "#4a9a3a", "G": "#a8d880"}],
+ mikan:[["...g....", "..oo....", ".oooooo.", "ooOooooo", "oooooooo", "oooooooo", ".oooooo.", "..oooo.."],{"o": "#f0901e", "O": "#ffc070", "g": "#3f9a3f"}],
+ katsuo:[["........", "........", "krkrkrkr", "rRrRrRrR", "rRrRrRrR", "krkrkrkr", "wwwwwwww", "........"],{"k": "#3a2a2a", "r": "#b03a3a", "R": "#e06a6a", "w": "#ffffff"}],
+ ramen:[["....kk..", "...kk...", ".wwywwww", "wwyyywww", "rrrrrrrr", ".rrrrrr.", "..rrrr..", "........"],{"w": "#f5e8c8", "y": "#f2c14e", "k": "#3a3a3a", "r": "#c0392b"}],
+ ika:[["...ww...", "..wwww..", ".wwwwww.", ".wkwwkw.", ".wwwwww.", "w.w.w.w.", "w.w.w.w.", ".w...w.."],{"w": "#e8c0d8", "k": "#3a3a3a"}],
+ kasutera:[["........", "bbbbbbbb", "yyyyyyyy", "yyyyyyyy", "yyyyyyyy", "yyyyyyyy", "bbbbbbbb", "........"],{"b": "#8a4b1f", "y": "#f2c860"}],
+ suika:[["rrrrrrrr", "rkrrrkrr", ".rrrrrr.", ".rrkrrr.", "..rrrr..", "..rrrr..", "...gg...", "........"],{"r": "#e8404a", "k": "#2a2a2a", "g": "#3f9a3f"}],
+ toriten:[["........", ".yy..yy.", "yyyyyyyy", "yYyyyyYy", ".yy..yy.", "........", "wwwwwwww", "........"],{"y": "#e8c070", "Y": "#ffe0a0", "w": "#ffffff"}],
+ mango:[["....g...", "...g....", "..oooo..", ".ooRRoo.", ".oRRRRo.", "..oRRo..", "...oo...", "........"],{"o": "#f5b030", "R": "#e8502e", "g": "#3f9a3f"}],
+ imo:[["........", ".....pp.", "...pppp.", ".ppppyp.", "ppppppp.", "pyppp...", "pp......", "........"],{"p": "#8a3a7a", "y": "#f2c860"}],
+ andagi:[["........", ".bbb....", "bcbbb...", "bbbbb...", ".bbbbbb.", "...bcbbb", "...bbbbb", "....bbb."],{"b": "#c9782e", "c": "#e8a860"}]
 };
 const T={
  korokke:{n:'コロッケ屋',c:'#d9463b',cost:60,inc:1},
@@ -509,20 +551,62 @@ const T={
  ocha:{n:'お茶屋',c:'#4d8a3a',cost:250,inc:7,town:'静岡県静岡市'},
  udon:{n:'うどん屋',c:'#b8862f',cost:250,inc:7,town:'香川県高松市'},
  kaisen:{n:'海鮮丼屋',c:'#2c6f8f',cost:250,inc:7,town:'北海道札幌市'},
- wagashi:{n:'和菓子屋',c:'#b0577a',cost:250,inc:7,town:'京都府京都市'}
+ wagashi:{n:'和菓子屋',c:'#b0577a',cost:250,inc:7,town:'京都府京都市'},
+ ringo:{n:"りんご屋",c:'#d63a3a',cost:250,inc:7,town:"青森県弘前市"},
+ wanko:{n:"わんこそば屋",c:'#b03a2e',cost:250,inc:7,town:"岩手県盛岡市"},
+ gyutan:{n:"牛たん屋",c:'#8a3a2e',cost:250,inc:7,town:"宮城県仙台市"},
+ kiritan:{n:"きりたんぽ屋",c:'#c98a3e',cost:250,inc:7,town:"秋田県秋田市"},
+ sakuran:{n:"さくらんぼ屋",c:'#d0263a',cost:250,inc:7,town:"山形県東根市"},
+ momo:{n:"もも屋",c:'#e97a80',cost:250,inc:7,town:"福島県福島市"},
+ natto:{n:"納豆屋",c:'#b8902e',cost:250,inc:7,town:"茨城県水戸市"},
+ gyoza:{n:"餃子屋",c:'#c9852e',cost:250,inc:7,town:"栃木県宇都宮市"},
+ yakiman:{n:"焼きまんじゅう屋",c:'#8a4b1f',cost:250,inc:7,town:"群馬県前橋市"},
+ senbei:{n:"せんべい屋",c:'#a8692e',cost:250,inc:7,town:"埼玉県草加市"},
+ rakka:{n:"落花生屋",c:'#b8864a',cost:250,inc:7,town:"千葉県八街市"},
+ monja:{n:"もんじゃ屋",c:'#5a6a8a',cost:250,inc:7,town:"東京都中央区"},
+ shumai:{n:"シウマイ屋",c:'#c0392b',cost:250,inc:7,town:"神奈川県横浜市"},
+ onigiri:{n:"おにぎり屋",c:'#4a8a4a',cost:250,inc:7,town:"新潟県新潟市"},
+ masu:{n:"ます寿司屋",c:'#e07a7a',cost:250,inc:7,town:"富山県富山市"},
+ kinpaku:{n:"金箔屋",c:'#d4a020',cost:250,inc:7,town:"石川県金沢市"},
+ megane:{n:"めがね屋",c:'#3a5a8a',cost:250,inc:7,town:"福井県鯖江市"},
+ houtou:{n:"ほうとう屋",c:'#b86a2e',cost:250,inc:7,town:"山梨県甲府市"},
+ oyaki:{n:"おやき屋",c:'#8a6a3a',cost:250,inc:7,town:"長野県長野市"},
+ gohei:{n:"五平餅屋",c:'#a0703a',cost:250,inc:7,town:"岐阜県高山市"},
+ misokatsu:{n:"みそかつ屋",c:'#6b3a1e',cost:250,inc:7,town:"愛知県名古屋市"},
+ shinju:{n:"真珠屋",c:'#8a7aaa',cost:250,inc:7,town:"三重県鳥羽市"},
+ yakimono:{n:"焼き物屋",c:'#a0603a',cost:250,inc:7,town:"滋賀県甲賀市"},
+ steak:{n:"ステーキ屋",c:'#8a2e22',cost:250,inc:7,town:"兵庫県神戸市"},
+ kakinoha:{n:"柿の葉寿司屋",c:'#3f7a3a',cost:250,inc:7,town:"奈良県奈良市"},
+ ume:{n:"梅干し屋",c:'#c0303a',cost:250,inc:7,town:"和歌山県みなべ町"},
+ nashi:{n:"梨屋",c:'#c8b840',cost:250,inc:7,town:"鳥取県鳥取市"},
+ shijimi:{n:"しじみ屋",c:'#4a4a5a',cost:250,inc:7,town:"島根県松江市"},
+ kibidango:{n:"きびだんご屋",c:'#d8b060',cost:250,inc:7,town:"岡山県岡山市"},
+ okonomi:{n:"お好み焼き屋",c:'#c98a3e',cost:250,inc:7,town:"広島県広島市"},
+ fugu:{n:"ふぐ屋",c:'#d8a040',cost:250,inc:7,town:"山口県下関市"},
+ sudachi:{n:"すだち屋",c:'#4a9a3a',cost:250,inc:7,town:"徳島県徳島市"},
+ mikan:{n:"みかん屋",c:'#f0901e',cost:250,inc:7,town:"愛媛県松山市"},
+ katsuo:{n:"かつお屋",c:'#b03a3a',cost:250,inc:7,town:"高知県高知市"},
+ ramen:{n:"ラーメン屋",c:'#c0392b',cost:250,inc:7,town:"福岡県福岡市"},
+ ika:{n:"いか屋",c:'#c070a0',cost:250,inc:7,town:"佐賀県唐津市"},
+ kasutera:{n:"カステラ屋",c:'#c9862e',cost:250,inc:7,town:"長崎県長崎市"},
+ suika:{n:"すいか屋",c:'#e8404a',cost:250,inc:7,town:"熊本県熊本市"},
+ toriten:{n:"とり天屋",c:'#e0a040',cost:250,inc:7,town:"大分県別府市"},
+ mango:{n:"マンゴー屋",c:'#f07a2e',cost:250,inc:7,town:"宮崎県宮崎市"},
+ imo:{n:"さつまいも屋",c:'#8a3a7a',cost:250,inc:7,town:"鹿児島県鹿児島市"},
+ andagi:{n:"サーターアンダギー屋",c:'#e0782e',cost:250,inc:7,town:"沖縄県那覇市"}
 };
 
 /* お店の種類ごとのちがい */
 const PHN={morning:'朝',day:'昼',eve:'夕方',night:'夜'};
-const PEAK={korokke:'eve',yaoya:'morning',sakana:'morning',hana:'day',pan:'morning',hon:'day',takoyaki:'night',ocha:'day',udon:'night',kaisen:'day',wagashi:'eve'};
-const ROLE={korokke:'food',yaoya:'goods',sakana:'goods',hana:'flower',pan:'food',hon:'book',takoyaki:'food',ocha:'goods',udon:'food',kaisen:'food',wagashi:'food'};
+const PEAK={korokke:'eve',yaoya:'morning',sakana:'morning',hana:'day',pan:'morning',hon:'day',takoyaki:'night',ocha:'day',udon:'night',kaisen:'day',wagashi:'eve',ringo:"morning",wanko:"night",gyutan:"night",kiritan:"eve",sakuran:"day",momo:"day",natto:"morning",gyoza:"night",yakiman:"eve",senbei:"day",rakka:"day",monja:"night",shumai:"day",onigiri:"morning",masu:"day",kinpaku:"day",megane:"day",houtou:"eve",oyaki:"morning",gohei:"eve",misokatsu:"night",shinju:"day",yakimono:"day",steak:"night",kakinoha:"day",ume:"morning",nashi:"day",shijimi:"morning",kibidango:"day",okonomi:"night",fugu:"night",sudachi:"day",mikan:"day",katsuo:"eve",ramen:"night",ika:"day",kasutera:"day",suika:"day",toriten:"eve",mango:"day",imo:"eve",andagi:"day"};
+const ROLE={korokke:'food',yaoya:'goods',sakana:'goods',hana:'flower',pan:'food',hon:'book',takoyaki:'food',ocha:'goods',udon:'food',kaisen:'food',wagashi:'food',ringo:"goods",wanko:"food",gyutan:"food",kiritan:"food",sakuran:"goods",momo:"goods",natto:"goods",gyoza:"food",yakiman:"food",senbei:"goods",rakka:"goods",monja:"food",shumai:"food",onigiri:"food",masu:"food",kinpaku:"goods",megane:"goods",houtou:"food",oyaki:"food",gohei:"food",misokatsu:"food",shinju:"goods",yakimono:"goods",steak:"food",kakinoha:"food",ume:"goods",nashi:"goods",shijimi:"goods",kibidango:"food",okonomi:"food",fugu:"food",sudachi:"goods",mikan:"goods",katsuo:"food",ramen:"food",ika:"food",kasutera:"food",suika:"goods",toriten:"food",mango:"goods",imo:"food",andagi:"food"};
 const ROLEN={food:['食べ物','お客さんが集まる（1日の来場者+20人）'],goods:['お買い物','売上+15%'],flower:['花','両どなりのお店の評判+0.3'],book:['本','店主さんみんなの経験がたまりやすい']};
 const COMBO=[['yaoya','sakana','台所コンビ'],['korokke','yaoya','おかずコンビ'],['pan','hana','おしゃれ通り'],['hon','pan','ブックカフェ通り'],['korokke','takoyaki','食べ歩き横丁'],['ocha','wagashi','茶屋町'],['sakana','kaisen','港町コンビ'],['udon','takoyaki','粉もん通り'],['hana','wagashi','和みの小径'],['hon','ocha','ひと休み通り']];
 const SEASON={shogatsu:{wagashi:'花びら餅',sakana:'お正月の鯛',ocha:'大福茶'},sakura:{hana:'桜の枝',wagashi:'花見だんご',ocha:'桜茶',pan:'桜あんぱん'},natsu:{takoyaki:'お祭りたこ焼き',korokke:'屋台コロッケ',kaisen:'夏の生うに丼',udon:'冷やしうどん'},halloween:{pan:'かぼちゃパン',hana:'ハロウィンの寄せ植え',korokke:'かぼちゃコロッケ'},xmas:{pan:'シュトーレン',hana:'クリスマスリース',hon:'クリスマスの絵本'},nenmatsu:{sakana:'年越しの数の子',yaoya:'おせちの野菜セット',udon:'年越しうどん'}};
-const CLIENT={korokke:'kid',yaoya:'mom',sakana:'mom',hana:'young',pan:'mom',hon:'student',takoyaki:'kid',ocha:'old',udon:'worker',kaisen:'tourist',wagashi:'old'};
+const CLIENT={korokke:'kid',yaoya:'mom',sakana:'mom',hana:'young',pan:'mom',hon:'student',takoyaki:'kid',ocha:'old',udon:'worker',kaisen:'tourist',wagashi:'old',ringo:"mom",wanko:"worker",gyutan:"worker",kiritan:"old",sakuran:"young",momo:"young",natto:"mom",gyoza:"worker",yakiman:"kid",senbei:"old",rakka:"old",monja:"young",shumai:"tourist",onigiri:"worker",masu:"tourist",kinpaku:"tourist",megane:"student",houtou:"worker",oyaki:"old",gohei:"kid",misokatsu:"worker",shinju:"young",yakimono:"old",steak:"young",kakinoha:"tourist",ume:"old",nashi:"mom",shijimi:"mom",kibidango:"kid",okonomi:"worker",fugu:"tourist",sudachi:"mom",mikan:"kid",katsuo:"worker",ramen:"worker",ika:"tourist",kasutera:"old",suika:"kid",toriten:"kid",mango:"young",imo:"kid",andagi:"tourist"};
 const CLN={kid:'子どもたち',mom:'夕飯や朝ごはんの買い物の人',young:'お祝いを探す若い人',student:'学生さん',old:'お年寄り',worker:'会社員',tourist:'旅行の人'};
 const GUESTK={kid:['下校中の小学生','近所の子ども'],mom:['子育て中のママ','夕飯の買い物中の主婦'],young:['となり町のお姉さん','デート中のカップル'],student:['部活帰りの高校生','近くの大学生'],old:['散歩中のおじいちゃん','常連のおばあちゃん'],worker:['会社帰りの会社員','昼休みの会社員'],tourist:['旅行で来た人','出張中の人']};
-const DECO={korokke:'のぼり旗',yaoya:'野菜の木箱',sakana:'大漁旗',hana:'花のアーチ',pan:'テラス席',hon:'本のワゴン',takoyaki:'赤ちょうちん',ocha:'縁台と和傘',udon:'のれんとちょうちん',kaisen:'大漁旗と浮き玉',wagashi:'縁台と和傘'};
+const DECO={korokke:'のぼり旗',yaoya:'野菜の木箱',sakana:'大漁旗',hana:'花のアーチ',pan:'テラス席',hon:'本のワゴン',takoyaki:'赤ちょうちん',ocha:'縁台と和傘',udon:'のれんとちょうちん',kaisen:'大漁旗と浮き玉',wagashi:'縁台と和傘',ringo:"りんごの木箱",wanko:"のれんとちょうちん",gyutan:"赤ちょうちん",kiritan:"縁台と和傘",sakuran:"さくらんぼの木箱",momo:"桃の木箱",natto:"のれんとちょうちん",gyoza:"赤ちょうちん",yakiman:"のぼり旗",senbei:"縁台と和傘",rakka:"落花生の木箱",monja:"赤ちょうちん",shumai:"中華ちょうちん",onigiri:"新米ののぼり旗",masu:"大漁旗",kinpaku:"金色の縁台と和傘",megane:"めがねののぼり旗",houtou:"のれんとちょうちん",oyaki:"縁台と和傘",gohei:"のぼり旗",misokatsu:"赤ちょうちん",shinju:"浮き玉と旗",yakimono:"たぬきの置物",steak:"テラス席",kakinoha:"縁台と和傘",ume:"梅干しの木箱",nashi:"梨の木箱",shijimi:"大漁旗",kibidango:"のぼり旗",okonomi:"赤ちょうちん",fugu:"大漁旗",sudachi:"すだちの木箱",mikan:"みかんの木箱",katsuo:"大漁旗",ramen:"赤ちょうちん",ika:"大漁旗",kasutera:"テラス席",suika:"すいかの木箱",toriten:"のぼり旗",mango:"テラス席",imo:"のぼり旗",andagi:"縁台とパラソル"};
 const isPeak=k=>curPh()===PEAK[k];
 const peakMul=k=>isPeak(k)?1.5:curPh()==='night'?.7:1;
 const seasonItem=k=>{const e=curEv();return e&&SEASON[e]&&SEASON[e][k]||null};
@@ -531,7 +615,9 @@ function combosAt(lots,i,k){k=k||(lots[i]&&lots[i].k);if(!k)return[];const out=[
 const combosOf=s=>{const L=lotsOf(s);return combosAt(L,L.indexOf(s))};
 const allCombos=()=>{const set=new Set();st.lots.forEach((x,i)=>combosAt(st.lots,i).forEach(n=>set.add(n)));return[...set]};
 const hasBook=()=>shops().some(x=>ROLE[x.k]==='book');
-const LOCAL=['takoyaki','ocha','udon','kaisen','wagashi'];
+/* ご当地のお店：47都道府県に1軒ずつ（北から順） */
+const LOCAL=["kaisen", "ringo", "wanko", "gyutan", "kiritan", "sakuran", "momo", "natto", "gyoza", "yakiman", "senbei", "rakka", "monja", "shumai", "onigiri", "masu", "kinpaku", "megane", "houtou", "oyaki", "gohei", "ocha", "misokatsu", "shinju", "yakimono", "wagashi", "takoyaki", "steak", "kakinoha", "ume", "nashi", "shijimi", "kibidango", "okonomi", "fugu", "sudachi", "udon", "mikan", "katsuo", "ramen", "ika", "kasutera", "suika", "toriten", "mango", "imo", "andagi"];
+const DK={ringo:["crate", "#d63a3a"],wanko:["lant", 0],gyutan:["lant", 1],kiritan:["bench", "#6b4226"],sakuran:["crate", "#d0263a"],momo:["crate", "#f6a5a0"],natto:["lant", 0],gyoza:["lant", 1],yakiman:["nobori", "#8a4b1f"],senbei:["bench", "#d9463b"],rakka:["crate", "#d6b07a"],monja:["lant", 1],shumai:["lant", 1],onigiri:["nobori", "#4a8a4a"],masu:["flag"],kinpaku:["bench", "#d4a020"],megane:["nobori", "#3a5a8a"],houtou:["lant", 0],oyaki:["bench", "#8a5a33"],gohei:["nobori", "#a0703a"],misokatsu:["lant", 1],shinju:["flag"],yakimono:["tanuki"],steak:["terrace"],kakinoha:["bench", "#3f7a3a"],ume:["crate", "#c0303a"],nashi:["crate", "#d8c860"],shijimi:["flag"],kibidango:["nobori", "#d9463b"],okonomi:["lant", 1],fugu:["flag"],sudachi:["crate", "#4a9a3a"],mikan:["crate", "#f0901e"],katsuo:["flag"],ramen:["lant", 1],ika:["flag"],kasutera:["terrace"],suika:["crate", "#3f9a3f"],toriten:["nobori", "#e0a040"],mango:["terrace"],imo:["nobori", "#8a3a7a"],andagi:["bench", "#2f9ab0"]};
 const TOWNS=['埼玉県川口市','千葉県船橋市','神奈川県藤沢市','東京都八王子市','茨城県つくば市','栃木県宇都宮市','群馬県高崎市','山梨県甲府市','長野県松本市','新潟県新潟市'];
 const ic={};for(const k in ICON)ic[k]=spr(ICON[k][0],ICON[k][1]);
 
@@ -716,6 +802,12 @@ function deco3(x,y,k){const F=(c,a,b,w,h)=>{cx.fillStyle=c;cx.fillRect(a,b,w,h)}
  else if(k==='ocha')bench('#d9463b');
  else if(k==='wagashi')bench('#8a5ab0');
  else if(k==='udon'){F('#2c3e70',x+23,y+20,10,7);F('#f1e0bd',x+28,y+22,1,5);F('#ffffff',x+25,y+23,2,2);F('#ffffff',x+30,y+23,2,2);lant(false)}
+ else if(DK[k]){const d=DK[k];
+  if(d[0]==='flag')flag();else if(d[0]==='bench')bench(d[1]);else if(d[0]==='lant')lant(!!d[1]);
+  else if(d[0]==='crate'){for(const j of[0,8]){F('#a0703a',x+3+j,y+38,7,6);F('#7a5a2a',x+3+j,y+40,7,1)}for(const a of[4,7,12,15])F(d[1],x+a,y+36,2,2)}
+  else if(d[0]==='nobori'){F('#6b4226',x-1,y+14,1,30);F(d[1],x-4,y+16,3,15);F('#ffffff',x-4,y+16,3,1);for(const b of[19,23,27])F('#ffffff',x-3,y+b,1,2)}
+  else if(d[0]==='terrace'){F('#6b4226',x+10,y+27,1,17);for(let a=0;a<15;a++){F(a%4<2?T[k].c:'#ffffff',x+3+a,y+27,1,2)}F(T[k].c,x+6,y+26,9,1);F('#a0703a',x+6,y+38,9,1);F('#a0703a',x+5,y+40,1,4);F('#a0703a',x+15,y+40,1,4)}
+  else if(d[0]==='tanuki'){F('#3a2a1a',x+2,y+33,7,1);F('#6b4226',x+3,y+31,5,2);F('#8a5a33',x+3,y+34,5,4);F('#f1e0bd',x+4,y+35,1,1);F('#f1e0bd',x+6,y+35,1,1);F('#8a5a33',x+2,y+38,7,6);F('#d9c49c',x+4,y+39,3,4);F('#3a2a1a',x+9,y+39,1,4)}}
  else if(k==='kaisen'){flag();F('#7fc8e8',x+2,y+39,4,4);F('#3a6a8a',x+2,y+41,4,1);F('#7fc8e8',x+7,y+40,3,3);F('#ffffff',x+3,y+39,1,1);F('#c9b48a',x+1,y+43,10,1)}
  else lant(false)}
 function drawKD(x,y,open){const G=(c,a,b,w,h)=>{cx.fillStyle=c;cx.fillRect(a,b,w,h)};
@@ -788,8 +880,8 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shopName=s=>s.nm||(s.kp.name+'の'+T[s.k].n);
 
 /* お店の評判（口コミ）：お店の種類と店主の個性・接客で変わる */
-const MENU={korokke:['揚げたてコロッケ','メンチカツ','カレーコロッケ'],yaoya:['朝どれトマト','旬のとうもろこし','甘いにんじん'],sakana:['アジの干物','本日のお刺身','焼きサバ'],hana:['季節のブーケ','ミニひまわり','ちいさな多肉植物'],pan:['焼きたてメロンパン','カレーパン','あんバターサンド'],hon:['店主のおすすめ文庫','絵本コーナー','むかしの地図'],takoyaki:['ソースたこ焼き','ねぎポン酢たこ焼き','明石焼き'],ocha:['新茶','抹茶ソフト','ほうじ茶ラテ'],udon:['かけうどん','ぶっかけうどん','肉うどん'],kaisen:['いくら丼','三色丼','ウニ丼'],wagashi:['桜もち','みたらし団子','どら焼き']};
-const PRAISE={korokke:'外はサクサク、中はほくほく！',yaoya:'野菜がみずみずしくて、甘い！',sakana:'目利きが確か。脂ののりがちがう',hana:'花が長持ちする。部屋が明るくなった',pan:'朝から行列。焼きたての香りがたまらない',hon:'思わぬ一冊に出会える本棚',takoyaki:'外カリッ、中トロッ。本場の味！',ocha:'香りがぜんぜんちがう',udon:'コシがすごい。だしも最後まで飲んだ',kaisen:'ネタが分厚くて、こぼれそう！',wagashi:'上品な甘さで、お茶がすすむ'};
+const MENU={korokke:['揚げたてコロッケ','メンチカツ','カレーコロッケ'],yaoya:['朝どれトマト','旬のとうもろこし','甘いにんじん'],sakana:['アジの干物','本日のお刺身','焼きサバ'],hana:['季節のブーケ','ミニひまわり','ちいさな多肉植物'],pan:['焼きたてメロンパン','カレーパン','あんバターサンド'],hon:['店主のおすすめ文庫','絵本コーナー','むかしの地図'],takoyaki:['ソースたこ焼き','ねぎポン酢たこ焼き','明石焼き'],ocha:['新茶','抹茶ソフト','ほうじ茶ラテ'],udon:['かけうどん','ぶっかけうどん','肉うどん'],kaisen:['いくら丼','三色丼','ウニ丼'],wagashi:['桜もち','みたらし団子','どら焼き'],ringo:["ふじりんご", "アップルパイ", "りんごジュース"],wanko:["わんこそば", "盛岡冷麺", "じゃじゃ麺"],gyutan:["牛たん定食", "牛たんシチュー", "ずんだもち"],kiritan:["きりたんぽ鍋", "みそたんぽ", "いぶりがっこ"],sakuran:["佐藤錦", "さくらんぼゼリー", "ラ・フランス"],momo:["あかつき", "桃のパフェ", "白桃ジュース"],natto:["わら納豆", "そぼろ納豆", "干しいも"],gyoza:["焼き餃子", "水餃子", "揚げ餃子"],yakiman:["焼きまんじゅう", "こんにゃく田楽", "ひもかわうどん"],senbei:["手焼きせんべい", "ぬれせんべい", "ざらめせんべい"],rakka:["煎り落花生", "ゆで落花生", "ピーナッツみそ"],monja:["明太もちもんじゃ", "五目もんじゃ", "もんじゃ焼きそば"],shumai:["焼売", "肉まん", "ごま団子"],onigiri:["新米の塩むすび", "笹だんご", "へぎそば"],masu:["ます寿司", "白えび天丼", "ほたるいか"],kinpaku:["金箔ソフト", "金箔のお箸", "あぶらとり紙"],megane:["手作りめがね", "サングラス", "めがね拭き"],houtou:["かぼちゃほうとう", "信玄もち", "ぶどうジュース"],oyaki:["野沢菜おやき", "あんこおやき", "信州そば"],gohei:["五平餅", "みたらし団子", "飛騨牛まん"],misokatsu:["みそかつ", "ひつまぶし", "手羽先"],shinju:["真珠のペンダント", "伊勢えびせんべい", "てこね寿司"],yakimono:["信楽焼のたぬき", "近江牛コロッケ", "ふなずし"],steak:["神戸牛ステーキ", "明石焼き", "そばめし"],kakinoha:["柿の葉寿司", "葛もち", "奈良漬け"],ume:["はちみつ梅", "しそ梅", "梅ジュース"],nashi:["二十世紀梨", "梨のシャーベット", "らっきょう漬け"],shijimi:["しじみ汁", "出雲そば", "しじみのつくだ煮"],kibidango:["きびだんご", "白桃パフェ", "マスカット大福"],okonomi:["そば入りお好み焼き", "かき焼き", "もみじまんじゅう"],fugu:["ふく刺し", "ふくのから揚げ", "瓦そば"],sudachi:["すだち", "すだちジュース", "鳴門金時"],mikan:["みかん", "みかんジュース", "坊っちゃん団子"],katsuo:["かつおのたたき", "かつお丼", "ゆずアイス"],ramen:["とんこつラーメン", "替え玉", "明太子ごはん"],ika:["いかの活き造り", "いかしゅうまい", "佐賀牛コロッケ"],kasutera:["カステラ", "ちゃんぽん", "角煮まん"],suika:["すいか", "からし蓮根", "いきなり団子"],toriten:["とり天", "とり天定食", "やせうま"],mango:["完熟マンゴー", "マンゴーパフェ", "チキン南蛮"],imo:["焼きいも", "スイートポテト", "白くまアイス"],andagi:["サーターアンダギー", "ちんすこう", "ソーキそば"]};
+const PRAISE={korokke:'外はサクサク、中はほくほく！',yaoya:'野菜がみずみずしくて、甘い！',sakana:'目利きが確か。脂ののりがちがう',hana:'花が長持ちする。部屋が明るくなった',pan:'朝から行列。焼きたての香りがたまらない',hon:'思わぬ一冊に出会える本棚',takoyaki:'外カリッ、中トロッ。本場の味！',ocha:'香りがぜんぜんちがう',udon:'コシがすごい。だしも最後まで飲んだ',kaisen:'ネタが分厚くて、こぼれそう！',wagashi:'上品な甘さで、お茶がすすむ',ringo:"シャキッと甘い。蜜がたっぷり",wanko:"おかわりが止まらない！",gyutan:"厚切りで、かむほどうまい",kiritan:"香ばしくて、体があったまる",sakuran:"宝石みたいにつやつや！",momo:"果汁があふれて、とろける甘さ",natto:"粒がしっかり。ご飯が進む",gyoza:"皮パリッ、肉汁じゅわっ！",yakiman:"甘辛いみそだれがクセになる",senbei:"パリッと香ばしい、手焼きの味",rakka:"香りがよくて、止まらない",monja:"へらで食べるのが楽しい！",shumai:"ひと口で幸せ。冷めてもおいしい",onigiri:"お米が立ってる！粒がつやつや",masu:"笹の香りと、しっとりした身",kinpaku:"キラキラで写真映えする！",megane:"かけ心地が軽い！",houtou:"具だくさんで、おなかいっぱい",oyaki:"素朴で、なつかしい味",gohei:"くるみだれが香ばしい",misokatsu:"濃いみそだれが、たまらない",shinju:"ひと粒ずつ、輝きがちがう",yakimono:"手ざわりがあたたかい器",steak:"とろける肉。ごほうびの味",kakinoha:"葉の香りがほんのり。上品な味",ume:"すっぱくて、ほんのり甘い",nashi:"みずみずしくて、シャリッと爽やか",shijimi:"朝の一杯で元気が出る",kibidango:"もちもちで、やさしい甘さ",okonomi:"キャベツたっぷり、ソースが香ばしい",fugu:"薄造りが透けて、きれい！",sudachi:"しぼるだけで、料理がひきしまる",mikan:"皮がむきやすくて、あまーい",katsuo:"わらで焼いた香りがすごい",ramen:"スープが濃厚。替え玉しちゃった",ika:"透き通ってて、コリコリ！",kasutera:"しっとりふわふわ。底のざらめがうれしい",suika:"シャリシャリで、夏の味！",toriten:"ふわっと衣、ジューシーなお肉",mango:"甘い香りがお店じゅうに！",imo:"ねっとり甘い。皮までおいしい",andagi:"外はサクッ、中はほろっ"};
 const TPRE=['元気いっぱい','こだわりの','おしゃべり付き','ゆったり','お値打ち','朝いちばんの','ひらめき','おまけ付き'];
 const TSAY=['{n}さんの「いらっしゃい！」で元気が出る','{n}さんは無口だけど、腕は本物','{n}さんと立ち話して、つい長居しちゃう','{n}さんのマイペースな感じに癒される','お値段がやさしい！{n}さん、ありがとう','朝早くから開いてて、出勤前に助かる','{n}さんの新作アイデアが毎回楽しみ','{n}さんがおまけしてくれた…泣ける'];
 const GUEST=['近所の小学生','子育て中のママ','会社帰りの会社員','散歩中のおじいちゃん','部活帰りの高校生','常連のおばあちゃん','旅行で来た人','となり町のお姉さん'];
@@ -828,7 +920,7 @@ function genFriend(n,s,code){{const lots=Array(LOTS).fill(null),idx=[...Array(LO
 if(!Array.isArray(st.friends)||!st.friends.length)st.friends=genFriends();
 st.friends.forEach(f=>{if(!f.code)f.code=String(ri(10000000,99999999))});
 st.friends.forEach(f=>f.lots.forEach(s=>{if(s)s.kp.name=dropSurname(s.kp.name)}));
-const ITEM={korokke:'揚げたてコロッケ',yaoya:'旬の野菜セット',sakana:'朝どれのアジ',hana:'季節の花束',pan:'焼きたてクロワッサン',hon:'話題の新刊',takoyaki:'たこ焼き8個',ocha:'新茶',udon:'釜玉うどん',kaisen:'海鮮丼',wagashi:'季節の上生菓子'};
+const ITEM={korokke:'揚げたてコロッケ',yaoya:'旬の野菜セット',sakana:'朝どれのアジ',hana:'季節の花束',pan:'焼きたてクロワッサン',hon:'話題の新刊',takoyaki:'たこ焼き8個',ocha:'新茶',udon:'釜玉うどん',kaisen:'海鮮丼',wagashi:'季節の上生菓子',ringo:"りんご詰め合わせ",wanko:"わんこそば",gyutan:"牛たん弁当",kiritan:"きりたんぽ鍋セット",sakuran:"さくらんぼ1パック",momo:"桃2個",natto:"わら納豆",gyoza:"焼き餃子1皿",yakiman:"焼きまんじゅう1串",senbei:"せんべい詰め合わせ",rakka:"煎り落花生",monja:"もんじゃ焼き",shumai:"焼売12個",onigiri:"おにぎり2個",masu:"ます寿司",kinpaku:"金箔のお箸",megane:"めがね拭き",houtou:"ほうとう",oyaki:"おやき3個",gohei:"五平餅",misokatsu:"みそかつ弁当",shinju:"真珠のストラップ",yakimono:"小さな湯のみ",steak:"ステーキ弁当",kakinoha:"柿の葉寿司5個",ume:"梅干し1パック",nashi:"二十世紀梨",shijimi:"しじみ1袋",kibidango:"きびだんご",okonomi:"お好み焼き",fugu:"ふく刺し",sudachi:"すだち1袋",mikan:"みかん1箱",katsuo:"かつおのたたき",ramen:"とんこつラーメン",ika:"いかしゅうまい",kasutera:"カステラ1本",suika:"カットすいか",toriten:"とり天",mango:"マンゴー1個",imo:"焼きいも",andagi:"サーターアンダギー"};
 function friendItems(k){const it=[[ITEM[k],10+T[k].inc*5,10]],e=curEv();if(e&&EV[e].item)it.push([EV[e].item[0],EV[e].item[1],20]);return it}
 
 /* 通りを歩く人 */
@@ -993,7 +1085,7 @@ const GUIDE={
  kind:['お店の種類',()=>'<p class="gp">お店の種類ごとに、得意なことがちがいます。</p>'+TB(['お店','種類','よく売れる','お客さん'],Object.keys(T).map(k=>[T[k].n,ROLEN[ROLE[k]][0],PHN[PEAK[k]],CLN[CLIENT[k]]]))+'<p class="gp">お店Lv.3にすると、お店の種類ごとに特別な飾りが付きます。何が付くかはお楽しみに。</p>'+TB(['種類','得意なこと'],Object.values(ROLEN))+'<p class="gp">となり同士で相性のいいお店を並べると「コンビ」になります（1つにつき売上+10%・来場者+10人）。</p>'+TB(['コンビ','お店'],COMBO.map(c=>[c[2],T[c[0]].n+' ＋ '+T[c[1]].n]))+'<p class="gp">季節のイベント中は、得意なお店に季節限定の看板メニューが並び、売上+30%。</p>'+TB(['イベント','限定メニュー'],Object.keys(SEASON).map(e=>[EV[e].n,Object.keys(SEASON[e]).map(k=>T[k].n+'「'+SEASON[e][k]+'」').join('、')]))+'<p class="gp">よく売れる時間は売上1.5倍。夜は、夜に強いお店以外は売上が少し下がります（0.7倍）。</p>'],
  review:['口コミ',()=>UL(['自分のお店には、お客さんの「口コミ」と★の評判がつきます。評判は店主の腕前★・接客★・お店Lv.・店主Lv.・仲良しの数で上がり、口コミは毎日入れかわります。','口コミの内容は、お店の種類（看板メニュー）と店主さんの個性で変わります。','フレンドの商店街のお店では、★とひとこと（30文字まで）の口コミを書けます。1日の最初の1回は +10 コイン。','フレンドが書いた口コミは、あなたのお店の口コミにも届きます。'])],
  transfer:['引き継ぎ',()=>UL(['設定画面に、あなたの「アルケードID」（12けたの番号）が出ています。','パスワード（8文字以上の半角英数字）を設定しておくと、機種変更や再インストールのあとも、タイトル画面の「引き継ぐ」から続きを遊べます。','アルケードIDとパスワードは、メモやスクリーンショットで保管しておきましょう。','パスワードを設定していないと、データを引き継げません。'])],
- book:['ご当地図鑑',()=>UL(['初めての町を訪れると、その土地の「ご当地のお店」が解放されます。'])+TB(['お店','解放される場所'],LOCAL.map(k=>[T[k].n,T[k].town.slice(0,T[k].town.match(/[都道府県]/).index+1)]))]
+ book:['ご当地図鑑',()=>UL(['47都道府県それぞれに1軒ずつ、ご当地のお店があります。','初めての都道府県に着くと、お土産と一緒に、その県のご当地のお店が必ず解放されます。','どんなお店かは、行ってみてのお楽しみ！'])]
 };
 const GK=['basics','komachi','komachido',...Object.keys(GUIDE).filter(k=>k!=='basics'&&k!=='komachi')];
 const gb=t=>'<button class="gbtn" data-g="'+t+'" aria-label="ガイド：'+GUIDE[t][0]+'"></button>';
@@ -1044,8 +1136,7 @@ function shopSheet(i,msg,edit){const s=st.lots[i],t=T[s.k],kp=s.kp,bn=st.bonds.f
  sbox.querySelector('.shartw').append(shopArt(s));fillIcons();fillFaces([kp]);const f=sbox.querySelector('.kphero canvas');if(f)f.classList.add('big');if(edit){const n=$('shopNameIn');n.focus();n.select()}}
 /* お店詳細の店主カード：顔の横に名前とLv.、その下を横いっぱいに使う */
 function kpHero(kp,bn){const tr=TRAIT[kp.trait],R=(l,v)=>'<dt>'+l+'</dt><dd>'+v+'</dd>';
- return '<div class="kphero"><div class="kptop"><span data-face="0"></span><div class="kpi"><span class="lvb kl">店主 <b>Lv.'+kp.lv+'</b><i>/10</i></span><b class="kpn">'+kp.name+'</b><small>'+kp.age+'歳・'+kp.from+'出身</small>'+
- (kp.lv<10?'<span class="kpxp"><span class="lvbar"><i style="width:'+Math.round(kp.xp/(kp.lv*30)*100)+'%"></i></span><small>経験 '+kp.xp+'/'+kp.lv*30+'</small></span>':'<small>経験 MAX</small>')+'</div></div>'+
+ return '<div class="kphero"><div class="kptop"><span data-face="0"></span><div class="kpi"><span class="lvb kl">店主 <b>Lv.'+kp.lv+'</b><i>/10</i></span><b class="kpn">'+kp.name+'</b><small>'+kp.age+'歳・'+kp.from+'出身</small>'+'</div></div>'+
  '<p class="kpq">「'+pick(tr.lines)+'」</p><dl class="kpd">'+R('腕前',stars(kp.skill))+R('接客',stars(kp.hosp))+R('個性',tr.n+'<small>'+tr.d+'</small>')+R('趣味',kp.hobby)+(bn.length?R('仲良し',bn.join('、')+'<small>売上+'+bn.length*5+'%</small>'):'')+'</dl></div>'}
 /* お店をたたむ（店主さんとお別れ） */
 const byeBack=s=>Math.round(T[s.k].cost*(1+(s.lv-1)*1.2)*.3);
@@ -1070,7 +1161,7 @@ function lvSheet(i,msg){const sc=msg&&sheet.classList.contains('on')?sbox.scroll
  '<div class="lvcard"><div class="lvh"><span data-face="0"></span><div><b>店主の研修</b><span class="lvb">'+kp.name+' Lv.'+kp.lv+(kp.lv<10?' → <b>Lv.'+(kp.lv+1)+'</b>':'（最高）')+'</span></div></div>'+bar(kp.lv<10?kp.xp:1,kp.lv<10?kp.lv*30:1)+
  '<p class="note lvnote" style="margin:6px 0 8px">'+(kp.lv<10?'経験 '+kp.xp+'/'+kp.lv*30+'。働いていても経験がたまり、自然にLv.が上がります。Lv.3・6・9で腕前★アップ':'これ以上は研修できません。')+'</p>'+(kp.lv<10?'<button class="main" data-a="train" data-i="'+i+'"'+(st.coins<tc?' disabled':'')+'>'+tc+' コインで研修する</button>':'<button class="main" disabled>最高レベルです</button>')+'</div>');
  fillIcons();fillFaces([kp]);sbox.scrollTop=sc}
-function bookSheet(){openSheet(HD('ご当地のお店 '+st.unlocked.length+'/'+LOCAL.length,'book')+LOCAL.map(k=>{const u=st.unlocked.includes(k);return'<div class="row"><span data-icon="'+k+'"></span><div class="t">'+(u?T[k].n:'？？？')+'<small>'+(u?T[k].town+' で解放':T[k].town.slice(0,T[k].town.match(/[都道府県]/).index+1)+' のどこかで解放')+'</small></div></div>'}).join('')+'<h3>集めたお土産</h3><p class="note">'+([...new Set(st.towns.map(prefOf))].filter(Boolean).map(p=>p+'：'+MIYAGE[p]).join('、')||'まだありません')+'</p><p class="note">訪れた町：'+(st.towns.length?st.towns.join('、'):'まだありません')+'</p>');fillIcons();
+function bookSheet(){openSheet(HD('ご当地のお店 '+st.unlocked.length+'/'+LOCAL.length,'book')+LOCAL.map(k=>{const u=st.unlocked.includes(k);return'<div class="row"><span data-icon="'+k+'"></span><div class="t">'+(u?T[k].n:'？？？')+'<small>'+(u?prefOf(T[k].town)+'で解放'+(st.towns.some(t=>prefOf(t)===prefOf(T[k].town))?'・お土産：'+MIYAGE[prefOf(T[k].town)]:''):prefOf(T[k].town)+'に行くと解放')+'</small></div></div>'}).join('')+'<h3>集めたお土産</h3><p class="note">'+([...new Set(st.towns.map(prefOf))].filter(Boolean).map(p=>p+'：'+MIYAGE[p]).join('、')||'まだありません')+'</p><p class="note">訪れた町：'+(st.towns.length?st.towns.join('、'):'まだありません')+'</p>');fillIcons();
  sbox.querySelectorAll('.row').forEach((r,j)=>{if(!st.unlocked.includes(LOCAL[j]))r.querySelector('canvas').style.filter='brightness(0)'})}
 function friendsSheet(){openSheet(HD('フレンド','friend')+st.friends.map((f,n)=>'<div class="row"><span data-face="'+n+'"></span><div class="t"><b>'+f.name+'</b><small>'+f.street+'・お店 '+f.lots.filter(Boolean).length+'軒</small></div><button data-a="visit" data-i="'+n+'">見に行く</button></div>').join('')+'<p class="note">試作版のフレンドはサンプルです。アプリ版では、フレンドコードやQRコードで友だちを追加します。</p>');fillFaces(st.friends.map(f=>f.me))}
 function friendShopSheet(i,msg){const f=st.friends[view],s=f.lots[i],t=T[s.k];
@@ -1206,13 +1297,16 @@ function arriveSheet(){openSheet(HD('到着しました？','move')+'<p class="n
 const JPREF=[['北海道',10,0,2,2],['青森県',11,2],['秋田県',10,3],['岩手県',11,3],['山形県',10,4],['宮城県',11,4],['石川県',8,5],['富山県',9,5],['新潟県',10,5],['福島県',11,5],['福井県',7,6],['岐阜県',8,6],['長野県',9,6],['群馬県',10,6],['栃木県',11,6],['島根県',3,7],['鳥取県',4,7],['兵庫県',5,7],['京都府',6,7],['滋賀県',7,7],['愛知県',8,7],['山梨県',9,7],['埼玉県',10,7],['茨城県',11,7],['山口県',2,8],['広島県',3,8],['岡山県',4,8],['大阪府',5,8],['奈良県',6,8],['三重県',7,8],['静岡県',8,8],['神奈川県',9,8],['東京都',10,8],['千葉県',11,8],['佐賀県',0,9],['福岡県',1,9],['愛媛県',3,9],['香川県',4,9],['徳島県',5,9],['和歌山県',6,9],['長崎県',0,10],['熊本県',1,10],['大分県',2,10],['高知県',4,10],['鹿児島県',1,11],['宮崎県',2,11],['沖縄県',0,6]];
 const MIYAGE={'北海道':'とうもろこし','青森県':'りんご','秋田県':'きりたんぽ','岩手県':'南部せんべい','山形県':'さくらんぼ','宮城県':'笹かまぼこ','石川県':'棒茶','富山県':'ますずし','新潟県':'笹だんご','福島県':'桃','福井県':'羽二重餅','岐阜県':'栗きんとん','長野県':'おやき','群馬県':'焼きまんじゅう','栃木県':'いちご','島根県':'しじみ','鳥取県':'梨','兵庫県':'瓦せんべい','京都府':'八つ橋','滋賀県':'赤こんにゃく','愛知県':'ういろう','山梨県':'ぶどう','埼玉県':'草加せんべい','茨城県':'干しいも','山口県':'ふぐせんべい','広島県':'もみじまんじゅう','岡山県':'きびだんご','大阪府':'たこせんべい','奈良県':'柿の葉ずし','三重県':'伊勢うどん','静岡県':'お茶','神奈川県':'しゅうまい','東京都':'人形焼','千葉県':'落花生','佐賀県':'丸ぼうろ','福岡県':'明太子','愛媛県':'みかん','香川県':'讃岐うどん','徳島県':'すだち','和歌山県':'梅干し','長崎県':'カステラ','熊本県':'からし蓮根','大分県':'かぼす','高知県':'かつおぶし','鹿児島県':'かるかん','宮崎県':'マンゴー','沖縄県':'ちんすこう'};
 const prefOf=t=>(JPREF.find(p=>t.startsWith(p[0]))||[''])[0];
+const localOf=pf=>LOCAL.find(k=>prefOf(T[k].town)===pf)||null;
+/* 訪れたことのある県のご当地のお店は、すべて解放しておく */
+st.towns.forEach(t=>{const k=localOf(prefOf(t));if(k&&!st.unlocked.includes(k))st.unlocked.push(k)});
 function drawJmap(cv){if(!cv)return;const TS=14,G=2,cols=12,rows=12,sc=2;cv.width=cols*TS*sc;cv.height=rows*TS*sc;const c=cv.getContext('2d');c.setTransform(sc,0,0,sc,0,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,cols*TS,rows*TS);
  const vis=new Set(st.towns.map(prefOf).filter(Boolean)),fl={};LOCAL.forEach(k=>{fl[prefOf(T[k].town)]=st.unlocked.includes(k)?k:null});
  c.strokeStyle='#7a9ab0';c.lineWidth=1;c.setLineDash([2,2]);c.strokeRect(.5,6*TS-1.5,TS+2,TS+2);c.setLineDash([]);
  JPREF.forEach(([n,x,y,w=1,h=1])=>{const X=x*TS+G/2,Y=y*TS+G/2,Wd=w*TS-G,Hd=h*TS-G,v=vis.has(n),f=fl[n];
   c.fillStyle='#3b2a1e';c.fillRect(X,Y,Wd,Hd);c.fillStyle=f?'#ffd66b':v?'#8fcf6b':'#f3ead6';c.fillRect(X+1,Y+1,Wd-2,Hd-2);
   if(v||f){c.fillStyle='rgba(255,255,255,.5)';c.fillRect(X+1,Y+1,Wd-2,1)}
-  if(f!==undefined){const fx=X+Wd/2-3,fy=Y+Hd/2-5;if(f){c.fillStyle='#3b2a1e';c.fillRect(fx,fy,1,10);c.fillStyle=T[f].c;c.fillRect(fx+1,fy,6,4);c.fillStyle='#fff';c.fillRect(fx+2,fy+1,2,1)}else{c.fillStyle='#b9a27c';c.fillRect(fx+2,fy+1,3,1);c.fillRect(fx+4,fy+2,1,2);c.fillRect(fx+3,fy+4,1,2);c.fillRect(fx+3,fy+7,1,1)}}});
+  if(f!==undefined){const fx=X+Wd/2-3,fy=Y+Hd/2-5;if(f){c.fillStyle='#3b2a1e';c.fillRect(fx,fy,1,10);c.fillStyle=T[f].c;c.fillRect(fx+1,fy,6,4);c.fillStyle='#fff';c.fillRect(fx+2,fy+1,2,1)}}});
  const jc=document.getElementById('jCount');if(jc)jc.textContent=vis.size+'/47 都道府県';const jd=document.getElementById('jDone');if(jd){jd.hidden=!st.allJp;if(st.allJp)jd.innerHTML='<b>日本全国 踏破！</b><small>'+st.allJp.replace(/-/g,'.')+' 達成</small><button data-a="allJp" class="close">記念の手紙を読む</button>'}}
 /* 日本全国踏破（47都道府県ぜんぶ訪れた） */
 const prefN=()=>new Set(st.towns.map(prefOf).filter(Boolean)).size;
@@ -1232,12 +1326,14 @@ $('moveBtns').addEventListener('click',e=>{const b=e.target.closest('button');if
  arrive(MOVES[+m])});
 function arrive(mv){st.trip=null;const km=Math.round((mv.a+Math.random()*(mv.b-mv.a))*10)/10,coin=Math.round(25+20*Math.sqrt(km));st.coins+=coin;lastArrive=coin;
  const lines=[];let town=null,local=null;
- if(Math.random()<mv.p){const lk=LOCAL.filter(k=>!st.unlocked.includes(k));if(mv.n==='旅行'&&lk.length){local=pick(lk);town=T[local].town}else{const nt=TOWNS.filter(t=>!st.towns.includes(t));if(nt.length)town=pick(nt)}}
- let gift=null;if(town){const pf=prefOf(town);if(!st.towns.some(t=>prefOf(t)===pf))gift=MIYAGE[pf];st.towns.push(town);st.coins+=50}if(local)st.unlocked.push(local);
+ const newPf=pf=>!st.towns.some(t=>prefOf(t)===pf);
+ if(Math.random()<mv.p){if(mv.n==='旅行'){const c=LOCAL.filter(k=>newPf(prefOf(T[k].town)));if(c.length)town=T[pick(c)].town}if(!town){const nt=TOWNS.filter(t=>!st.towns.includes(t));if(nt.length)town=pick(nt)}}
+ /* 初めての県に着いたら、お土産とご当地のお店を必ずもらえる */
+ let gift=null;if(town){const pf=prefOf(town);if(newPf(pf)){gift=MIYAGE[pf];const k=localOf(pf);if(k&&!st.unlocked.includes(k))local=k}st.towns.push(town);st.coins+=50}if(local)st.unlocked.push(local);
  hud();save();renderMove();float(30,'+'+coin);
  openSheet(HD('到着！','move')+'<div class="row"><div class="t">移動距離<small>出発地から到着地までの直線距離</small></div><b>'+km+' km</b></div><div class="row"><div class="t">宣伝を見て来てくれたお客さん<small>遠くまで出かけるほど、たくさんの人に知ってもらえます</small></div><b>+'+coin+'</b></div>'+(town?'<div class="row"><div class="t">初めての町：'+town+'<small>'+(gift?'お土産「'+gift+'」をもらいました':'初訪問ボーナス')+'</small></div><b>+50</b></div>':'')+(local?'<div class="row"><span data-icon="'+local+'"></span><div class="t">ご当地のお店が解放されました<small>'+T[local].n+'を建てられます</small></div></div>':'')+adBtn('arrive','コインを2倍にする（+'+coin+'）'));fillIcons();
  if(st.tut===2){st.tut=3;save();renderMove();lines.push('おかえりなさい！'+km+'kmの移動で'+coin+'コインです。すごいです！','それに、初めての町に行くと、その土地の「ご当地のお店」を呼べることがあるんです。','大阪ならたこ焼き屋さん、香川ならうどん屋さん…全国を回って、日本一の商店街にしちゃいましょう！','お店の一覧は「お店」、友だちの商店街は「フレンド」から見られます。','わからないことがあったら、あちこちにある本のマークを押してくださいね。わたしがまとめたガイドです！','それと…毎日来てくれたら、ログインボーナスを用意してます！さっそく今日のぶんです！',{fn:lbSheet})}
- else lines.push(local?'えっ、'+town+'に行ってきたんですか！'+T[local].n+'さんを呼べるようになりましたよ！':town?town+'は初めてですね！'+(gift?'お土産の'+gift+'、ありがとうございます！50コインぶんです！':'初訪問ボーナスで50コインです！'):km<3?'ご近所のお散歩もいいですね。'+coin+'コインです！':'おかえりなさい！'+km+'kmで'+coin+'コインです！');
+ else lines.push(local?town+'は初めてですね！'+(gift?'お土産の'+gift+'、ありがとうございます！':'')+'それに、'+T[local].n+'さんを呼べるようになりましたよ！':town?town+'は初めてですね！'+(gift?'お土産の'+gift+'、ありがとうございます！50コインぶんです！':'初訪問ボーナスで50コインです！'):km<3?'ご近所のお散歩もいいですね。'+coin+'コインです！':'おかえりなさい！'+km+'kmで'+coin+'コインです！');
  lines.push(...jpDone());say(lines)}
 
 
