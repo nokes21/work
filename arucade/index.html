@@ -1255,24 +1255,35 @@ const stName=()=>(st.name||'ひだまり')+'商店街';
 function applyName(){const n=st.name||'ひだまり';gn.textContent=view==null?(pg?CHO[pg]:n):st.friends[view].gate;$('hName').textContent=stName();rankUI();if($('kTitle'))$('kTitle').textContent=stName()+'の看板娘';$('dname').textContent='こまち（'+stName()+'の看板娘）'}
 async function snapStreet(){if(view!=null)goHome();const m=mapMode;mapMode=false;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(cv,0,0);mapMode=m;return c}
 async function makeCard(photo){try{await document.fonts.load('40px DotGothic16')}catch(e){}
- const c=document.createElement('canvas');c.width=960;c.height=640;const x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},sc=score(),rk=rankOf(sc),F=n=>n+'px DotGothic16, monospace';x.imageSmoothingEnabled=false;
- R('#5a3a22',0,0,960,640);R('#3a2618',12,12,936,616);
+ const top=topShops(6),rows=Math.ceil(top.length/3),CH=640+(rows?52+rows*158:0);
+ const c=document.createElement('canvas');c.width=960;c.height=CH;const x=c.getContext('2d'),R=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h)},sc=score(),rk=rankOf(sc),F=n=>n+'px DotGothic16, monospace';x.imageSmoothingEnabled=false;
+ R('#5a3a22',0,0,960,CH);R('#3a2618',12,12,936,CH-24);
  x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle='#f2c14e';x.font=F(42);x.fillText(stName(),40,74);
  x.textAlign='right';x.fillStyle='#e8d2a8';x.font=F(22);x.fillText('アルケード',920,72);
  R('#000',36,92,888,264);x.drawImage(photo,0,0,440,128,40,96,880,256);
  R(rk[3],40,380,176,200);R('rgba(0,0,0,.25)',40,570,176,10);x.textAlign='center';x.fillStyle='#fff';x.font=F(22);x.fillText('ランク',128,416);x.font=F(110);x.fillText(rk[1],128,530);x.font=F(18);x.fillText(rk[2],128,562);
  const stats=[['お店',shops().length+' / '+st.lots.length+' 軒'],['1日の来場者',visitors().toLocaleString()+' 人'],['1時間の売上',((shops().reduce((a,s)=>a+shopInc(s),0)+kdInc())*60).toLocaleString()+' コイン'],['訪れた町',st.towns.length+' 町']];
  stats.forEach(([k,v],i)=>{const bx=236+(i%2)*346,by=380+Math.floor(i/2)*104;R('#fbefd5',bx,by,330,92);R('#d9c29a',bx,by+88,330,4);x.textAlign='left';x.fillStyle='#6b5440';x.font=F(20);x.fillText(k,bx+16,by+32);x.fillStyle='#2a1a10';x.font=F(34);x.fillText(v,bx+16,by+74)});
- x.textAlign='left';x.fillStyle='#c9b493';x.font=F(18);x.fillText('#アルケード  #商店街づくり',40,612);x.textAlign='right';x.fillText(new Date().toLocaleDateString('ja-JP'),920,612);
+ /* お店と店主さん（売上の多い順に最大6軒） */
+ if(rows){const fit=(t,w)=>{if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+  x.textAlign='left';x.fillStyle='#f2c14e';x.font=F(26);x.fillText('お店と店主さん',40,630);x.textAlign='right';x.fillStyle='#c9b493';x.font=F(18);x.fillText(shops().length>top.length?'全'+shops().length+'軒のうち、売上の多い'+top.length+'軒':'全'+shops().length+'軒',920,630);
+  top.forEach((s,i)=>{const bx=40+(i%3)*296,by=648+Math.floor(i/3)*158,kp=s.kp;R('#fbefd5',bx,by,284,146);R('#d9c29a',bx,by+142,284,4);
+   R('#3b2a1e',bx+12,by+14,76,76);R('#d6ebf7',bx+14,by+16,72,72);x.drawImage(portrait(kp),bx+14,by+16,72,72);
+   R('#3b2a1e',bx+58,by+64,40,40);R('#fff7ea',bx+60,by+66,36,36);x.drawImage(ic[s.k],bx+62,by+68,32,32);
+   x.textAlign='left';x.fillStyle='#2a1a10';x.font=F(22);x.fillText(fit(shopName(s),170),bx+104,by+40);
+   x.fillStyle='#6b5440';x.font=F(17);x.fillText(fit('店主 '+kp.name+'（Lv.'+kp.lv+'）',170),bx+104,by+68);x.fillText('お店Lv.'+s.lv+'・★'+rating(s).toFixed(1),bx+104,by+94);
+   x.fillStyle='#b0521e';x.fillText('+'+shopInc(s)+' コイン／分',bx+104,by+120);x.fillStyle='#6b5440';x.font=F(15);x.fillText(fit(T[s.k].n,72),bx+14,by+128)})}
+ x.textAlign='left';x.fillStyle='#c9b493';x.font=F(18);x.fillText('#アルケード  #商店街づくり',40,CH-28);x.textAlign='right';x.fillText(new Date().toLocaleDateString('ja-JP'),920,CH-28);
  return c}
+function topShops(n){return shops().slice().sort((a,b)=>shopInc(b)-shopInc(a)||b.lv-a.lv).slice(0,n)}
 let cardCanvas=null;
 async function rateSheet(msg){const photo=await snapStreet();cardCanvas=await makeCard(photo);const sc=score(),rk=rankOf(sc),ni=RANKS.indexOf(rk)+1,nx=RANKS[ni];
- openSheet(HD('商店街の評価','rate')+(msg?'<p class="msg">'+msg+'</p>':'')+'<img class="card" alt="'+stName()+'の評価カード。ランク'+rk[1]+'、お店'+shops().length+'軒、1日の来場者'+visitors()+'人" src="'+cardCanvas.toDataURL('image/png')+'">'+
+ openSheet(HD('商店街の評価','rate')+(msg?'<p class="msg">'+msg+'</p>':'')+'<img class="card" alt="'+stName()+'の評価カード。ランク'+rk[1]+'、お店'+shops().length+'軒、1日の来場者'+visitors()+'人。'+esc(topShops(6).map(s=>shopName(s)+'（店主 '+s.kp.name+'）').join('、'))+'" src="'+cardCanvas.toDataURL('image/png')+'">'+
  '<div class="rk"><div>ランク<b>'+rk[1]+'（'+rk[2]+'）</b></div><div>評価ポイント<b>'+sc.toLocaleString()+'</b></div><div>お店<b>'+shops().length+' / '+st.lots.length+' 軒</b></div><div>1日の来場者<b>'+visitors().toLocaleString()+' 人</b></div></div>'+
  '<p class="note" style="margin:0 0 6px">'+(nx?'次のランク'+nx[1]+'（'+nx[2]+'）まで あと'+(nx[0]-sc).toLocaleString()+'ポイント。':'最高ランクです！')+'来場者はお店Lv.・店主Lv.・接客★・仲良しの数で増えます。</p>'+
  '<h3>商店街の名前</h3><div class="namebox"><input id="nameIn" maxlength="6" value="'+esc(st.name||'ひだまり')+'" aria-label="商店街の名前（6文字まで）"><button data-a="rename">変更</button></div><p class="note" style="margin:4px 0 0">「〇〇商店街」の〇〇の部分を6文字まで。</p>'+
  '<h3>SNSでシェア</h3><div class="share"><button data-a="shareImg" style="grid-column:1/-1" class="main">画像をシェア</button><button data-a="shareX">Xに投稿</button><button data-a="shareLine">LINEで送る</button><button data-a="saveImg" style="grid-column:1/-1">画像を保存</button></div><p class="note" style="margin:4px 0 0">Xに投稿・LINEで送るは文章のみです。画像も載せたいときは、保存してから添付してください。</p>')}
-const shareText=()=>{const rk=rankOf(score());return stName()+'はランク'+rk[1]+'「'+rk[2]+'」になりました！お店'+shops().length+'軒、1日の来場者'+visitors().toLocaleString()+'人 #アルケード'};
+const shareText=()=>{const rk=rankOf(score()),t=topShops(1)[0];return stName()+'はランク'+rk[1]+'「'+rk[2]+'」になりました！お店'+shops().length+'軒、1日の来場者'+visitors().toLocaleString()+'人'+(t?'。イチオシは「'+shopName(t)+'」（店主の'+t.kp.name+'さん）':'')+' #アルケード'};
 function saveCard(){if(!cardCanvas)return;const a=document.createElement('a');a.href=cardCanvas.toDataURL('image/png');a.download='arucade.png';document.body.appendChild(a);a.click();a.remove()}
 async function shareCard(){if(!cardCanvas)return;try{const blob=await new Promise(r=>cardCanvas.toBlob(r,'image/png')),file=new File([blob],'arucade.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:shareText()});return}}catch(e){if(e&&e.name==='AbortError')return}saveCard()}
 
