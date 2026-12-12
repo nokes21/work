@@ -119,7 +119,10 @@ select{font:inherit;min-height:44px;border:3px solid var(--ink);border-radius:6p
 #gNav button{display:block;width:100%;text-align:left;border:0;border-radius:0;box-shadow:none;background:transparent;min-height:44px;padding:6px 14px;font-size:14px;border-left:5px solid transparent}
 #gNav button:hover{background:#ead3a8}
 #gNav button.cur{background:#ffe6cf;color:#c0502a;border-left-color:var(--acc)}
-#gMain{flex:1;overflow:auto;padding:16px 18px 24px}
+#gMain{flex:1;overflow:auto;padding:16px 18px 24px}#gMain.gsl{animation:gsl .22s ease-out}#gMain.gsr{animation:gsr .22s ease-out}
+@keyframes gsl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes gsr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#gMain.gsl,#gMain.gsr{animation:none}}
+#gMain .gh{margin:12px 0 4px;font-weight:400;font-size:15px;color:#c0532e}#gMain .kpro{display:flex;gap:12px;align-items:center;margin:0 0 10px}#gMain .kpro canvas{width:84px;height:84px;flex:none;border-radius:12px;image-rendering:pixelated}#gMain .kpro p{margin:0}
 .gtitle{margin:0 0 10px;font-size:20px;font-weight:400;border-bottom:3px double #c9a77a;padding-bottom:6px;outline:0}
 .gp{font-size:14px;margin:8px 0}
 .gt{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;background:#fff}
@@ -1054,8 +1057,9 @@ function keeperTalk(){const ss=shops();if(!ss.length)return null;const s=pick(ss
  if(st.kd==='open')opts.push([K('小町堂のいちご大福、うちの家族も大好きでね。'),'ほんとですか！おばあちゃんに伝えておきます！']);
  return pick(opts)}
 const PHL={morning:'おはようございます！朝の商店街は、仕込みの音でにぎやかですね。',day:'お昼どきは、どのお店もかきいれ時です！',eve:'夕方の商店街って、いい匂いがしますよね〜。',night:'夜の商店街も素敵です。明かりがあったかいですね。'};
-function chatter(){if(cur||!booted)return;const n=shops().length,ev=curEv();const cheap=Object.keys(T).filter(k=>!T[k].town||st.unlocked.includes(k)).some(k=>buildCost(k)<=st.coins);
- if(n&&Math.random()<.5){const kt=keeperTalk();if(kt){say(kt);return}}const pool=CHAT.concat(CHAT2);pool.push(PHL[curPh()]);if(ev)pool.push(...EV[ev].line);
+/* こまちとの会話。店主さんが話しかけてくるのは、自動のおしゃべり（auto）のときだけ */
+function chatter(auto){if(cur||!booted)return;const n=shops().length,ev=curEv();const cheap=Object.keys(T).filter(k=>!T[k].town||st.unlocked.includes(k)).some(k=>buildCost(k)<=st.coins);
+ if(auto&&n&&Math.random()<.5){const kt=keeperTalk();if(kt){say(kt);return}}const pool=CHAT.concat(CHAT2);pool.push(PHL[curPh()]);if(ev)pool.push(...EV[ev].line);
  if(n){const s=pick(shops());pool.push(s.kp.name+'さんは'+TRAIT[s.kp.trait].n+'なんです。'+s.kp.hobby+'が趣味なんですって！','そういえば'+s.kp.name+'さん、'+s.kp.from+'の出身なんですよ。',n+'軒目ですね…ずいぶんにぎやかになってきました！')}
  if(st.kd==='open')pool.push('いちご大福、今日も完売です！おばあちゃんのレシピ、すごいなあ。','おばあちゃん、毎朝こっそり小町堂をのぞきに来るんですよ。','今月の限定は'+KDSEASON[new Date().getMonth()]+'です！'+P()+'のぶん、取っておきますね。');else if(st.tut>=3)pool.push('商店街が「町いちばん」になったら…小町堂のこと、相談してもいいですか？');
  if(st.bonds.length){const b=pick(st.bonds);pool.push(b[0]+'さんと'+b[1]+'さん、今日も一緒にお昼を食べてましたよ！')}
@@ -1067,11 +1071,11 @@ const fmd=m=>Math.floor(m/100)+'/'+m%100;
 const UL=a=>'<ul class="gl">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const TB=(h,rows)=>'<table class="gt"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 const GUIDE={
- komachi:['こまち',()=>'<p class="gp">この商店街の看板娘。ちょっとドジだけど元気な女の子です。</p>'+TB(['項目','内容'],KPROF)],
+ komachi:['こまち',()=>'<div class="kpro"><span data-gface="komachi"></span><p>この商店街の看板娘。ちょっとドジだけど元気な女の子です。</p></div>'+TB(['項目','内容'],KPROF)],
  komachido:['小町堂',()=>UL(['通りのいちばん奥にある、こまちの実家の和菓子屋です。いまはシャッターが閉まっています。','商店街がランクA（町いちばんの商店街）になると、こまちから小町堂の再開について相談があります。','再開すると、空き地を使わない特別なお店として営業します。名物はいちご大福、毎月の限定和菓子もあります。','売上 +10コイン／分、1日の来場者 +150人。'])],
- basics:['はじめに',()=>UL(['あなたは、さびれた商店街の新しいオーナーです。看板娘のこまちと一緒に、商店街をむかしのにぎわいに戻しましょう。','出かけるときに「出発する」、着いたら「到着した」。移動した距離でコインがもらえます。','コインでお店を建てて、店主さんを選びます。お店は1分ごとに売上を届けてくれます。','初めての町に行くと、ご当地のお店が呼べるようになります。'])],
- move:['おでかけ（宣伝）',()=>UL(['出かけた先で、こまちが作ったチラシで商店街を宣伝します。宣伝を見た人がお客さんとして来てくれて、コインになります。','出かけるときに右下の「出発」、着いたら「到着」を押します（おでかけタブからも押せます）。','出発地と到着地の直線距離が長いほど、たくさんの人に知ってもらえます（25＋20×√距離 コイン）。','初めての市区町村に着くと、初訪問ボーナスで50コイン。','旅行先によっては、その土地の「ご当地のお店」が解放されます。','アプリ版では、位置情報は出発と到着の瞬間だけ使い、記録するのは距離と市区町村だけです。'])],
- coin:['コイン',()=>TB(['入手','使いみち'],[['移動（距離に応じて）','お店を建てる'],['初訪問ボーナス（+50）','お店の改装'],['お店の売上（1分ごと）','店主さんの再抽選'],['留守中の売上（最大8時間分・ふだんの15%）','店主さんの研修'],['店主さんからのおすそ分け（毎日・前の日の売上の5%）','フレンドの店でお買い物'],['','店主さんの相談に乗る'],['','お店の場所の移動']])+UL(['お店の売上は、アプリを開いているあいだ1分ごとにコインになります。','次の日には、店主さんたちが前の日の売上から5%をおすそ分けしてくれます。'])],
+ basics:['はじめに',()=>UL(['あなたは、さびれた商店街の新しいオーナーです。看板娘のこまちと一緒に、商店街をむかしのにぎわいに戻しましょう。','出かけるときに「出発する」、着いたら「到着した」。移動した距離でコインがもらえます。','コインでお店を建てて、店主さんを選びます。お店は1分ごとに売上を届けてくれます。','初めての都道府県に着くと、お土産と、その県のご当地のお店がもらえます。'])],
+ move:['おでかけ（宣伝）',()=>UL(['出かけた先で、こまちが作ったチラシで商店街を宣伝します。宣伝を見た人がお客さんとして来てくれて、コインになります。','出かけるときに右下の「出発」、着いたら「到着」を押します（おでかけタブからも押せます）。','出発地と到着地の直線距離が長いほど、たくさんの人に知ってもらえます（25＋20×√距離 コイン）。','初めての都道府県に着くと、初訪問ボーナスで50コイン。その県のお土産ももらえます。','ご当地のお店は47都道府県に1軒ずつ。初めての県に着くと、その県のお店が必ず解放されます。','アプリ版では、位置情報は出発と到着の瞬間だけ使い、記録するのは距離と市区町村だけです。'])],
+ coin:['コイン',()=>'<h4 class="gh">手に入れる</h4>'+UL(['移動（距離に応じて）','初めての都道府県の初訪問ボーナス（+50）','お店の売上（1分ごと）','留守中の売上（最大8時間分・ふだんの15%）','店主さんからのおすそ分け（毎日・前の日の売上の5%）','お店をたたんだとき（お店の道具の引き取り）'])+'<h4 class="gh">使いみち</h4>'+UL(['お店を建てる','お店の改装','店主さんの研修','店主さんの再抽選','店主さんの相談に乗る','お店の場所の移動','フレンドのお店でお買い物'])+'<h4 class="gh">ポイント</h4>'+UL(['お店の売上は、アプリを開いているあいだ1分ごとにコインになります。','次の日には、店主さんたちが前の日の売上から5%をおすそ分けしてくれます。'])],
  shop:['お店',()=>UL(['光っている空き地をタップすると、お店を建てられます。','お店には好きな名前を付けられます（お店をタップ →「お店の名前」）。','お店Lv.は改装で最大3まで（Lv.2 植木鉢、Lv.3 はお店ごとの特別な飾り）。','コインを使って、お店の場所を移動できます（お店をタップ →「場所を移動」）。','売上は「お店の種類 × お店Lv. × 店主さんの力 × イベント」で決まります。'])+TB(['お店','開店費','売上/分'],Object.keys(T).filter(k=>!T[k].town).map(k=>[T[k].n,T[k].cost,'+'+T[k].inc]))],
  keeper:['店主さん',()=>UL(['お店を建てると、商売をしたい人が3人やってきます。気に入った人を選びましょう。','「ほかの人を探す」（再抽選）はコインがかかり、探すたびに10コインずつ高くなります。','腕前★は売上に、接客★はお客さんの数に効きます。','店主Lv.は働くと自然に上がり、研修（コイン）ですぐ上げることもできます。Lv.が1上がるごとに売上+5%。','長く働いて店主Lv.3・6・9になると、腕前が★1つ上がります。'])],
  trait:['個性',()=>'<p class="gp">店主さんは1人1つ、個性を持っています。</p>'+TB(['個性','効果'],TRAIT.map(t=>[t.n,t.d]))],
@@ -1087,7 +1091,7 @@ const GUIDE={
  transfer:['引き継ぎ',()=>UL(['設定画面に、あなたの「アルケードID」（12けたの番号）が出ています。','パスワード（8文字以上の半角英数字）を設定しておくと、機種変更や再インストールのあとも、タイトル画面の「引き継ぐ」から続きを遊べます。','アルケードIDとパスワードは、メモやスクリーンショットで保管しておきましょう。','パスワードを設定していないと、データを引き継げません。'])],
  book:['ご当地図鑑',()=>UL(['47都道府県それぞれに1軒ずつ、ご当地のお店があります。','初めての都道府県に着くと、お土産と一緒に、その県のご当地のお店が必ず解放されます。','どんなお店かは、行ってみてのお楽しみ！'])]
 };
-const GK=['basics','komachi','komachido',...Object.keys(GUIDE).filter(k=>k!=='basics'&&k!=='komachi')];
+const GK=['basics','komachi','komachido',...Object.keys(GUIDE).filter(k=>k!=='basics'&&k!=='komachi'&&k!=='komachido')];
 const gb=t=>'<button class="gbtn" data-g="'+t+'" aria-label="ガイド：'+GUIDE[t][0]+'"></button>';
 const HD=(title,t)=>'<div class="hd"><h2>'+title+'</h2>'+(t?gb(t):'')+'</div>';
 const gEl=$('guide'),gNav=$('gNav'),gMain=$('gMain');let gCur='basics',gLast=null;
@@ -1096,7 +1100,12 @@ function openGuide(t){if(!GUIDE[t])t='basics';gCur=t;if(!gEl.classList.contains(
  gNav.querySelectorAll('button').forEach(b=>{const on=b.dataset.gp===t;b.classList.toggle('cur',on);b.setAttribute('aria-current',on?'page':'false')});
  const i=GK.indexOf(t),pv=GK[i-1],nx=GK[i+1];
  gMain.innerHTML='<h3 class="gtitle" tabindex="-1">'+GUIDE[t][0]+'</h3>'+GUIDE[t][1]()+'<div class="gpn">'+(pv?'<button data-gp="'+pv+'">‹ '+GUIDE[pv][0]+'</button>':'<span></span>')+(nx?'<button data-gp="'+nx+'">'+GUIDE[nx][0]+' ›</button>':'<span></span>')+'</div>';
+ gMain.querySelectorAll('[data-gface]').forEach(el=>{const c=portrait(KOMACHI);c.className='pf big';c.setAttribute('aria-hidden','true');el.replaceWith(c)});
  gMain.scrollTop=0;gEl.classList.remove('toc');gMain.querySelector('.gtitle').focus({preventScroll:true})}
+/* ガイドは左右のフリックでページをめくれる */
+{let sx=0,sy=0,on=false;gMain.addEventListener('touchstart',e=>{if(e.touches.length!==1){on=false;return}const t=e.touches[0];sx=t.clientX;sy=t.clientY;on=true;for(let el=e.target;el&&el!==gMain;el=el.parentElement)if(el.scrollWidth>el.clientWidth+2&&getComputedStyle(el).overflowX!=='visible'){on=false;break}},{passive:true});
+ gMain.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  const i=GK.indexOf(gCur),k=GK[i+(dx<0?1:-1)];if(!k)return;openGuide(k);gMain.classList.remove('gsl','gsr');void gMain.offsetWidth;gMain.classList.add(dx<0?'gsl':'gsr')},{passive:true})}
 function closeGuide(){gEl.classList.remove('on','toc');if(gLast&&gLast.focus)gLast.focus()}
 gEl.addEventListener('click',e=>{const b=e.target.closest('[data-gp]');if(b){openGuide(b.dataset.gp);return}if(e.target===gEl||e.target.id==='gScrim')e.target===gEl?closeGuide():gEl.classList.remove('toc')});
 $('gClose').addEventListener('click',closeGuide);
@@ -1327,7 +1336,7 @@ $('moveBtns').addEventListener('click',e=>{const b=e.target.closest('button');if
 function arrive(mv){st.trip=null;const km=Math.round((mv.a+Math.random()*(mv.b-mv.a))*10)/10,coin=Math.round(25+20*Math.sqrt(km));st.coins+=coin;lastArrive=coin;
  const lines=[];let town=null,local=null;
  const newPf=pf=>!st.towns.some(t=>prefOf(t)===pf);
- if(Math.random()<mv.p){if(mv.n==='旅行'){const c=LOCAL.filter(k=>newPf(prefOf(T[k].town)));if(c.length)town=T[pick(c)].town}if(!town){const nt=TOWNS.filter(t=>!st.towns.includes(t));if(nt.length)town=pick(nt)}}
+ if(Math.random()<mv.p){if(mv.n==='旅行'){const c=LOCAL.filter(k=>newPf(prefOf(T[k].town)));if(c.length)town=T[pick(c)].town}if(!town){const nt=TOWNS.filter(t=>newPf(prefOf(t)));if(nt.length)town=pick(nt)}}
  /* 初めての県に着いたら、お土産とご当地のお店を必ずもらえる */
  let gift=null;if(town){const pf=prefOf(town);if(newPf(pf)){gift=MIYAGE[pf];const k=localOf(pf);if(k&&!st.unlocked.includes(k))local=k}st.towns.push(town);st.coins+=50}if(local)st.unlocked.push(local);
  hud();save();renderMove();float(30,'+'+coin);
@@ -1484,7 +1493,7 @@ $('evSel').addEventListener('change',e=>{evSel=e.target.value;updScene()});
 setInterval(()=>{let tot=0;const own=view==null;if(st.kd==='open'){const v=kdInc();tot+=v;own&&float(KDX+12,'+'+v)}st.lots.forEach((s,i)=>{if(!s)return;let v=shopInc(s);if(TRAIT[s.kp.trait].lucky&&Math.random()<.1){v*=3;own&&bubble(i,'大当たり！')}tot+=v;own&&float(GATE+i*LOT+10,'+'+v);
   const ups=addXp(s.kp,1+(hasBook()&&Math.random()<.5?1:0));if(ups.length&&own)bubble(i,'店主Lv.'+s.kp.lv+'になりました！'+(ups[0]?'腕前も★アップ！':''))});hud();if(!tot)return;addSales(tot);st.coins+=tot;hud();save()},60000);
 setInterval(()=>{const lots=viewLots(),idx=lots.map((s,i)=>s?i:-1).filter(i=>i>=0);if(!idx.length||sheet.classList.contains('on'))return;const i=pick(idx);bubble(i,pick(TRAIT[lots[i].kp.trait].lines))},12000);
-setInterval(()=>{if(st.tut>=3&&view==null&&!sheet.classList.contains('on')&&Math.random()<.5)chatter()},40000);
+setInterval(()=>{if(st.tut>=3&&view==null&&!sheet.classList.contains('on')&&Math.random()<.5)chatter(true)},40000);
 setInterval(()=>{if(Math.random()<.45)staffEvent()},45000);
 setInterval(kdCheck,5000);
 setInterval(checkShare,4000);
