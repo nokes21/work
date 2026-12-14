@@ -307,6 +307,7 @@ body.tab-street .stage{position:static;box-shadow:none}
 .view{position:relative;margin-top:0}#tab-street .status{margin-top:8px}
 .view #wrap{margin-top:0}
 .ovb{position:absolute;top:8px;right:8px;z-index:3;min-height:36px;font-size:13px;padding:2px 10px;background:rgba(255,255,255,.92);box-shadow:0 2px 0 var(--ink)}
+.mtb{margin-left:6px;padding:1px 8px;border-radius:999px;background:#f2c14e;color:#5a3a10;font-size:12px;border:2px solid #c98a1e}.chip.mt{background:#fff1c2;color:#8a5a10;border-color:#e0b040}.mtrow .t{font-size:14px}.mtrow.on{background:#fff7dc}.stc{text-align:center;padding:18px 8px 8px}.stc small{display:block;color:#8a6a50;font-size:13px}.stc b{display:block;font-size:20px;font-weight:400;color:#b0521e;margin-top:6px}.stc h2{margin:4px 0 6px;font-size:24px}.stc p{margin:6px 0 0;color:#6b5440}
 .pgnav{position:absolute;top:8px;left:8px;z-index:3;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 2px 0 var(--ink)}.pgnav[hidden]{display:none}.pgnav button{min-height:30px;min-width:30px;padding:0 6px;font-size:12px;border-radius:999px;box-shadow:none}.pgnav button:disabled{opacity:.3}.pgnav span{font-size:13px;padding:0 4px;white-space:nowrap}.pgnav .pgadd{background:#e8643a;color:#fff;border-color:#e8643a}.pgnav .pgadd[hidden]{display:none}
 .ovh{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:3;margin:0;font-size:11px;color:#fff;background:rgba(40,30,20,.55);border-radius:999px;padding:2px 10px;white-space:nowrap;pointer-events:none}
 #map{margin-top:0}
@@ -417,6 +418,8 @@ body.tab-street .stage{position:static;box-shadow:none}
       <button id="lbTest" class="dev" style="grid-column:1/-1">ログインボーナスを試す（デモ用）</button>
       <button id="dayTest" class="dev" style="grid-column:1/-1">1日すすめる（デモ用・留守中の売上とログインボーナス）</button>
       <button id="jpTest" class="dev" style="grid-column:1/-1">日本全国踏破を試す（テスト用）</button>
+      <button id="mtTest" class="dev" style="grid-column:1/-1">名店認定を試す（テスト用）</button>
+      <button id="stTest" class="dev" style="grid-column:1/-1">こまちの物語を次の話へ（テスト用）</button>
       <button id="coinTest" class="dev" style="grid-column:1/-1">コインを99,999増やす（テスト用）</button>
       <button id="kdTest" class="dev" style="grid-column:1/-1">ランクAにする（デモ用・小町堂イベント）</button>
       <button id="resetBtn" style="grid-column:1/-1">最初からやり直す</button>
@@ -800,8 +803,9 @@ function makeBg(ph,ev){const c=document.createElement('canvas');c.width=W;c.heig
  return c}
 const BOOK=spr(["..........","bbbbbbbbb.","bwwwwbwwwb","bwkkwbwkkb","bwwwwbwwwb","bwkkwbwkkb","bwwwwbwwwb","bwkkwbwkkb","bwwwwbwwwb","bbbbbbbbbb"],{b:'#8a4b1f',w:'#fbefd5',k:'#c9a77a'});
 document.documentElement.style.setProperty('--book','url('+BOOK.toDataURL()+')');
-function drawShop(x,y,k,lv){const t=T[k];
+function drawShop(x,y,k,lv,mt){const t=T[k];
  cx.fillStyle='#4a2e1a';cx.fillRect(x-1,y-2,38,2);cx.fillStyle='#6b4226';cx.fillRect(x,y,36,10);
+ if(mt){cx.fillStyle='#f2c14e';cx.fillRect(x+12,y,12,10);cx.fillStyle='#fff3b0';cx.fillRect(x+12,y,12,1);cx.fillStyle='#f2c14e';cx.fillRect(x+30,y+3,3,1);cx.fillRect(x+31,y+2,1,3);cx.fillRect(x+4,y+5,1,1)}
  cx.fillStyle='#f7ecd2';cx.fillRect(x+13,y+1,10,9);cx.drawImage(ic[k],x+14,y+1);
  cx.fillStyle='#f1e0bd';cx.fillRect(x,y+16,36,28);cx.fillStyle='#d9c49c';cx.fillRect(x,y+42,36,2);
  for(let i=0;i<9;i++){cx.fillStyle=i%2?'#ffffff':t.c;cx.fillRect(x+i*4,y+10,4,6);cx.fillRect(x+i*4+1,y+16,2,1)}
@@ -899,7 +903,7 @@ const kspr={};function keeperSpr(s){const l=s.kp.look,key=s.kp.name+s.kp.age+l.s
 const aura=()=>shops().reduce((a,s)=>a+(TRAIT[s.kp.trait].aura||0),0);
 const bondN=kp=>st.bonds.filter(b=>b.includes(kp.name)&&shops().some(s=>s.kp.name===(b[0]===kp.name?b[1]:b[0]))).length;
 const boostOn=()=>Date.now()<(st.boostUntil||0);
-function shopInc(s){const kp=s.kp;return Math.max(1,Math.round(T[s.k].inc*s.lv*(1+(kp.skill-3)*0.1+(TRAIT[kp.trait].inc||0)+aura()+(kp.lv-1)*0.05+bondN(kp)*0.05+combosOf(s).length*.1+(ROLE[s.k]==='goods'?.15:0))*peakMul(s.k)*(seasonItem(s.k)?1.3:1)*evMul()*(boostOn()?1.1:1)*(adBoostOn()?1.2:1)))}
+function shopInc(s){const kp=s.kp;return Math.max(1,Math.round((s.mt?1.1:1)*T[s.k].inc*s.lv*(1+(kp.skill-3)*0.1+(TRAIT[kp.trait].inc||0)+aura()+(kp.lv-1)*0.05+bondN(kp)*0.05+combosOf(s).length*.1+(ROLE[s.k]==='goods'?.15:0))*peakMul(s.k)*(seasonItem(s.k)?1.3:1)*evMul()*(boostOn()?1.1:1)*(adBoostOn()?1.2:1)))}
 const OPENFEE=[300,500,700,900,1200,1500,1800];
 const openFee=()=>{const n=shops().length;return n<3?0:OPENFEE[Math.min(n-3,OPENFEE.length-1)]};
 const buildCost=k=>T[k].cost+openFee();
@@ -1004,7 +1008,7 @@ function frame(){tick++;const[ph,ev]=scene(),lots=pgLots(),night=ph==='night';mo
  const G=(col,x,y,w,h)=>{cx.fillStyle=col;cx.fillRect(x,y,w,h)};
  cx.drawImage(bg,0,0);
  if(view==null&&pg===0)drawKD(KDX,52,st.kd==='open');
- lots.forEach((s,i)=>{const x=GATE+i*LOT+2;if(s){drawShop(x,52,s.k,s.lv);if(ev==='xmas')G('#f4f8ff',x-1,49,38,1);dh(keeperSpr(s).r[0],x+10,85);
+ lots.forEach((s,i)=>{const x=GATE+i*LOT+2;if(s){drawShop(x,52,s.k,s.lv,s.mt);if(ev==='xmas')G('#f4f8ff',x-1,49,38,1);dh(keeperSpr(s).r[0],x+10,85);
    if(ev==='xmas'){G('#ffffff',x+15,82,1,1);G('#d9463b',x+13,82,2,1);G('#d9463b',x+12,83,3,1);G('#d9463b',x+11,84,5,1);G('#ffffff',x+11,85,5,1)}
    if(ev==='halloween'){G('#2b1d14',x+13,81,2,2);G('#2b1d14',x+12,83,4,1);G('#2b1d14',x+10,84,8,1);G('#e0762b',x+12,84,4,1)}}
   else drawLot(x,view==null&&st.tut===1&&Math.floor(tick/20)%2===0)});
@@ -1161,6 +1165,8 @@ const GUIDE={
  kind:['お店の種類',()=>'<p class="gp">お店の種類ごとに、得意なことがちがいます。</p>'+TB(['お店','種類','よく売れる','お客さん'],Object.keys(T).map(k=>[T[k].n,ROLEN[ROLE[k]][0],PHN[PEAK[k]],CLN[CLIENT[k]]]))+'<p class="gp">お店Lv.3にすると、お店の種類ごとに特別な飾りが付きます。何が付くかはお楽しみに。</p>'+TB(['種類','得意なこと'],Object.values(ROLEN))+'<p class="gp">となり同士で相性のいいお店を並べると「コンビ」になります（1つにつき売上+10%・来場者+10人）。</p>'+TB(['コンビ','お店'],COMBO.map(c=>[c[2],T[c[0]].n+' ＋ '+T[c[1]].n]))+'<p class="gp">季節のイベント中は、得意なお店に季節限定の看板メニューが並び、売上+30%。</p>'+TB(['イベント','限定メニュー'],Object.keys(SEASON).map(e=>[EV[e].n,Object.keys(SEASON[e]).map(k=>T[k].n+'「'+SEASON[e][k]+'」').join('、')]))+'<p class="gp">よく売れる時間は売上1.5倍。夜は、夜に強いお店以外は売上が少し下がります（0.7倍）。</p>'],
  review:['口コミ',()=>UL(['自分のお店には、お客さんの「口コミ」と★の評判がつきます。評判は店主の腕前★・接客★・お店Lv.・店主Lv.・仲良しの数で上がり、口コミは毎日入れかわります。','口コミの内容は、お店の種類（看板メニュー）と店主さんの個性で変わります。','フレンドの商店街のお店では、★とひとこと（30文字まで）の口コミを書けます。1日の最初の1回は +10 コイン。','フレンドが書いた口コミは、あなたのお店の口コミにも届きます。'])],
  transfer:['引き継ぎ',()=>UL(['設定画面に、あなたの「アルケードID」（12けたの番号）が出ています。','パスワード（8文字以上の半角英数字）を設定しておくと、機種変更や再インストールのあとも、タイトル画面の「引き継ぐ」から続きを遊べます。','アルケードIDとパスワードは、メモやスクリーンショットで保管しておきましょう。','パスワードを設定していないと、データを引き継げません。'])],
+ meiten:['名店',()=>UL(['お店Lv.3で、評判★'+MT_R+'以上の日が通算'+MT_DAYS+'日になると、そのお店が「名店」に認定されます（連続でなくてもOK。1日1回、アプリを開いた日に数えます）。','名店になると、看板が金色になり、売上が+10%になります。','いまの日数は、お店の詳細の「名店まで あと〇日」で確かめられます。','評判は、店主さんの腕前★・接客★・研修（店主Lv.）・仲良しの数・となりの花屋で上がります。'])],
+ story:['こまちの物語',()=>UL(['商店街が育つと、こまちと家族の物語が少しずつ進みます。','話が進むきっかけは、ランク・名店の数・訪れた都道府県の数など。','読んだ話は「こまちのプロフィール」から、いつでも読み返せます。'])],
  book:['ご当地図鑑',()=>UL(['47都道府県それぞれに1軒ずつ、ご当地のお店があります。','初めての都道府県に着くと、お土産と一緒に、その県のご当地のお店が必ず解放されます。','どんなお店かは、行ってみてのお楽しみ！'])]
 };
 const GK=['basics','komachi','komachido',...Object.keys(GUIDE).filter(k=>k!=='basics'&&k!=='komachi'&&k!=='komachido')];
@@ -1209,10 +1215,10 @@ function featHTML(s){const cb=combosOf(s),si=seasonItem(s.k),pk=isPeak(s.k);
 function shopSheet(i,msg,edit){const s=st.lots[i],t=T[s.k],kp=s.kp,bn=st.bonds.filter(b=>b.includes(kp.name)).map(b=>b[0]===kp.name?b[1]:b[0]).filter(nm=>shops().some(x=>x.kp.name===nm));
  const head=edit?'<div class="hd"><div class="namebox" style="flex:1"><input id="shopNameIn" maxlength="10" value="'+esc(shopName(s))+'" aria-label="お店の名前（10文字まで）"><button data-a="shopName" data-i="'+i+'">保存</button></div></div>'
   :'<div class="hd"><h2 class="shn">'+esc(shopName(s))+'<button class="edit" data-a="shopEdit" data-i="'+i+'" aria-label="お店の名前を変える"></button></h2>'+gb('shop')+'</div>';
- openSheet(head+'<div class="shartw"></div><div class="shtype"><span data-icon="'+s.k+'"></span><span class="tn">'+t.n+'</span><span class="lvb">お店 <b>Lv.'+s.lv+'</b><i>/3</i></span></div>'+(msg?'<p class="msg">'+msg+'</p>':'')+
+ openSheet(head+'<div class="shartw"></div><div class="shtype"><span data-icon="'+s.k+'"></span><span class="tn">'+t.n+'</span><span class="lvb">お店 <b>Lv.'+s.lv+'</b><i>/3</i></span>'+(s.mt?'<span class="mtb">名店</span>':'')+'</div>'+(msg?'<p class="msg">'+msg+'</p>':'')+
  kpHero(kp,bn)+
  '<div class="row"><div class="t">場所：'+(i+1)+'番<small>コインを使って、ほかの場所へ移動できます</small></div><button data-a="mvSheet" data-i="'+i+'">場所を移動</button></div>'+'<div class="row"><div class="t">いまの売上 <b>+'+shopInc(s)+'</b> コイン／分<small>看板メニュー：'+signature(s)+'</small></div><button class="lvup" data-a="lvSheet" data-i="'+i+'">▲ Lv UP</button></div>'+
- '<h3>お店の特徴</h3><div class="rbox feat">'+featHTML(s)+'</div><h3>お店の評判</h3><div class="rbox"><div class="rtop"><b>'+rating(s).toFixed(1)+'</b><div>'+rStars(rating(s))+'<small>'+rLabel(rating(s))+'</small></div></div>'+reviews(s,3,true).map(v=>'<div class="rvw"><small>'+v.who+'　'+'★'.repeat(v.sc)+'<u>'+'★'.repeat(5-v.sc)+'</u></small>「'+v.t+'」</div>').join('')+'<p class="note" style="margin:6px 0 0">評判は、店主の腕前★・接客★・お店Lv.・店主Lv.・仲良しの数で上がります。口コミは毎日入れかわります。</p></div>'+
+ mtRow(s)+'<h3>お店の特徴</h3><div class="rbox feat">'+featHTML(s)+'</div><h3>お店の評判</h3><div class="rbox"><div class="rtop"><b>'+rating(s).toFixed(1)+'</b><div>'+rStars(rating(s))+'<small>'+rLabel(rating(s))+'</small></div></div>'+reviews(s,3,true).map(v=>'<div class="rvw"><small>'+v.who+'　'+'★'.repeat(v.sc)+'<u>'+'★'.repeat(5-v.sc)+'</u></small>「'+v.t+'」</div>').join('')+'<p class="note" style="margin:6px 0 0">評判は、店主の腕前★・接客★・お店Lv.・店主Lv.・仲良しの数で上がります。口コミは毎日入れかわります。</p></div>'+
  '<h3>お店をたたむ</h3><div class="row bye"><div class="t">'+kp.name+'さんとお別れします<small>お店はなくなり、空き地になります。お店の道具を引き取ってもらえます（+'+byeBack(s)+' コイン）</small></div><button class="ghost" data-a="byeSheet" data-i="'+i+'">お別れ…</button></div>');
  sbox.querySelector('.shartw').append(shopArt(s));artTalk(s);fillIcons();fillFaces([kp]);const f=sbox.querySelector('.kphero canvas');if(f)f.classList.add('big');if(edit){const n=$('shopNameIn');n.focus();n.select()}}
 /* お店詳細の店主カード：顔の横に名前とLv.、その下を横いっぱいに使う */
@@ -1240,7 +1246,7 @@ function artTalk(s){const w=sbox.querySelector('.shartw'),c=w&&w.querySelector('
 /* お店詳細のドット絵（通りと同じ描き方で、1軒だけ） */
 function shopArt(s){const c=document.createElement('canvas');c.width=120;c.height=108;const x=c.getContext('2d'),old=cx;x.imageSmoothingEnabled=false;x.setTransform(2,0,0,2,0,0);
  x.fillStyle='#bfe6f7';x.fillRect(0,0,60,54);x.fillStyle='#e9f6fc';x.fillRect(4,6,12,3);x.fillRect(40,10,14,3);x.fillStyle='#d8c39a';x.fillRect(0,46,60,8);x.fillStyle='#c4ab7e';for(let i=0;i<60;i+=6)x.fillRect(i,49,3,1);
- cx=x;try{drawShop(12,2,s.k,s.lv);const sp=keeperSpr(s);x.setTransform(1,0,0,1,0,0);if(sp&&sp.r)x.drawImage(sp.r[0],92,70)}catch(e){}cx=old;c.className='shart';c.setAttribute('role','img');c.setAttribute('aria-label',T[s.k].n+'のお店（Lv.'+s.lv+'）');return c}
+ cx=x;try{drawShop(12,2,s.k,s.lv,s.mt);const sp=keeperSpr(s);x.setTransform(1,0,0,1,0,0);if(sp&&sp.r)x.drawImage(sp.r[0],92,70)}catch(e){}cx=old;c.className='shart';c.setAttribute('role','img');c.setAttribute('aria-label',T[s.k].n+'のお店（Lv.'+s.lv+'）');return c}
 /* お店の場所の移動（空き地へ移す／ほかのお店と入れかえる） */
 const MOVEFEE=150;
 function mvSheet(i){const s=st.lots[i];openSheet(HD('お店の場所を移動','shop')+'<p class="note" style="margin:-4px 0 8px">'+esc(shopName(s))+'（いま '+(i+1)+'番）を移動します。費用 '+MOVEFEE+' コイン。ほかのお店の場所を選ぶと入れかわります。となりのお店が変わると「コンビ」も変わります。</p>'+
@@ -1300,7 +1306,7 @@ async function makeCard(photo){try{await document.fonts.load('40px DotGothic16')
   top.forEach((s,i)=>{const bx=40+(i%3)*296,by=648+Math.floor(i/3)*158,kp=s.kp;R('#fbefd5',bx,by,284,146);R('#d9c29a',bx,by+142,284,4);
    R('#3b2a1e',bx+12,by+14,76,76);R('#d6ebf7',bx+14,by+16,72,72);x.drawImage(portrait(kp),bx+14,by+16,72,72);
    R('#3b2a1e',bx+58,by+64,40,40);R('#fff7ea',bx+60,by+66,36,36);x.drawImage(ic[s.k],bx+62,by+68,32,32);
-   x.textAlign='left';x.fillStyle='#2a1a10';x.font=F(22);x.fillText(fit(shopName(s),170),bx+104,by+40);
+   x.textAlign='left';if(s.mt){R('#f2c14e',bx+236,by+0,48,24);x.fillStyle='#5a3a10';x.font=F(15);x.textAlign='center';x.fillText('名店',bx+260,by+18);x.textAlign='left'}x.fillStyle='#2a1a10';x.font=F(22);x.fillText(fit(shopName(s),s.mt?128:170),bx+104,by+40);
    x.fillStyle='#6b5440';x.font=F(17);x.fillText(fit('店主 '+kp.name+'（Lv.'+kp.lv+'）',170),bx+104,by+68);x.fillText('お店Lv.'+s.lv+'・★'+rating(s).toFixed(1),bx+104,by+94);
    x.fillStyle='#b0521e';x.fillText('+'+shopInc(s)+' コイン／分',bx+104,by+120);x.fillStyle='#6b5440';x.font=F(15);x.fillText(fit(T[s.k].n,72),bx+14,by+128)})}
  x.textAlign='left';x.fillStyle='#c9b493';x.font=F(18);x.fillText('#アルケード  #商店街づくり',40,CH-28);x.textAlign='right';x.fillText(new Date().toLocaleDateString('ja-JP'),920,CH-28);
@@ -1322,6 +1328,8 @@ sbox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
  if(a==='close')closeSheet();
  if(a==='lbGet'){lbTake(1);return}
  if(a==='kdYes'){kdOpen();return}
+ if(a==='stRead'){stRead(b.dataset.c);return}
+ if(a==='stReplay'){stRead(b.dataset.c,true);return}
  if(a==='shareOk'){const amt=Math.max(1,Math.round((st.sPrev||0)*SHARE));st.coins+=amt;st.shareFor=st.sPrevDay;regOpen=false;closeSheet();hud();save();float(30,'+'+amt);return}
  if(a==='awayOk'){regOpen=false;closeSheet();lbSheet();return}
  if(a==='ad'){const kind=b.dataset.ad;watchAd(()=>{
@@ -1448,7 +1456,7 @@ function arrive(mv){st.trip=null;const km=Math.round((mv.a+Math.random()*(mv.b-m
 
 
 const KPROF=[['名前','小町（こまち）みのり。商店街のみんなからは「こまち」と呼ばれています'],['年齢','22歳'],['誕生日','3月3日（ひな祭り）'],['仕事','商店街振興会の新人職員。商店街の看板娘'],['出身','この商店街。実家は角の和菓子屋「小町堂」（いまは閉店中）'],['性格','元気で前向き。ちょっとドジ'],['好きなもの','おばあちゃんのいちご大福、夏祭り、商店街のみんな'],['苦手なもの','早起き、機械の操作、高いところ'],['口ぐせ','「わわっ！」「がんばりましょう！」'],['ドジの例','書類を逆さまに持つ、コインを落としかける、何もないところでつまずく'],['家族','おばあちゃん（小町堂の先代）と、妹のあかり（高校2年生・しっかり者）'],['夢','にぎやかな商店街を取り戻して、小町堂をもう一度開くこと']];
-function komachiSheet(){openSheet(HD('こまちのプロフィール','komachi')+'<div class="kpro"><span data-face="0"></span><p>「わたしのこと、知りたいんですか？…えへへ、ちょっと照れますね。」</p></div>'+TB(['',''],KPROF).replace('<thead><tr><th></th><th></th></tr></thead>','').replace('<table class="gt">','<table class="gt kpt">'));fillFaces([KOMACHI]);const c=sbox.querySelector('.kpro canvas');if(c)c.className='pf big'}
+function komachiSheet(){openSheet(HD('こまちのプロフィール','komachi')+'<div class="kpro"><span data-face="0"></span><p>「わたしのこと、知りたいんですか？…えへへ、ちょっと照れますね。」</p></div>'+TB(['',''],KPROF).replace('<thead><tr><th></th><th></th></tr></thead>','').replace('<table class="gt">','<table class="gt kpt">')+storyHTML());fillFaces([KOMACHI]);const c=sbox.querySelector('.kpro canvas');if(c)c.className='pf big'}
 /* 広告（デモ用の仮表示） */
 const AD_MAX=5;
 const adLeft=()=>(!st.ads||st.ads.d!==today())?AD_MAX:Math.max(0,AD_MAX-st.ads.n);
@@ -1465,7 +1473,7 @@ function awaySheet(earn){awayEarn=earn;regOpen=true;openSheet(HD('留守中の�
 function lbTake(mult){if(!lbDue())return;const n=((st.lb&&st.lb.n)||0)%7,v=LB[n]*mult;st.coins+=v;st.lb={last:today(),n:n+1};regOpen=false;closeSheet();hud();save();float(30,'+'+v);say([n===6?{t:'7日目、達成です！これからもよろしくお願いしますね、'+P()+'！'}:'今日もいっしょにがんばりましょう！'+(n===5?'明日はとっておきのボーナスですよ！':'')])}
 /* 小町堂の再開イベント */
 const KDSEASON=['花びら餅','うぐいす餅','桜餅','桜餅','柏餅','水ようかん','水ようかん','わらび餅','月見だんご','栗きんとん','栗きんとん','ゆずまんじゅう'];
-function kdInc(){return st.kd==='open'?Math.round(10*evMul()*(boostOn()?1.1:1)*(adBoostOn()?1.2:1)):0}
+function kdInc(){return st.kd==='open'?Math.round((st.kdMinna?13:10)*evMul()*(boostOn()?1.1:1)*(adBoostOn()?1.2:1)):0}
 let kdBusy=false;
 function kdCheck(){if(!booted||kdBusy||st.tut<3||st.kd==='open'||!['A','S'].includes(rankOf(score())[1]))return;if(view!=null||cur||sheet.classList.contains('on')||regOpen||$('adv').classList.contains('on')||gEl.classList.contains('on'))return;
  kdBusy=true;setTab('street');setPage(0);$('wrap').scrollLeft=$('wrap').scrollWidth;
@@ -1477,8 +1485,8 @@ function kdOpen(){regOpen=false;closeSheet();
   {t:P()+'、孫がお世話になってます。この子がここまでがんばれたのは、あなたのおかげだねえ。',who:'gm'},
   {t:'これは、うちの秘伝のいちご大福の作り方。みのり、今日からあんたが小町堂の店主だよ。',who:'gm'},
   {t:'うぅ…泣かないって決めてたのに…。',face:'oops'},
-  P()+'、本当にありがとうございます！小町堂、今日から再開です！','もちろん、看板娘のお仕事もこれまでどおり続けますからね！これからもよろしくお願いします！',{fn:()=>{kdBusy=false;kdSheet('小町堂が再開しました！')}}])}
-function kdSheet(msg){openSheet(HD('小町堂（和菓子屋）','komachido')+(msg?'<p class="msg">'+msg+'</p>':'')+'<div class="row"><span data-face="0"></span><div class="t"><b>こまち</b>（店主・看板娘と兼業）<small>名物：おばあちゃん直伝のいちご大福</small><small>今月の限定：'+KDSEASON[new Date().getMonth()]+'</small><small>売上 +'+kdInc()+' コイン／分・1日の来場者 +150人</small><small>「いらっしゃいませ！…あっ、'+P()+'！味見していきます？」</small></div></div><p class="note">小町堂は空き地を使わない特別なお店です。お店のLv.や店主の交換はありません。</p>');fillFaces([KOMACHI])}
+  P()+'、本当にありがとうございます！小町堂、今日から再開です！','もちろん、看板娘のお仕事もこれまでどおり続けますからね！これからもよろしくお願いします！',{fn:()=>{kdBusy=false;if(!Array.isArray(st.story))st.story=[];if(!st.story.includes('kd'))st.story.push('kd');save();kdSheet('小町堂が再開しました！')}}])}
+function kdSheet(msg){openSheet(HD('小町堂（和菓子屋）','komachido')+(msg?'<p class="msg">'+msg+'</p>':'')+'<div class="row"><span data-face="0"></span><div class="t"><b>こまち</b>（店主・看板娘と兼業）<small>名物：おばあちゃん直伝のいちご大福'+(st.kdMinna?'・みんなの大福':'')+'</small><small>今月の限定：'+KDSEASON[new Date().getMonth()]+'</small><small>売上 +'+kdInc()+' コイン／分・1日の来場者 +150人</small><small>「いらっしゃいませ！…あっ、'+P()+'！味見していきます？」</small></div></div><p class="note">小町堂は空き地を使わない特別なお店です。お店のLv.や店主の交換はありません。</p>');fillFaces([KOMACHI])}
 function kdLabel(){const k=$('kdname');k.hidden=view!=null||pg>0;k.classList.toggle('closed',st.kd!=='open')}
 function tapKD(){if(st.kd==='open'){kdSheet();return}if(cur)return;say(['ここが、わたしの実家の小町堂です。いまはおばあちゃんが引退して、閉まっちゃってるんですけど…。','商店街がもっとにぎやかになったら、いつか…なんて。えへへ。'])}
 /* ログインボーナス（7日で1周・連続でなくても進む） */
@@ -1512,7 +1520,7 @@ function setTab(t){tab=t;{const dv=document.body.classList.contains('dev');docum
  if(t==='street')requestAnimationFrame(fitStreet);if(t==='shop')renderShops();if(t==='friend')renderFriends();if(t==='settings')renderSettings();window.scrollTo(0,0)}
 document.querySelector('.foot').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(b.dataset.tab)});
 function renderShops(){const n=shops().length,ac=allCombos();$('shopSum').innerHTML=(canExpand()&&st.tut>=3?'<button class="expb" data-a="expSheet">＋ 商店街を広げる（'+CHO[NP()]+'・'+EXPC[NP()-1].toLocaleString()+' コイン）</button>':'')+'お店 '+n+'/'+st.lots.length+'軒　店主さん '+n+'人　1日の来場者 '+visitors().toLocaleString()+'人<br><small>いま：'+PHN[curPh()]+'（'+Object.keys(PEAK).filter(k=>PEAK[k]===curPh()).map(k=>T[k].n).join('・')+'が稼ぎどき）'+(ac.length?'　コンビ：'+ac.join('・'):'')+'</small>';
- const box=$('shopList');box.innerHTML=st.lots.map((s,i)=>(NP()>1&&i%LOTS===0?'<h3 class="cho">'+CHO[i/LOTS]+'<small>'+(i+1)+'〜'+(i+LOTS)+'番</small></h3>':'')+(s?'<div class="row shopr tap" role="button" tabindex="0" data-a="openShop" data-i="'+i+'" aria-label="'+esc(shopName(s))+'を見る"><span class="sic"><span data-ic="'+i+'"></span><span data-pf="'+i+'"></span></span><div class="t"><b>'+esc(shopName(s))+'</b><small class="rate">'+rStars(rating(s))+' '+rating(s).toFixed(1)+'<em>'+rLabel(rating(s))+'</em></small><small>看板：'+signature(s)+'</small><span class="chips">'+(isPeak(s.k)?'<span class="chip pk">稼ぎどき！</span>':'')+combosOf(s).map(n=>'<span class="chip cb">'+n+'</span>').join('')+(seasonItem(s.k)?'<span class="chip ss">季節限定</span>':'')+'</span><small>'+T[s.k].n+'・お店Lv.'+s.lv+'・店主 '+s.kp.name+'（Lv.'+s.kp.lv+'）・+'+shopInc(s)+'／分</small></div><button class="lvup'+(canLv(s)?' can':'')+'" data-a="lvSheet" data-i="'+i+'" aria-label="'+esc(shopName(s))+'のレベルアップ">▲<small>Lv UP</small></button></div>':'<div class="row tap lot'+(st.tut<1?' off':'')+'" role="button" tabindex="0" data-a="openLot" data-i="'+i+'"'+(st.tut<1?' aria-disabled="true"':'')+'><div class="lotno">'+(i+1)+'</div><div class="t">空き地 '+(i+1)+'番<small>タップしてお店を建てる</small></div><span class="chev" aria-hidden="true">＋</span></div>')).join('');
+ const box=$('shopList');box.innerHTML=st.lots.map((s,i)=>(NP()>1&&i%LOTS===0?'<h3 class="cho">'+CHO[i/LOTS]+'<small>'+(i+1)+'〜'+(i+LOTS)+'番</small></h3>':'')+(s?'<div class="row shopr tap" role="button" tabindex="0" data-a="openShop" data-i="'+i+'" aria-label="'+esc(shopName(s))+'を見る"><span class="sic"><span data-ic="'+i+'"></span><span data-pf="'+i+'"></span></span><div class="t"><b>'+esc(shopName(s))+'</b><small class="rate">'+rStars(rating(s))+' '+rating(s).toFixed(1)+'<em>'+rLabel(rating(s))+'</em></small><small>看板：'+signature(s)+'</small><span class="chips">'+(s.mt?'<span class="chip mt">名店</span>':'')+(isPeak(s.k)?'<span class="chip pk">稼ぎどき！</span>':'')+combosOf(s).map(n=>'<span class="chip cb">'+n+'</span>').join('')+(seasonItem(s.k)?'<span class="chip ss">季節限定</span>':'')+'</span><small>'+T[s.k].n+'・お店Lv.'+s.lv+'・店主 '+s.kp.name+'（Lv.'+s.kp.lv+'）・+'+shopInc(s)+'／分</small></div><button class="lvup'+(canLv(s)?' can':'')+'" data-a="lvSheet" data-i="'+i+'" aria-label="'+esc(shopName(s))+'のレベルアップ">▲<small>Lv UP</small></button></div>':'<div class="row tap lot'+(st.tut<1?' off':'')+'" role="button" tabindex="0" data-a="openLot" data-i="'+i+'"'+(st.tut<1?' aria-disabled="true"':'')+'><div class="lotno">'+(i+1)+'</div><div class="t">空き地 '+(i+1)+'番<small>タップしてお店を建てる</small></div><span class="chev" aria-hidden="true">＋</span></div>')).join('');
  box.querySelectorAll('[data-pf]').forEach(el=>{const c=portrait(st.lots[+el.dataset.pf].kp);c.className='pf';c.setAttribute('aria-hidden','true');el.replaceWith(c)});box.querySelectorAll('[data-ic]').forEach(el=>{const c=iconEl(st.lots[+el.dataset.ic].k);c.className='ic';c.setAttribute('aria-hidden','true');el.replaceWith(c)})}
 const slAct=e=>{const b=e.target.closest('[data-a]');if(!b||b.getAttribute('aria-disabled'))return;const i=+b.dataset.i;if(b.dataset.a==='openShop')shopSheet(i);if(b.dataset.a==='expSheet')expSheet();if(b.dataset.a==='lvSheet')lvSheet(i);if(b.dataset.a==='openLot')buildSheet(i)};$('shopList').addEventListener('click',slAct);$('shopSum').addEventListener('click',slAct);$('shopList').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();slAct(e)}});
 /* QRコード（バージョン4・誤り訂正L・バイトモード、78バイトまで）を作る小さな関数 */
@@ -1590,6 +1598,8 @@ function prefSheet(pf){const k=localOf(pf),u=k&&st.unlocked.includes(k),tw=st.to
   (u?'<small>看板メニュー：'+MENU[k].join('・')+'</small><small>よく売れる時間：'+PHN[PEAK[k]]+'　お客さん：'+CLN[CLIENT[k]]+'</small><small>「'+PRAISE[k]+'」</small>':'<small>'+pf+'に行くと解放されます</small>')+'</div></div>':'<p class="note">ありません</p>')+
  '<h3>お土産</h3><div class="row"><div class="t">'+(v?MIYAGE[pf]:'？？？')+'<small>'+(v?pf+'でもらったお土産です':pf+'に行くともらえます')+'</small></div></div>'+
  '<h3>訪れた町</h3><p class="note">'+(v?[...new Set(tw.map(t=>t.slice(pf.length)||t))].join('、'):'まだありません')+'</p>');fillIcons();if(k&&!u){const c=sbox.querySelector('.row canvas');if(c)c.style.filter='brightness(0)'}}
+$('mtTest').addEventListener('click',()=>{const s=shops()[0];if(!s)return;s.lv=3;s.kp.skill=5;s.kp.hosp=5;s.md=MT_DAYS-1;s.mdl='';mtTick();hud();renderShops();const m=$('setMsg');m.textContent=s.mt?'「'+shopName(s)+'」を名店にしました。商店街の画面でお祝いが始まります。':'条件を満たせませんでした';m.hidden=false});
+$('stTest').addEventListener('click',()=>{if(!st.story.includes('kd')){st.kd='open';st.kdAt=0;st.story.push('kd');save();kdLabel()}stForce=true;const m=$('setMsg');m.textContent='次の話を出します。商店街の画面に戻ってください。';m.hidden=false});
 $('jpTest').addEventListener('click',()=>{st.allJp=null;JPREF.forEach(p=>{if(!st.towns.some(t=>prefOf(t)===p[0]))st.towns.push(p[0]+'（テスト）')});save();renderMove();say(jpDone())});
 $('coinTest').addEventListener('click',()=>{st.coins+=99999;hud();save();const m=$('setMsg');m.textContent='コインを99,999増やしました（いま '+st.coins.toLocaleString()+' コイン）。';m.hidden=false});
 $('lbTest').addEventListener('click',()=>{if(st.tut<3){$('setMsg').textContent='チュートリアルが終わると試せます。';$('setMsg').hidden=false;return}if(st.lb)st.lb.last='';save();lbSheet()});
@@ -1607,6 +1617,42 @@ setInterval(()=>{const lots=pgLots(),idx=lots.map((s,i)=>s?i:-1).filter(i=>i>=0)
 setInterval(()=>{if(st.tut>=3&&view==null&&!sheet.classList.contains('on')&&Math.random()<.5)chatter(true)},40000);
 setInterval(()=>{if(Math.random()<.45)staffEvent()},45000);
 setInterval(kdCheck,5000);
+/* 名店認定：お店Lv.3・評判★4.5以上の日が、通算10日で「名店」。金色の看板・売上+10% */
+const MT_DAYS=10,MT_R=4.5,mtOk=s=>s.lv>=3&&rating(s)>=MT_R,mtN=()=>shops().filter(s=>s.mt).length;
+function mtTick(){if(st.tut<3)return;const d=today();let ch=false;shops().forEach(s=>{if(s.mt||!mtOk(s)||s.mdl===d)return;s.md=(s.md||0)+1;s.mdl=d;ch=true;if(s.md>=MT_DAYS){s.mt=d}});if(ch){save();if(typeof tab!=='undefined'&&tab==='shop')renderShops()}}
+function mtRow(s){const md=s.md||0;return '<div class="row mtrow'+(s.mt?' on':'')+'"><div class="t">'+(s.mt?'名店<small>'+s.mt.replace(/-/g,'.')+' 認定・金色の看板・売上+10%</small>':'名店まで あと '+(MT_DAYS-md)+'日<small>お店Lv.3・評判★'+MT_R+'以上の日が、通算'+MT_DAYS+'日で認定（いま '+md+'日'+(mtOk(s)?'・今日は条件クリア':'')+'）</small>')+'</div></div>'}
+function mtCelebrate(){const i=st.lots.findIndex(s=>s&&s.mt&&!s.mtShown);if(i<0)return false;const s=st.lots[i];kdBusy=true;if(Math.floor(i/LOTS)!==pg)setPage(Math.floor(i/LOTS));
+ say(['わわっ！'+P()+'、大ニュースです！「'+shopName(s)+'」が、「名店」に認定されました！',{t:'ほんとに！？毎日来てくれるお客さんのおかげだよ。名店の名に恥じないよう、もっとがんばるね！',kp:s.kp,sn:shopName(s)},'看板も金色になりましたよ！売上も+10%です！',{fn:()=>{s.mtShown=1;save();kdBusy=false;shopSheet(i,'名店に認定されました！')}}]);return true}
+setInterval(mtTick,30000);setTimeout(mtTick,3000);
+/* こまちの物語（第1話＝小町堂の再開。その続き） */
+const AKARI={name:'あかり',age:16,sex:'f',look:{hair:0,style:'pony',shirt:1,pants:2,skirt:true}};
+const AK=t=>({t,kp:AKARI,sn:'こまちの妹'}),GM=t=>({t,who:'gm'}),OO=t=>({t,face:'oops'});
+const KDLINES=()=>['ほんとうですか！？ありがとうございます！さっそく準備しますね！',OO('…わわっ、うれしすぎて、のれんを逆さまに掛けちゃいました。'),GM('みのり、おめでとう。のれん、ちゃんとまっすぐになってるよ。'),'おばあちゃん！来てくれたの…！',GM(P()+'、孫がお世話になってます。この子がここまでがんばれたのは、あなたのおかげだねえ。'),GM('これは、うちの秘伝のいちご大福の作り方。みのり、今日からあんたが小町堂の店主だよ。'),OO('うぅ…泣かないって決めてたのに…。'),P()+'、本当にありがとうございます！小町堂、今日から再開です！','もちろん、看板娘のお仕事もこれまでどおり続けますからね！これからもよろしくお願いします！'];
+function mtHelp(s){const r=ROLE[s.k],m=(MENU[s.k]||['名物'])[0];return r==='food'?'うちの「'+m+'」に使ってる、とっておきの材料だよ。使っておくれ！':r==='flower'?'お祭りの飾りつけは、うちの花にまかせて！':r==='book'?'むかしのお祭りの写真集、見つけてきたよ。作り方のヒントになるかも。':'うちで扱ってる、いちばんいい品を持ってきたよ！'}
+const STORY=[
+ {id:'kd',n:'小町堂、ふたたび',hint:'商店街が「町いちばん」（ランクA）になると…',cond:()=>false,lines:KDLINES},
+ {id:'ak',n:'あかりの秘密',hint:'小町堂が開いて、しばらくすると…',coin:500,cond:()=>st.kd==='open'&&Date.now()-(st.kdAt||0)>36e5,
+  lines:()=>['あれ？'+P()+'、見てください。あそこで店主さんたちと話してるの…あかりです！',AK('あ、お姉ちゃん。…見つかっちゃった。'),'あかり、学校の帰り？こんなところで何してるの？',AK('実はね…ときどき、店主さんたちにお店の帳簿の付け方を教わってたの。'),AK('わたし、大学で「経営」の勉強がしたいんだ。いつか、この商店街のお店を手伝えるように。'),OO('えっ…！そんなこと、ぜんぜん知らなかった…。'),AK('だって、お姉ちゃんに言ったら、泣いちゃうと思ったから。'),OO('…泣いてないもん。ちょっと目にゴミが入っただけだもん。'),AK(P()+'、お姉ちゃんのこと、これからもよろしくお願いします。ドジだけど、だれよりも商店街が好きな人なので。'),'あかり…。よーし、お姉ちゃんも負けてられません！']},
+ {id:'rc',n:'おばあちゃんのレシピ帳',hint:'商店街が「日本一」（ランクS）になると…',coin:1000,cond:()=>!!st.sOnce||rankOf(score())[1]==='S',
+  lines:()=>['あ、おばあちゃん！今日はどうしたの？',GM('「日本一の商店街」になったって聞いてねえ。お祝いに、これを持ってきたよ。'),'古いノート…？「小町堂 レシピ帳」…！',GM('わたしが若いころから書きためてきた、小町堂のお菓子ぜんぶの作り方さ。'),'すごい…いちご大福、草もち、栗きんとん…あれ？最後のページ、途中で終わってる…。',GM('「みんなの大福」。むかし、商店街のお祭りで、どのお店も材料をひとつずつ持ち寄って作った大福だよ。'),GM('あの味だけは、わたし一人じゃ作れなかった。商店街のみんながいて、はじめてできる味なんだ。'),'商店街のみんなで…。'+P()+'、わたし、この大福をもう一度作りたいです！','それには、商店街を代表する、とびきりのお店の力が必要ですね。「名店」のみなさんにお願いしてみます！',{t:'（名店が3軒になると、物語が進みます）',sys:1}]},
+ {id:'mn',n:'みんなの大福',hint:'名店が3軒になると…',coin:1500,cond:()=>mtN()>=3,
+  lines:()=>{const ms=shops().filter(s=>s.mt).slice(0,3);return[P()+'、名店のみなさんが、材料を持って集まってくれました！',...ms.map(s=>({t:mtHelp(s),kp:s.kp,sn:shopName(s)})),'…できました！これが「みんなの大福」です！',GM('この味だよ…。なつかしいねえ。みのり、よくがんばったね。'),OO('えへへ…ちょっと、形がつぶれちゃいましたけど。'),'「みんなの大福」、小町堂の新しい名物にします！商店街のみなさんのおかげの味です！']},done:()=>{st.kdMinna=1}},
+ {id:'dr',n:'こまちの新しい夢',hint:'20の都道府県を訪れると…',coin:2000,cond:()=>prefN()>=20,
+  lines:()=>[P()+'、少しだけ、聞いてもらえますか？','これまで'+P()+'が持ち帰ってくれたお土産、ぜんぶ小町堂に飾ってるんです。','それを見てたら思ったんです。日本中に、こんなふうにがんばってる商店街が、たくさんあるんだろうなって。','わたしの夢は、ずっと「小町堂をもう一度開くこと」でした。それがかなって…新しい夢ができたんです。','全国の商店街のみんなが集まる「お祭り」を、この商店街で開きたいんです！',AK('お姉ちゃん、それ、計算したらすっごく大変だよ。お店も、もっと必要だし。'),OO('うっ…やっぱり…？'),AK('…でも、わたしも手伝う。ポスター、もう考えてあるんだ。'),'あかり…！'+P()+'、いっしょに、日本一のお祭りをつくりましょう！',{t:'（三丁目まで広げて、47都道府県を回り、名店を5軒にすると、最終話です）',sys:1}]},
+ {id:'fn',n:'日本一の商店街',hint:'三丁目・47都道府県・名店5軒で…',coin:5000,cond:()=>NP()>=3&&prefN()>=47&&mtN()>=5,
+  lines:()=>{const ks=shops().slice().sort(()=>Math.random()-.5).slice(0,2);return['…'+P()+'！見てください、この人の数…！','全国から、お客さんと、商店街の人たちが来てくれてます！',...ks.map((o,j)=>({t:['こまちちゃん、お祭り、大成功だね！','こんなににぎやかな通り、生まれて初めて見たよ。'][j],kp:o.kp,sn:shopName(o)})),AK('お姉ちゃん、来場者、数えきれないって。計算係、ギブアップです。'),GM('みのり。この通りが、またこんなに笑顔でいっぱいになるなんてねえ…。'),OO('おばあちゃん…わたし…うぅ…。'),'…ううん、今日は泣きません！笑顔がいちばん大事、ですもんね！',P()+'。はじめて会った日のこと、覚えてますか？空き地ばっかりで、シャッターばっかりで…。','あの日、'+P()+'が「やってみよう」って言ってくれたから、ここまで来られました。','ほんとうに、ありがとうございました。…でも、これで終わりじゃないですよ？','商店街は、毎日ちょっとずつ変わっていくものですから。これからも、いっしょに歩いてくださいね！']},done:()=>{st.storyEnd=today()}}];
+if(!Array.isArray(st.story))st.story=[];if(st.kd==='open'&&!st.story.includes('kd'))st.story.push('kd');
+const stNext=force=>{for(let j=1;j<STORY.length;j++){const c=STORY[j];if(st.story.includes(c.id))continue;return st.story.includes(STORY[j-1].id)&&(force||c.cond())?c:null}return null};
+let stForce=false;
+function storyCheck(){if(!Array.isArray(st.story))st.story=[];if(!booted||kdBusy||st.tut<3)return;if(view!=null||cur||sheet.classList.contains('on')||regOpen||$('adv').classList.contains('on')||gEl.classList.contains('on'))return;
+ if(mtCelebrate())return;const c=stNext(stForce);if(!c)return;stForce=false;const no=STORY.indexOf(c)+1;regOpen=true;
+ openSheet('<div class="stc"><small>こまちの物語</small><b>第'+no+'話</b><h2>'+c.n+'</h2></div><button class="close main" data-a="stRead" data-c="'+c.id+'">読む</button>',true)}
+function stLines(c,replay){return c.lines().filter(x=>!(replay&&x&&x.sys))}
+function stRead(id,replay){const c=STORY.find(x=>x.id===id);if(!c)return;regOpen=false;closeSheet();if(replay){say(stLines(c,true));return}kdBusy=true;
+ say([...stLines(c,false),{fn:()=>{if(!st.story.includes(c.id))st.story.push(c.id);if(c.done)c.done();if(c.coin){st.coins+=c.coin;float(30,'+'+c.coin)}save();hud();kdBusy=false;stEnd(c)}}])}
+function stEnd(c){const no=STORY.indexOf(c)+1,last=no===STORY.length;openSheet('<div class="stc"><small>こまちの物語</small><b>第'+no+'話</b><h2>'+c.n+'</h2><p>'+(last?'おしまい。…そして、これからも。':'つづく')+'</p></div>'+(c.coin?'<p class="msg">お祝いに '+c.coin.toLocaleString()+' コインをもらいました！</p>':'')+(last?'<div class="letter"><p>'+esc(st.player||'あなた')+'さんへ</p><p>こまちの物語は、これでいったんおしまいです。ここまで一緒に歩いてくれて、本当にありがとうございました。</p><p>お店も、店主さんも、商店街も、これからも毎日少しずつ変わっていきます。また遊びに来てくださいね。</p><p class="sig">'+esc(stName())+'　こまち</p></div>':'<p class="note">読んだ話は「こまちのプロフィール」から読み返せます。</p>'))}
+function storyHTML(){return '<h3>こまちの物語</h3>'+STORY.map((c,j)=>{const r=st.story.includes(c.id);return'<div class="row"><div class="t">第'+(j+1)+'話 '+(r?c.n:'？？？')+'<small>'+(r?'読みました':c.hint)+'</small></div>'+(r?'<button data-a="stReplay" data-c="'+c.id+'">読み返す</button>':'')+'</div>'}).join('')}
+setInterval(storyCheck,6000);
 setInterval(checkShare,4000);
 function rankCheck(){if(!booted||st.tut<3||view!=null||cur||sheet.classList.contains('on'))return;const ix=RANKS.indexOf(rankOf(score()));if(st.rankIx==null){st.rankIx=ix;save();return}if(ix<=st.rankIx){if(ix<st.rankIx){st.rankIx=ix;save()}return}st.rankIx=ix;save();const rk=RANKS[ix];float(30,'ランク'+rk[1]+'！');
  say(['わわっ！'+P()+'、見てください！「'+stName()+'」が、ランク'+rk[1]+'「'+rk[2]+'」になりました！',ix>=4?'むかしのにぎわいが、本当に戻ってきましたね…！':'お客さんの数、目に見えて増えてますよ！この調子でいきましょう！',...(rk[1]==='S'?[{t:'それと…町の人から相談があって。となりの空き地も、うちの商店街にしてほしいって！'},'お店のタブか、通りの左上の「＋広げる」から、二丁目をつくれますよ！']:[])]);if(rk[1]==='S'){st.sOnce=1;save();pgUI()}}
