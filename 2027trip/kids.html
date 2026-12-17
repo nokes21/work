@@ -111,6 +111,20 @@
     .note { font-size: 11px; color: #8fc6be; letter-spacing: .08em; }
     .wline { display: block; height: 10mm; border-bottom: 2px dashed var(--line); }
 
+    /* ===== せなか（とじしろ）：ひょうしの まんなかの おび ===== */
+    .spine {
+      position: absolute; left: 50%; top: 0; bottom: 0; width: 18mm; transform: translateX(-50%);
+      background: #7fcac0; z-index: 4;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 1.2mm 0 0 rgba(255,255,255,.25), inset -1.2mm 0 0 rgba(255,255,255,.25);
+    }
+    .spine::before, .spine::after { content: ""; position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(255,255,255,.85); }
+    .spine::before { left: 2.4mm; } .spine::after { right: 2.4mm; }
+    .spine span { writing-mode: vertical-rl; font-size: 10px; letter-spacing: .3em; color: rgba(255,255,255,.95); font-weight: 900; }
+    .cover-sheet::after { display: none; }
+    .cover-sheet .sheet-no { display: none; }
+    body.reading .spine { display: none; }
+
     /* ===== ひょうし・うらびょうし ===== */
     .cover { padding: 0; text-align: center; align-items: center; }
     .cover .inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: 11mm; width: 100%; }
@@ -415,7 +429,7 @@
 <div class="toolbar">
   <button class="tb-btn" onclick="window.print()">🖨️ 印刷する</button>
   <button class="tb-btn sub" id="modeBtn" onclick="toggleMode()">📖 本の順番で見る</button>
-  <p>A4・横・<b>片面</b>・余白なしで印刷 → 1枚ずつ、印刷面が外になるように半分に折る → 1枚目（表紙）で残りをはさんで、折り目の近くをホチキスでとめると本になります</p>
+  <p>A4・横・<b>片面</b>・余白なしで印刷 → 1枚ずつ、印刷面が外になるように半分に折る → 1枚目（表紙）で残りをはさみ、表紙のまん中の帯（せなか）にマスキングテープやシールを貼るか、ホチキスでとめると本になります</p>
 </div>
 
 <div class="book" id="book"></div>
@@ -767,6 +781,9 @@
       [front, ...inner, back].forEach(p => book.appendChild(p));
     } else {
       sheet(back, front, '1まいめ（ひょうし）');
+      const sp = document.createElement('div'); sp.className = 'spine';
+      sp.innerHTML = '<span>ここに テープを はって とじてね</span>';
+      book.lastChild.classList.add('cover-sheet'); book.lastChild.appendChild(sp);
       for (let i = 0; i < inner.length; i += 2) {
         const r = inner[i], l = inner[i + 1] || Object.assign(document.createElement('section'), { className: 'pg' });
         sheet(l, r, `${i / 2 + 2}まいめ`);
