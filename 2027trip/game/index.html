@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#f6ecd6">
+<meta name="theme-color" content="#c6e8e3">
 <title>みやぎ チャレンジ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --rose:#e0544a;--rose-d:#c23f36;--rose-l:#ffe6e1;
@@ -291,6 +291,62 @@ img.pix{image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain
 .player:nth-child(even){background:linear-gradient(180deg,#fff,#fff1ec);box-shadow:0 0 0 3px #f6cfc4,0 5px 0 #eaa898}
 .portrait{width:min(22vw,92px);background:radial-gradient(circle at 50% 35%,#fff 0,#ecf5d8 72%)}
 .player strong{font-size:18px}
+
+/* ===== みずいろ・ピンクの かわいい テーマ（こども用しおりと おそろい） ===== */
+:root{--rose:#ef8fa6;--rose-d:#d86a84;--rose-l:#fde9ee;--lilac:#6cc3b9;--lilac-d:#3f9e96;--lilac-l:#e4f5f3;--gold:#f6d860;--gold-d:#e0b93a;--gold-l:#fff8d8;--ink:#4a3a2e;--ink-soft:#9a8a7c;--mint:#c6e8e3}
+html{background:var(--mint)}
+body{background-color:var(--mint);background-image:radial-gradient(circle,#fff 0 1.6px,transparent 2.2px),radial-gradient(circle,#fff 0 1.2px,transparent 1.8px);background-size:46px 40px,34px 52px;background-position:0 0,18px 16px;background-attachment:fixed}
+.cloud{display:none}
+.twinkle{color:#fff}
+.hero-pk{position:relative;width:min(100%,360px);height:190px;margin:0 auto 2px}
+.hero-pk img{position:absolute;bottom:0;height:auto;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 0 3px #fff)}
+.hero-pk .h1{left:2%;width:28%}.hero-pk .h2{left:27%;width:44%}.hero-pk .h3{right:0;width:29%}
+.hero-pk .nt{position:absolute;font-size:24px}
+.logo .s1{font-family:"Hachi Maru Pop",sans-serif;font-weight:400;color:var(--lilac-d);font-size:18px}
+.logo .s2{font-family:"Hachi Maru Pop",sans-serif;font-weight:400;background:none;color:var(--ink);-webkit-text-stroke:7px #fff;paint-order:stroke fill;filter:none;letter-spacing:.08em}
+.tagline{display:inline-block;background:#ffffffd0;border-radius:999px;padding:4px 14px}
+.card{border-radius:14px;box-shadow:0 8px 18px rgba(60,120,112,.16);padding-top:38px}
+.ribbon{background:var(--rose);color:var(--ink);text-shadow:none;box-shadow:none;border-radius:0;font-family:"Hachi Maru Pop",sans-serif;font-weight:400;letter-spacing:.12em;padding:9px 26px;
+  clip-path:polygon(0 0,100% 0,97% 15%,100% 30%,97% 45%,100% 60%,97% 75%,100% 100%,0 100%,3% 85%,0 70%,3% 55%,0 40%,3% 25%)}
+.ribbon::before,.ribbon::after{display:none}
+.ribbon.lilac{background:#8fd3cf;box-shadow:none;text-shadow:none}
+.ribbon.gold{background:#fbec9c;color:var(--ink);box-shadow:none}
+.player,.player:nth-child(even){background:#fff;box-shadow:0 0 0 3px #bfe5df,0 5px 0 #9dd3cb}
+.player:nth-child(even){box-shadow:0 0 0 3px #f9cfda,0 5px 0 #f0aebf}
+.portrait{background:radial-gradient(circle at 50% 35%,#fff 0,#e4f5f3 72%);box-shadow:inset 0 0 0 4px #fff,0 0 0 3px #8fd3cf}
+.player:nth-child(even) .portrait{background:radial-gradient(circle at 50% 35%,#fff 0,#fde9ee 72%);box-shadow:inset 0 0 0 4px #fff,0 0 0 3px var(--rose)}
+.other{background:var(--lilac-l)}
+.other input{box-shadow:0 0 0 2px #bfe5df}
+.btn{background:linear-gradient(180deg,#f6a9bb,#ef8fa6);--sh:#d86a84}
+.btn.lilac{--sh:#3f9e96;background:linear-gradient(180deg,#8fd8d0,#6cc3b9)}
+.btn.gold{--sh:#e0b93a;color:#6a4a10;background:linear-gradient(180deg,#fff2a8,#f6d860)}
+.btn.white{--sh:#bfe0db}
+.back{box-shadow:0 0 0 2px #d6efeb,0 4px 0 #a9d9d2}
+.mini{background:var(--lilac-l);box-shadow:0 0 0 2px #8fd3cf}
+.chip{background:linear-gradient(180deg,#fffbe2,#fbec9c);box-shadow:0 0 0 2px #fff,0 3px 0 #e6cf5c}
+.mission,.mission.m2,.mission.m3,.mission.m4{background:#fff;box-shadow:0 0 0 3px #f9cfda,0 5px 0 #f0aebf}
+.mission.m2{box-shadow:0 0 0 3px #bfe5df,0 5px 0 #9dd3cb}
+.mission.m3{box-shadow:0 0 0 3px #fbe59a,0 5px 0 #ecd06a}
+.mission.m4{box-shadow:0 0 0 3px #cfe0f6,0 5px 0 #a9c4e8}
+.m-icon{background:var(--rose-l)}.m2 .m-icon{background:var(--lilac-l)}.m3 .m-icon{background:var(--gold-l)}.m4 .m-icon{background:#eaf2fc}
+.m-go{background:var(--rose)}.m2 .m-go{background:var(--lilac)}.m3 .m-go{background:#f2c94c}.m4 .m-go{background:#8fb5e6}
+.timer-wrap{box-shadow:inset 0 0 0 2px #d6efeb}
+.timer{background:linear-gradient(90deg,#8fd3cf,#fbec9c,#f7b8c6)}
+.instruction{box-shadow:0 0 0 2px #d6efeb}
+.game-area{background:#fff;box-shadow:0 0 0 4px #fff,0 0 0 6px #bfe5df,0 10px 24px rgba(60,120,112,.16)}
+.tile{background:linear-gradient(180deg,#fff,#eef9f7);box-shadow:inset 0 0 0 1.5px #d2ece8,0 2px 0 #b6dfd8}
+.number{color:#3f9e96}
+.number.c2{--pc:#d6f1ed;--ps:#9dd3cb}
+.answer{box-shadow:0 0 0 3px #d6efeb,0 5px 0 #a9d9d2}
+.pill,.rule,.rank-list li{box-shadow:0 0 0 2px #d6efeb}
+.rank-tabs button{background:#eef9f7;box-shadow:0 0 0 2px #d6efeb}
+.rank-tabs button.on{background:linear-gradient(180deg,#8fd8d0,#6cc3b9);box-shadow:0 3px 0 #3f9e96}
+.result-portrait{background:radial-gradient(circle at 50% 35%,#fff 0,#e4f5f3 72%)}
+.result-title{font-family:"Hachi Maru Pop",sans-serif;font-weight:400}
+.modal{background:rgba(60,100,96,.35)}
+.modal-card{box-shadow:0 0 0 4px #d6efeb,0 20px 40px rgba(0,0,0,.15)}
+.pk-corner{position:fixed;right:-6px;bottom:-4px;width:86px;z-index:0;pointer-events:none;opacity:.95}
+.pk-corner.l{left:-8px;right:auto;width:70px}
 @media (min-width:768px){.app{max-width:640px;padding-top:24px}}
 @media (prefers-reduced-motion:reduce){.cloud,.twinkle{animation:none}}
 </style>
@@ -449,12 +505,18 @@ img.pix{image-rendering:pixelated;image-rendering:crisp-edges;object-fit:contain
   <span class="twinkle" style="left:16%;top:88%;animation-delay:-1.6s"><svg><use href="#i-sparkle"/></svg></span>
 </div>
 
+<img class="pk-corner" src="../kids-img/pk/mantyke.png" alt="" aria-hidden="true">
 <div class="app">
 
 <!-- ===== ホーム ===== -->
 <section id="home" class="screen">
   <div class="hero">
-    <div id="heroArt"><svg class="hero-castle" viewBox="0 0 320 210" aria-hidden="true"><use href="#miyagi"/></svg></div>
+    <div id="heroArt" class="hero-pk">
+      <img src="../kids-img/pk/pikachu2.png" alt="" class="h1">
+      <img src="../kids-img/pk/lapras-plush.png" alt="" class="h2">
+      <img src="../kids-img/pk/lapras-sing.png" alt="" class="h3">
+      <span class="nt" style="left:14%;top:6%;color:#7fcac0">♪</span><span class="nt" style="right:10%;top:2%;color:#e98aa0">♫</span><span class="nt" style="left:62%;top:0;color:#f2c94c">♪</span>
+    </div>
     <h1 class="logo"><span class="s1">みやぎ</span><span class="s2">チャレンジ</span></h1>
     <p class="tagline">みやぎの めいぶつで チャレンジ してみよう！</p>
   </div>
