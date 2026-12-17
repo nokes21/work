@@ -172,7 +172,9 @@
     .fam-row { flex: 1; display: flex; justify-content: space-around; align-items: flex-end; }
     .fm { display: flex; flex-direction: column; align-items: center; gap: 1mm; }
     .fm img { height: 21mm; width: auto; image-rendering: pixelated; }
-    .fm.baby img { height: 12mm; }
+    .fm.kid img { height: 17.5mm; }
+    .fm.small img { height: 14mm; }
+    .fm.baby img { height: 11mm; }
     .fm span { font-size: 13px; font-weight: 900; background: #fff; border-radius: 999px; padding: .3mm 3mm; }
 
     /* ===== ちず ===== */
@@ -650,7 +652,7 @@
   ];
   document.getElementById('members').innerHTML = FAMS.map(f =>
     `<div class="fam" style="--c:${f[1]}"><b>${f[0]}</b><div class="fam-row">${f[2].map(m =>
-      `<div class="fm${m[0] === 'fuji' ? ' baby' : ''}"><img src="kids-img/${m[0]}.png" alt=""><span>${m[1]}</span></div>`).join('')}</div></div>`).join('');
+      `<div class="fm ${m[0] === 'fuji' ? 'baby' : m[0] === 'miori' ? 'small' : m[1] === 'パパ' || m[1] === 'ママ' ? '' : 'kid'}"><img src="kids-img/${m[0]}.png" alt=""><span>${m[1]}</span></div>`).join('')}</div></div>`).join('');
 
   /* ===== びんご ===== */
   const BINGO = [
