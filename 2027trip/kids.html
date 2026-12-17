@@ -205,6 +205,7 @@
     .facts { display: grid; grid-template-rows: repeat(3, 1fr); gap: 3.5mm; flex: 1; min-height: 0; }
     .fact { display: grid; grid-template-columns: 27mm 1fr; gap: 3.5mm; align-items: center; border-radius: 4mm; background: var(--bg, var(--sky-l)); padding: 2.5mm 4mm 2.5mm 2.5mm; }
     .fact svg, .fact img { width: 27mm; height: 27mm; object-fit: contain; }
+    .fact img.photo { object-fit: cover; border-radius: 3mm; border: 1.2mm solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
     .fact h3 { margin: 0 0 1mm; font-size: 16px; font-weight: 900; }
     .fact p { margin: 0; font-size: 13px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
     .fact b { color: #d86a84; }
@@ -228,7 +229,8 @@
     .cell { border-radius: 3mm; background: var(--sky-l); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 10.5px; line-height: 1.2; font-weight: 900; word-break: keep-all; overflow-wrap: anywhere; padding: .8mm; }
     .cell:nth-child(3n+1) { background: var(--pink-l); }
     .cell:nth-child(3n+2) { background: var(--yel-l); }
-    .cell .e { font-size: 21px; line-height: 1.2; }
+    .cell .bi { width: 13.5mm; height: 13.5mm; margin-bottom: .6mm; display: grid; place-items: center; }
+    .cell .bi svg, .cell .bi img { width: 100%; height: 100%; object-fit: contain; }
     .cell.free { background: var(--pink); font-weight: 900; font-size: 13px; }
 
     /* ===== めいろ ===== */
@@ -245,8 +247,12 @@
     /* ===== にっき ===== */
     .drawbox { flex: 1; min-height: 0; border: 2px dashed var(--aqua); border-radius: 3mm; position: relative; margin-bottom: 2mm; }
     .drawbox .hint { position: absolute; left: 3mm; top: 2mm; font-size: 10.5px; color: #a7cfca; }
-    .faces { display: flex; gap: 3mm; align-items: center; font-size: 12px; margin-top: 3mm; white-space: nowrap; }
-    .faces span { font-size: 22px; }
+    .faces { margin-top: 3mm; }
+    .faces .fq { display: block; font-size: 12px; margin-bottom: 1.5mm; }
+    .faces .frow { display: flex; justify-content: space-between; }
+    .faces .face { display: flex; flex-direction: column; align-items: center; gap: .6mm; width: 19mm; }
+    .faces .face svg { width: 12mm; height: 12mm; }
+    .faces .face span { font-size: 10.5px; font-weight: 900; }
 
     /* ===== よむ じゅん（がめんで みる とき） ===== */
     body.reading .sheet { display: contents; }
@@ -544,9 +550,9 @@
     <div class="head"><span class="tape ye">まめちしき ①</span><span class="lead">しってるかな？</span></div>
     <img class="deco" src="kids-img/pk/lapras-shiny.png" alt="" style="right:5mm;top:3mm;width:17mm">
     <div class="facts">
-      <div class="fact"><img src="kids-img/pk/lapras.png" alt="ラプラス"><div><h3>ラプラス</h3><p>みやぎを おうえんしている ポケモン！ みやぎの あちこちに <b>ラプラスの こうえん</b>や マンホールが あるよ。</p></div></div>
+      <div class="fact"><img class="photo" src="spot-img/lapras.jpg" alt="ラプラスの こうえん"><div><h3>ラプラス</h3><p>みやぎを おうえんしている ポケモン！ せんだいの うみの ちかくの こうえんには、のって あそべる <b>ラプラスの ゆうぐ</b>が あるよ。</p></div></div>
       <div class="fact" style="--bg:var(--yel-l)"><svg viewBox="0 0 100 100"><use href="#f-zunda"/></svg><div><h3>ずんだ もち</h3><p><b>えだまめ</b>を つぶして つくった みどりいろの あまい あんこを、おもちに のせた おかしだよ。</p></div></div>
-      <div class="fact" style="--bg:var(--pink-l)"><svg viewBox="0 0 100 100"><use href="#f-gyutan"/></svg><div><h3>ぎゅうたん</h3><p><b>うしの した</b>の おにくを やいた りょうり。せんだいの いちばん ゆうめいな ごはんだよ。</p></div></div>
+      <div class="fact" style="--bg:var(--pink-l)"><img class="photo" src="spot-img/gyutan.jpg" alt="ぎゅうたん"><div><h3>ぎゅうたん</h3><p><b>うしの した</b>の おにくを やいた りょうり。せんだいの いちばん ゆうめいな ごはんだよ。</p></div></div>
     </div>
   </div></section>
 
@@ -626,14 +632,14 @@
     <div class="dayhead"><span class="day">Day 1</span><span class="tape" style="font-size:17px">おもいで にっき</span></div>
     <div class="drawbox"><span class="hint">いちばん たのしかった ことの え</span></div>
     <span class="wline"></span><span class="wline"></span><span class="wline"></span><span class="wline"></span>
-    <div class="faces">きょうは どうだった？ ○を つけてね →<span>😆</span><span>😊</span><span>🙂</span></div>
+    <div class="faces"><span class="fq">きょうは どうだった？ ○を つけてね</span><div class="frow"><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#ffe07a"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="17" cy="20" r="2.4"/><circle cx="31" cy="20" r="2.4"/><path d="M15 27q9 11 18 0z" fill="#f5677a" stroke="#4a3a2e" stroke-width="2"/></svg><span>たのしい</span></div><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#f9c0cc"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><path d="M13 21q4-5 8 0M27 21q4-5 8 0" fill="none"/><path d="M18 29q6 5 12 0" fill="none"/></svg><span>うれしい</span></div><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#bfe8c8"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="17" cy="21" r="2.4"/><circle cx="31" cy="21" r="2.4"/><path d="M18 31h12" fill="none"/></svg><span>ふつう</span></div><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#bcdcf4"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><path d="M13 21l7-3M35 21l-7-3" fill="none"/><circle cx="17" cy="23" r="2.2"/><circle cx="31" cy="23" r="2.2"/><path d="M18 33q6-5 12 0" fill="none"/><path d="M34 26q2 4 0 6q-2-2 0-6z" fill="#6fb6e8" stroke="none"/></svg><span>かなしい</span></div><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#ddd0f0"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><path d="M13 22h7M28 22h7" fill="none"/><ellipse cx="24" cy="31" rx="3" ry="2.4" fill="none"/><path d="M38 10q3 4 0 6q-3-2 0-6z" fill="#8fd3ec" stroke="none"/></svg><span>つかれた</span></div></div></div>
   </div></section>
 
   <section class="pg"><div class="panel">
     <div class="dayhead"><span class="day" style="--d:var(--pink)">Day 2</span><span class="tape aq" style="font-size:17px">おもいで にっき</span></div>
     <div class="drawbox"><span class="hint">いちばん たのしかった ことの え</span></div>
     <span class="wline"></span><span class="wline"></span><span class="wline"></span><span class="wline"></span>
-    <div class="faces">きょうは どうだった？ ○を つけてね →<span>😆</span><span>😊</span><span>🙂</span></div>
+    <div class="faces"><span class="fq">きょうは どうだった？ ○を つけてね</span><div class="frow"><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#ffe07a"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="17" cy="20" r="2.4"/><circle cx="31" cy="20" r="2.4"/><path d="M15 27q9 11 18 0z" fill="#f5677a" stroke="#4a3a2e" stroke-width="2"/></svg><span>たのしい</span></div><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#f9c0cc"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><path d="M13 21q4-5 8 0M27 21q4-5 8 0" fill="none"/><path d="M18 29q6 5 12 0" fill="none"/></svg><span>うれしい</span></div><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#bfe8c8"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="17" cy="21" r="2.4"/><circle cx="31" cy="21" r="2.4"/><path d="M18 31h12" fill="none"/></svg><span>ふつう</span></div><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#bcdcf4"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><path d="M13 21l7-3M35 21l-7-3" fill="none"/><circle cx="17" cy="23" r="2.2"/><circle cx="31" cy="23" r="2.2"/><path d="M18 33q6-5 12 0" fill="none"/><path d="M34 26q2 4 0 6q-2-2 0-6z" fill="#6fb6e8" stroke="none"/></svg><span>かなしい</span></div><div class="face"><svg viewBox="0 0 48 48" stroke="#4a3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="#4a3a2e"><circle cx="24" cy="24" r="20" fill="#ddd0f0"/><circle cx="11" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><circle cx="37" cy="28" r="3" fill="#f7a0b4" stroke="none" opacity=".7"/><path d="M13 22h7M28 22h7" fill="none"/><ellipse cx="24" cy="31" rx="3" ry="2.4" fill="none"/><path d="M38 10q3 4 0 6q-3-2 0-6z" fill="#8fd3ec" stroke="none"/></svg><span>つかれた</span></div></div></div>
   </div></section>
 
   <!-- 18 メンバー -->
@@ -657,16 +663,46 @@
       `<div class="fm ${m[0] === 'fuji' ? 'baby' : m[0] === 'miori' ? 'small' : ['akari', 'kasumi', 'miharu', 'natsuki'].includes(m[0]) ? 'kid2' : m[1] === 'パパ' || m[1] === 'ママ' ? '' : 'kid'}"><img src="kids-img/${m[0]}.png" alt=""><span>${m[1]}</span></div>`).join('')}</div></div>`).join('');
 
   /* ===== びんご ===== */
+  /* ===== びんごの え（オリジナル） ===== */
+  const BI = {
+    car: '<path d="M7 31v-6l5-9h20l6 9h3v6z" fill="#f0605a"/><path d="M14 18h7v7h-10zM24 18h6l4 7H24z" fill="#dff4f8"/><circle cx="15" cy="32" r="4.5" fill="#fff"/><circle cx="34" cy="32" r="4.5" fill="#fff"/><path d="M40 27h2"/>',
+    train: '<path d="M4 31V22c0-5 6-9 16-9h14c6 0 10 4 10 9v9z" fill="#fff"/><path d="M4 24c0-6 6-11 16-11h14c6 0 10 4 10 9H18c-6 0-10 1-14 2z" fill="#7fcfa8"/><path d="M5 27h39" stroke="#f59aa8" stroke-width="2.6"/><path d="M8 20c3-3 7-4 10-4h3v4z" fill="#dff4f8"/><path d="M26 18h5M34 18h5" stroke="#dff4f8" stroke-width="3"/><path d="M2 36h44"/>',
+    sea: '<path d="M4 30q5-6 10 0t10 0 10 0 10 0v10H4z" fill="#8fd3ec"/><path d="M4 22q5-6 10 0t10 0 10 0 10 0" fill="none" stroke="#4fb3dc"/><circle cx="36" cy="10" r="5" fill="#ffe07a"/>',
+    sasakama: '<path d="M6 30c8-14 26-18 36-16-4 12-20 22-36 16z" fill="#fff4d6"/><path d="M6 30c10-2 22-8 36-16" fill="none"/><circle cx="20" cy="24" r="1.6" fill="#e8b877" stroke="none"/><circle cx="28" cy="20" r="1.6" fill="#e8b877" stroke="none"/><path d="M4 33c3 1 6 1 8 0" stroke="#7fcfa8" stroke-width="3"/>',
+    hyoutan: '<path d="M24 44V34" stroke="#c9a46a" stroke-width="3"/><circle cx="24" cy="25" r="9" fill="#f2b45a"/><circle cx="24" cy="11" r="6" fill="#f2b45a"/><path d="M33 26c3 0 5 2 5 5" stroke="#e4574f"/>',
+    stars: '<rect x="4" y="6" width="40" height="34" rx="8" fill="#5b6fb8"/><path d="M17 13l2 5 5 .5-4 3.5 1.2 5-4.2-2.7-4.2 2.7 1.2-5-4-3.5 5-.5z" fill="#ffe07a"/><path d="M34 22l1.2 3 3 .3-2.3 2 .7 3-2.6-1.6-2.6 1.6.7-3-2.3-2 3-.3z" fill="#ffe07a"/><circle cx="30" cy="12" r="1.5" fill="#fff" stroke="none"/><circle cx="12" cy="32" r="1.3" fill="#fff" stroke="none"/>',
+    zunda: '<ellipse cx="24" cy="34" rx="18" ry="6" fill="#fff"/><ellipse cx="17" cy="27" rx="7" ry="5.5" fill="#9fd36a"/><ellipse cx="31" cy="27" rx="7" ry="5.5" fill="#9fd36a"/><ellipse cx="24" cy="21" rx="7" ry="5.5" fill="#b4e07e"/><circle cx="22" cy="19" r="1.2" fill="#6fae3c" stroke="none"/><circle cx="16" cy="25" r="1.2" fill="#6fae3c" stroke="none"/>',
+    strawberry: '<path d="M24 42C12 36 8 26 10 19c3-5 25-5 28 0 2 7-2 17-14 23z" fill="#f5677a"/><path d="M14 16l4 3 3-5 3 4 3-4 3 5 4-3-2 5H16z" fill="#7fcfa8"/><g fill="#fff6c8" stroke="none"><circle cx="18" cy="25" r="1.2"/><circle cx="26" cy="24" r="1.2"/><circle cx="31" cy="29" r="1.2"/><circle cx="21" cy="32" r="1.2"/><circle cx="27" cy="35" r="1.2"/></g>',
+    tunnel: '<path d="M4 40V24C4 13 13 6 24 6s20 7 20 18v16z" fill="#b9a99a"/><path d="M12 40V27c0-7 5-12 12-12s12 5 12 12v13z" fill="#4a3a2e"/><path d="M18 40l3-14M30 40l-3-14" stroke="#ffe07a" stroke-dasharray="2 3"/>',
+    onsen: '<path d="M8 34c0-6 7-9 16-9s16 3 16 9-7 8-16 8-16-2-16-8z" fill="#f59aa8"/><path d="M16 21c-3-4 3-6 0-10M24 21c-3-4 3-6 0-10M32 21c-3-4 3-6 0-10" fill="none" stroke="#e4574f"/>',
+    bridge: '<path d="M2 26h44" stroke-width="3"/><path d="M6 26q18-22 36 0" fill="none" stroke="#e4574f" stroke-width="3"/><path d="M12 19v7M18 14v12M24 12v14M30 14v12M36 19v7"/><path d="M2 34q6-4 11 0t11 0 11 0 11 0" fill="none" stroke="#4fb3dc"/>',
+    gyutan: '<ellipse cx="24" cy="32" rx="20" ry="8" fill="#fff"/><g fill="#c7745a"><ellipse cx="16" cy="27" rx="8" ry="5"/><ellipse cx="27" cy="25" rx="8" ry="5"/></g><path d="M12 26l2 3M16 25l2 3M24 23l2 3M28 23l2 3" stroke="#8a4a36"/><circle cx="37" cy="29" r="3.5" fill="#ffe07a"/>',
+    kokeshi: '<path d="M14 28c0-4 4-6 10-6s10 2 10 6v12c0 2-4 4-10 4s-10-2-10-4z" fill="#f59aa8"/><circle cx="24" cy="15" r="10" fill="#fff4e6"/><path d="M14 13c2-6 18-6 20 0-4-2-6-3-10-3s-6 1-10 3z" fill="#4a3a2e"/><path d="M20 17q1 1 2 0M26 17q1 1 2 0"/><path d="M23 20h2" stroke="#e4574f"/><circle cx="20" cy="32" r="2.5" fill="#ffe07a"/><circle cx="28" cy="36" r="2.5" fill="#ffe07a"/>',
+    signal: '<rect x="4" y="15" width="40" height="15" rx="7.5" fill="#8a9aa8"/><circle cx="13" cy="22.5" r="4.5" fill="#7fcfa8"/><circle cx="24" cy="22.5" r="4.5" fill="#ffe07a"/><circle cx="35" cy="22.5" r="4.5" fill="#f5677a"/><path d="M24 30v14"/>',
+    sign: '<rect x="6" y="8" width="36" height="20" rx="3" fill="#4f8fd6"/><path d="M12 15h14M12 21h20" stroke="#fff"/><path d="M33 13l4 5-4 5" stroke="#fff" fill="none"/><path d="M14 28v14M34 28v14"/>',
+    onigiri: '<path d="M24 7c5 0 18 22 16 28-2 5-28 5-32 0-2-6 11-28 16-28z" fill="#fff"/><path d="M14 30h20v10H14z" fill="#4a3a2e"/><circle cx="24" cy="21" r="3" fill="#f5677a" stroke="none"/>',
+    plane: '<path d="M6 24c0-3 4-4 10-4h22c4 0 6 2 6 4s-2 4-6 4H16c-6 0-10-1-10-4z" fill="#fff"/><path d="M22 20l-6-12h5l11 12zM22 28l-6 12h5l11-12zM39 20l3-7h3l-1 7z" fill="#8fd3ec"/><path d="M12 23h2M17 23h2M22 23h2"/>',
+    lapras: '',
+    breakfast: '<path d="M6 26h22c0 8-5 13-11 13S6 34 6 26z" fill="#fff"/><path d="M8 26c0-4 4-6 9-6s9 2 9 6" fill="#fff"/><ellipse cx="35" cy="33" rx="9" ry="5" fill="#fff"/><circle cx="35" cy="32" r="3.5" fill="#ffd34e"/><path d="M30 8v14M34 8v14" stroke="#c9a46a"/>',
+    hands: '<path d="M5 42c3-9 8-14 15-16" stroke="#f59aa8" stroke-width="7"/><path d="M43 42c-3-9-8-14-15-16" stroke="#8fd3cf" stroke-width="7"/><circle cx="20" cy="26" r="6" fill="#ffe1cf"/><circle cx="28" cy="26" r="6" fill="#ffe1cf"/><path d="M24 17c-4-2.5-6-5-6-7a3 3 0 0 1 6-1.2 3 3 0 0 1 6 1.2c0 2-2 4.5-6 7z" fill="#f5677a"/>',
+    thanks: '<path d="M6 10h36a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H20l-8 7v-7H6a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" fill="#fff"/><path d="M24 29c-6-4-9-7-9-10a4 4 0 0 1 9-1 4 4 0 0 1 9 1c0 3-3 6-9 10z" fill="#f59aa8"/>',
+    camera: '<rect x="5" y="14" width="38" height="26" rx="5" fill="#8fd3cf"/><path d="M16 14l3-5h10l3 5" fill="#8fd3cf"/><circle cx="24" cy="27" r="8" fill="#fff"/><circle cx="24" cy="27" r="4" fill="#4a3a2e"/><circle cx="36" cy="19" r="1.6" fill="#ffe07a" stroke="none"/>',
+    futon: '<rect x="4" y="26" width="40" height="14" rx="3" fill="#f59aa8"/><rect x="6" y="20" width="12" height="8" rx="4" fill="#fff"/><path d="M18 26h26v-3c0-2-2-3-4-3H18z" fill="#fde9ee"/><path d="M30 8h5l-5 5h5M38 4h4l-4 4h4" fill="none" stroke="#4fb3dc"/>',
+    broom: '<path d="M30 6L20 28" stroke="#c9a46a" stroke-width="3"/><path d="M14 26l12 4-2 12c-6 0-12-3-14-6z" fill="#ffe07a"/><path d="M16 32l-2 6M20 33l-2 7M24 34l-1 7"/><circle cx="36" cy="36" r="2" fill="#8fd3cf" stroke="none"/><circle cx="40" cy="30" r="1.5" fill="#8fd3cf" stroke="none"/>'
+  };
+  const biSvg = k => k === 'lapras'
+    ? '<img src="kids-img/pk/lapras.png" alt="">'
+    : `<svg viewBox="0 0 48 48" fill="none" stroke="#4a3a2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${BI[k]}</svg>`;
   const BINGO = [
-    ['🚗','あかい くるま'], ['🚄','しんかんせん'], ['🌊','うみ'], ['🍥','ささかまぼこ'], ['🍢','ひょうたんあげ'],
-    ['✨','ほしぞら'], ['🍡','ずんだ'], ['🍓','いちご'], ['🚇','トンネル'], ['♨️','おんせん'],
-    ['🌉','はし'], ['🥩','ぎゅうたん'], null, ['🪆','こけし'], ['🚦','しんごう'],
-    ['🔵','あおい かんばん'], ['🍙','おにぎり'], ['✈️','ひこうき'], ['🛝','ラプラスの ゆうぐ'], ['🍳','あさごはん'],
-    ['🤝','てを つなぐ'], ['💬','「ありがとう」を いう'], ['📷','みんなで しゃしん'], ['🛏️','ふとんで ねる'], ['🧹','おてつだい']
+    ['car','あかい くるま'], ['train','しんかんせん'], ['sea','うみ'], ['sasakama','ささかまぼこ'], ['hyoutan','ひょうたんあげ'],
+    ['stars','ほしぞら'], ['zunda','ずんだ'], ['strawberry','いちご'], ['tunnel','トンネル'], ['onsen','おんせん'],
+    ['bridge','はし'], ['gyutan','ぎゅうたん'], null, ['kokeshi','こけし'], ['signal','しんごう'],
+    ['sign','あおい かんばん'], ['onigiri','おにぎり'], ['plane','ひこうき'], ['lapras','ラプラスの ゆうぐ'], ['breakfast','あさごはん'],
+    ['hands','てを つなぐ'], ['thanks','「ありがとう」を いう'], ['camera','みんなで しゃしん'], ['futon','ふとんで ねる'], ['broom','おてつだい']
   ];
   document.getElementById('bingo').innerHTML = BINGO.map(c => c
-    ? `<div class="cell"><span class="e">${c[0]}</span>${c[1]}</div>`
-    : `<div class="cell free"><span class="e">★</span>フリー</div>`).join('');
+    ? `<div class="cell"><span class="bi">${biSvg(c[0])}</span>${c[1]}</div>`
+    : `<div class="cell free"><span class="bi"><svg viewBox="0 0 48 48"><path d="M24 5l5.6 12 13 1.4-9.7 8.8 2.8 12.8L24 33.4 12.3 40l2.8-12.8-9.7-8.8 13-1.4z" fill="#fff" stroke="#4a3a2e" stroke-width="2" stroke-linejoin="round"/></svg></span>フリー</div>`).join('');
 
   /* ===== もちもの ===== */
   const MOCHI = [
@@ -757,10 +793,29 @@
       `<svg viewBox="0 -96 ${W} ${H + 196}" preserveAspectRatio="xMidYMid meet">
         <rect x="${P}" y="${P}" width="${C * S}" height="${R * S}" rx="8" fill="#eef8f6"/>
         <path d="${d}" stroke="#6cc3b9" stroke-width="6" stroke-linecap="round" fill="none"/>
-        <use href="#masamune" x="${P + 2}" y="-92" width="44" height="62"/>
-        <text x="${P + 58}" y="-48" font-size="20" fill="#e98aa0" font-family="Zen Maru Gothic, sans-serif" font-weight="900">スタート ↓</text>
-        <use href="#castle" x="${P + C * S - 70}" y="${P + R * S + 18}" width="76" height="70"/>
-        <text x="${P + C * S - 84}" y="${P + R * S + 62}" text-anchor="end" font-size="20" fill="#4fb3ac" font-family="Zen Maru Gothic, sans-serif" font-weight="900">ゴール →</text>
+        <g transform="translate(${P - 4} -98) scale(1)" stroke="#4a3a2e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="13" y="50" width="34" height="32" rx="11" fill="#6f86c9"/><path d="M15 64h30M15 71h30" stroke="#ffd34e" stroke-width="3"/>
+          <circle cx="30" cy="38" r="17" fill="#ffe8d6"/>
+          <path d="M13 37a17 17 0 0 1 34 0c-6-3-11-4-17-4s-11 1-17 4z" fill="#4a5a8a"/>
+          <path d="M6 12q24 22 48 0q-24 12-48 0z" fill="#ffd34e"/><circle cx="30" cy="23" r="3" fill="#ffd34e"/>
+          <path d="M14 36l30 6" stroke-width="1.8"/><ellipse cx="36" cy="41" rx="4.5" ry="4" fill="#4a3a2e"/>
+          <circle cx="24" cy="41" r="1.8" fill="#4a3a2e" stroke="none"/>
+          <circle cx="20" cy="46" r="2.6" fill="#f7b8c6" stroke="none"/><circle cx="40" cy="47" r="2.6" fill="#f7b8c6" stroke="none"/>
+          <path d="M26 48q4 3 8 0" fill="none"/>
+        </g>
+        <text x="${P + 66}" y="-44" font-size="20" fill="#e98aa0" font-family="Zen Maru Gothic, sans-serif" font-weight="900">スタート ↓</text>
+        <g transform="translate(${P + C * S - 96} ${P + R * S + 8}) scale(.82)" stroke="#4a3a2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M60 18V2l14 5-14 5" fill="#f59aa8"/>
+          <path d="M14 116l8-40h76l8 40z" fill="#efe4d0"/><path d="M26 92h68M20 106h80M44 76v16M76 76v16M34 92v14M60 92v14M86 92v14" stroke-width="2"/>
+          <rect x="32" y="54" width="56" height="24" fill="#fff"/>
+          <path d="M20 58l16-14h48l16 14z" fill="#7fcfa8"/>
+          <rect x="44" y="30" width="32" height="16" fill="#fff"/>
+          <path d="M34 34l14-14h24l14 14z" fill="#7fcfa8"/>
+          <circle cx="47" cy="18" r="3" fill="#ffd34e"/><circle cx="73" cy="18" r="3" fill="#ffd34e"/>
+          <rect x="40" y="62" width="8" height="8" rx="1.5" fill="#f59aa8"/><rect x="56" y="62" width="8" height="8" rx="1.5" fill="#f59aa8"/><rect x="72" y="62" width="8" height="8" rx="1.5" fill="#f59aa8"/>
+          <rect x="55" y="35" width="10" height="7" rx="1.5" fill="#f59aa8"/>
+        </g>
+        <text x="${P + C * S - 104}" y="${P + R * S + 66}" text-anchor="end" font-size="20" fill="#4fb3ac" font-family="Zen Maru Gothic, sans-serif" font-weight="900">ゴール →</text>
       </svg>`;
   })();
 
