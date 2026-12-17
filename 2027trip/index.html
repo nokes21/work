@@ -4585,7 +4585,7 @@
       const NY = window.NEWYEAR, NYC = ['#e0414a', '#ffffff', '#e8b84a', '#ff9aa8'];
       const c = document.createElement('canvas'); c.className = 'snow'; document.body.appendChild(c);
       const g = c.getContext('2d'); let W = 0, H = 0;
-      const fit = () => { const dpr = devicePixelRatio || 1; W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      const fit = () => { W = innerWidth; H = innerHeight; c.width = W; c.height = H; };   // ふつうの かいぞうど（かるく する）
       fit(); addEventListener('resize', fit);
       if (document.getElementById('splash')) {                                  // スプラッシュの あいだは いちばん うえ
         c.style.zIndex = 101;
@@ -4593,11 +4593,16 @@
         mo.observe(document.body, { childList: true });
       }
       const flakes = Array.from({ length: 34 }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.2, v: .25 + Math.random() * .55, w: Math.random() * 6.28, c: NYC[i % NYC.length] }));
-      (function tick() {
+      let lastT = 0, cleared = false;
+      (function tick(now) {
+        requestAnimationFrame(tick);
+        const popup = document.querySelector('.modal:not(.hidden), .pose-view:not(.hidden)');
+        if (popup) { if (!cleared) { g.clearRect(0, 0, W, H); cleared = true; } return; }   // ポップアップの あいだは おやすみ
+        if (now - lastT < 33) return; lastT = now; cleared = false;                // 1びょうに 30かい くらい
         if (!document.hidden) {
           g.clearRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = 'rgba(140,175,210,.55)'; g.lineWidth = 1;
           flakes.forEach(f => {
-            f.y += f.v; f.w += .02; f.x += Math.sin(f.w) * .35;
+            f.y += f.v * 2; f.w += .04; f.x += Math.sin(f.w) * .7;
             if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
             if (NY) {                                                            // かみふぶき：くるくる まう
               g.save(); g.translate(f.x, f.y); g.rotate(f.w * 2); g.scale(1, Math.abs(Math.cos(f.w * 1.5)) + .2);
@@ -4605,8 +4610,7 @@
             } else { g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.29); g.fill(); g.stroke(); }
           });
         }
-        requestAnimationFrame(tick);
-      })();
+      })(0);
     })();
 
     /* ===== サンタの そり（クリスマスまで）：タップで プレゼント ===== */
