@@ -788,7 +788,6 @@
     } else {
       sheet(back, front, '1まいめ（ひょうし）');
       const sp = document.createElement('div'); sp.className = 'spine';
-      sp.innerHTML = '<img src="kids-img/pk/lapras.png" alt=""><span>ここに テープを はって とじてね</span><img src="kids-img/pk/lapras-sing.png" alt="">';
       book.lastChild.classList.add('cover-sheet'); book.lastChild.appendChild(sp);
       for (let i = 0; i < inner.length; i += 2) {
         const r = inner[i], l = inner[i + 1] || Object.assign(document.createElement('section'), { className: 'pg' });
