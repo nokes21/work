@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#c6e8e3">
-<title>みやぎ チャレンジ</title>
+<title>チャレンジ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -517,8 +517,8 @@ body{background-color:var(--mint);background-image:radial-gradient(circle,#fff 0
       <img src="../kids-img/pk/lapras-sing.png" alt="" class="h3">
       <span class="nt" style="left:14%;top:6%;color:#7fcac0">♪</span><span class="nt" style="right:10%;top:2%;color:#e98aa0">♫</span><span class="nt" style="left:62%;top:0;color:#f2c94c">♪</span>
     </div>
-    <h1 class="logo"><span class="s1">みやぎ</span><span class="s2">チャレンジ</span></h1>
-    <p class="tagline">みやぎの めいぶつで チャレンジ してみよう！</p>
+    <h1 class="logo"><span class="s2">チャレンジ</span></h1>
+    <p class="tagline">いろんな ゲームに チャレンジ してみよう！</p>
   </div>
   <div class="card">
     <div class="ribbon">だれが あそぶ？</div>
@@ -602,7 +602,7 @@ body{background-color:var(--mint);background-image:radial-gradient(circle,#fff 0
 <section id="ranking" class="screen hidden">
   <div class="topbar"><button class="back" onclick="backFromRanking()"><svg><use href="#i-back"/></svg>もどる</button></div>
   <div class="card">
-    <div class="ribbon gold">みやぎ ランキング</div>
+    <div class="ribbon gold">ランキング</div>
     <div class="rank-tabs" id="rankTabs">
       <button data-m="shape" onclick="selectRank('shape')">かたち</button>
       <button data-m="number" onclick="selectRank('number')">すうじ</button>
@@ -939,7 +939,7 @@ function finish(){
   $('resultStars').innerHTML=[1,2,3].map(n=>`<svg viewBox="0 0 24 24" class="${n<=stars?'on':''}"><use href="#i-star"/></svg>`).join('');
   $('resultTitle').textContent=mission==='stop'||timeLeft>0?'ミッション クリア！':'タイムアップ！';
   $('resultScore').textContent=score;
-  $('resultText').textContent=score>=200?'すごい！ みやぎの めいじん！':score>=100?'よく がんばったね！':'チャレンジできて えらいね！';
+  $('resultText').textContent=score>=200?'すごい！ チャレンジの めいじん！':score>=100?'よく がんばったね！':'チャレンジできて えらいね！';
   $('correctStat').textContent=(mission==='stop'?'ちかかった ':'せいかい ')+correct+'かい';
   $('bonusStat').textContent='タイムボーナス +'+bonus;$('bonusStat').classList.toggle('hidden',mission==='stop');
   show('result');setTimeout(()=>sparkle(18),150);
