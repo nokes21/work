@@ -658,29 +658,33 @@
     MOCHI.map(m => `<li><span class="cb"></span><span class="e">${m[0]}</span>${m[1]}</li>`).join('') +
     Array.from({length: 8}, () => `<li class="blank"><span class="cb"></span><span class="w"></span></li>`).join('');
 
-  /* ===== おはなばたけ ===== */
-  function flowerField(el, seed) {
+  /* ===== うみ（なみが かさなる） ===== */
+  function seaField(el, seed) {
     const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-    const COL = [['#ffffff', '#fbe38a'], ['#ffffff', '#fbe38a'], ['#ffffff', '#f7b8c6'], ['#f7b8c6', '#ffffff'], ['#fbec9c', '#ffffff'], ['#ffffff', '#fbe38a']];
-    const flower = (x, y, r, c) => {
-      let s = '';
-      for (let i = 0; i < 5; i++) {
-        const a = i * 72 * Math.PI / 180;
-        s += `<circle cx="${(x + Math.sin(a) * r * .62).toFixed(1)}" cy="${(y - Math.cos(a) * r * .62).toFixed(1)}" r="${(r * .5).toFixed(1)}" fill="${c[0]}"/>`;
-      }
-      return s + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * .32).toFixed(1)}" fill="${c[1]}"/>`;
-    };
-    const items = [];
-    for (let i = 0; i < 80; i++) {
-      const y = 30 + rnd() * 150, x = rnd() * 561, r = 8 + (y / 174) * 16 + rnd() * 7;
-      items.push([y, x, r, COL[Math.floor(rnd() * COL.length)]]);
-    }
+    const W = 561, H = 174;
+    const LAYERS = [[38, '#a9e0f0', 9, 70], [72, '#7fcbe6', 11, 90], [106, '#5bb5dc', 12, 110], [140, '#3f9fcf', 13, 130]];
     let g = '';
-    items.sort((a, b) => a[0] - b[0]).forEach(f => g += flower(f[1], f[0], f[2], f[3]));
-    for (let i = 0; i < 24; i++) g += `<circle cx="${(rnd() * 561).toFixed(0)}" cy="${(20 + rnd() * 150).toFixed(0)}" r="${(2 + rnd() * 2.5).toFixed(1)}" fill="${rnd() < .5 ? '#fff' : '#f7b8c6'}"/>`;
+    LAYERS.forEach(([y, c, amp, len], li) => {
+      const ph = rnd() * len;
+      let p = `M0 ${H}L0 ${y}`;
+      for (let x = -ph; x < W + len; x += len) p += `Q${(x + len / 4).toFixed(1)} ${y - amp} ${(x + len / 2).toFixed(1)} ${y}T${(x + len).toFixed(1)} ${y}`;
+      p += `L${W} ${H}Z`;
+      g += `<path d="${p}" fill="${c}"/>`;
+      // なみの しろい あわ
+      for (let x = -ph + len * .12; x < W; x += len) g += `<path d="M${(x).toFixed(1)} ${(y - amp * .35).toFixed(1)}q${(len * .13).toFixed(1)} ${(-amp * .75).toFixed(1)} ${(len * .26).toFixed(1)} ${(-amp * .45).toFixed(1)}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
+    });
+    for (let i = 0; i < 18; i++) {
+      const x = rnd() * W, y = 60 + rnd() * 110, r = 2 + rnd() * 4;
+      g += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".8"/>`;
+    }
+    // きらきら
+    for (let i = 0; i < 6; i++) {
+      const x = 20 + rnd() * (W - 40), y = 30 + rnd() * 100;
+      g += `<path d="M${x.toFixed(0)} ${(y - 6).toFixed(0)}l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" fill="#fff"/>`;
+    }
     el.innerHTML = g;
   }
-  document.querySelectorAll('.field').forEach((el, i) => flowerField(el, 3202027 + i * 77));
+  document.querySelectorAll('.field').forEach((el, i) => seaField(el, 3202027 + i * 77));
 
   /* ===== スタンプラリー ===== */
   (function () {
