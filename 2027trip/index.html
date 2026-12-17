@@ -4762,19 +4762,38 @@
     function openGuide(i) { guideAt = i || 0; document.getElementById('guideModal').classList.remove('hidden'); renderGuide(); }
     function closeGuide() { document.getElementById('guideModal').classList.add('hidden'); clearInterval(guideTimer); }
     function guideGo(d) { const n = guideAt + d; if (n >= GUIDE.length) { closeGuide(); return; } if (n < 0) return; guideAt = n; renderGuide(d); }
-    // よこに フリックで まえ・つぎ
+    // よこに フリックで まえ・つぎ（ゆびに あわせて ページが うごく）
     (function () {
-      let x0 = null, y0 = 0;
+      let x0 = null, y0 = 0, dx = 0, mode = '';
       const box = () => document.querySelector('#guideModal .modal-card');
+      const st = () => document.querySelector('.guide-stage');
       document.addEventListener('touchstart', e => {
         const b = box(); if (!b || !b.contains(e.target) || document.getElementById('guideModal').classList.contains('hidden')) { x0 = null; return; }
-        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+        x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; mode = '';
       }, { passive: true });
-      document.addEventListener('touchend', e => {
+      document.addEventListener('touchmove', e => {
         if (x0 == null) return;
-        const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
-        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // よこに しっかり うごかした ときだけ
-        if (dx < 0) { if (guideAt < GUIDE.length - 1) guideGo(1); } else guideGo(-1);
+        const t = e.touches[0], mx = t.clientX - x0, my = t.clientY - y0;
+        if (!mode) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; mode = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; }
+        if (mode !== 'x') return;
+        dx = mx;
+        const edge = (dx > 0 && guideAt === 0) || (dx < 0 && guideAt === GUIDE.length - 1);
+        const d = edge ? dx * .3 : dx;                                          // はしでは おもく
+        const el = st(); el.classList.remove('gs-next', 'gs-prev');
+        el.style.transition = 'none'; el.style.transform = `translateX(${d}px) rotate(${d * .02}deg)`; el.style.opacity = 1 - Math.min(.5, Math.abs(d) / 600);
+      }, { passive: true });
+      document.addEventListener('touchend', () => {
+        if (x0 == null) return; x0 = null;
+        const el = st(); if (mode !== 'x') return;
+        const dir = dx < 0 ? 1 : -1, can = dir > 0 ? guideAt < GUIDE.length - 1 : guideAt > 0;
+        if (Math.abs(dx) > 60 && can) {                                         // めくる：そのまま そとへ → つぎの ページが はんたいから
+          el.style.transition = 'transform .16s ease-in, opacity .16s';
+          el.style.transform = `translateX(${dir > 0 ? -110 : 110}%) rotate(${dir > 0 ? -5 : 5}deg)`; el.style.opacity = 0;
+          setTimeout(() => { el.style.transition = 'none'; el.style.transform = ''; el.style.opacity = ''; guideGo(dir); }, 160);
+        } else {                                                                // もどる
+          el.style.transition = 'transform .25s cubic-bezier(.3,1.4,.5,1), opacity .25s';
+          el.style.transform = ''; el.style.opacity = '';
+        }
       });
     })();
     function guideTry(go) {
