@@ -112,6 +112,7 @@
     .tape.ye { --t: var(--yel); }
     .lead { font-size: 12.5px; color: var(--soft); line-height: 1.5; }
     .note { font-size: 11px; color: #8fc6be; letter-spacing: .08em; }
+    ruby rt { font-size: .48em; font-weight: 700; letter-spacing: 0; color: inherit; opacity: .85; }
     .wline { display: block; height: 10mm; border-bottom: 2px dashed var(--line); }
 
     /* ===== せなか（とじしろ）：ひょうしの まんなかの おび ===== */
@@ -764,7 +765,7 @@
       s += `<text x="${p[0]}" y="${p[1] + 9}" text-anchor="middle" font-size="26" fill="#9cc9c3" font-family="Zen Maru Gothic, sans-serif" font-weight="900">${i + 1}</text>`;
     });
     s += `<circle cx="${G[0]}" cy="${G[1]}" r="64" fill="#fff" stroke="#a6dcd5" stroke-width="9"/>`;
-    s += `<text x="${G[0]}" y="${G[1] + 11}" text-anchor="middle" font-size="32" fill="#e98aa0" font-family="Zen Maru Gothic, sans-serif" font-weight="900">ゴール</text>`;
+    s += `<text x="${G[0]}" y="${G[1] + 11}" text-anchor="middle" font-size="32" fill="#e98aa0" font-family="Zen Maru Gothic, sans-serif" font-weight="900">ゴール</text><text x="${G[0]}" y="${G[1] - 24}" text-anchor="middle" font-size="13" fill="#e98aa0" font-family="Zen Maru Gothic, sans-serif" font-weight="700">ごーる</text>`;
     const img = (f, x, y, w) => `<image href="kids-img/pk/${f}.png" x="${x}" y="${y}" width="${w}" height="${w}" preserveAspectRatio="xMidYMax meet"/>`;
     s += img('pikachu', 395, 70, 120) + img('lapras', 20, 630, 130) + img('mantyke', 430, 680, 100) + img('lapras-sing', 220, 660, 100);
     s += `<g font-size="24" font-family="Zen Maru Gothic, sans-serif" font-weight="900"><text x="360" y="90" fill="#fff">♪</text><text x="520" y="200" fill="#f2c94c">★</text><text x="30" y="200" fill="#f7b8c6">♥</text></g>`;
@@ -814,6 +815,7 @@
           <path d="M26 48q4 3 8 0" fill="none"/>
         </g>
         <text x="${P + 66}" y="-44" font-size="20" fill="#e98aa0" font-family="Zen Maru Gothic, sans-serif" font-weight="900">スタート ↓</text>
+        <text x="${P + 106}" y="-67" text-anchor="middle" font-size="10" fill="#e98aa0" font-family="Zen Maru Gothic, sans-serif" font-weight="700">すたーと</text>
         <g transform="translate(${P + C * S - 96} ${P + R * S + 8}) scale(.82)" stroke="#4a3a2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
           <path d="M60 18V2l14 5-14 5" fill="#f59aa8"/>
           <path d="M14 116l8-40h76l8 40z" fill="#efe4d0"/><path d="M26 92h68M20 106h80M44 76v16M76 76v16M34 92v14M60 92v14M86 92v14" stroke-width="2"/>
@@ -826,6 +828,7 @@
           <rect x="55" y="35" width="10" height="7" rx="1.5" fill="#f59aa8"/>
         </g>
         <text x="${P + C * S - 104}" y="${P + R * S + 66}" text-anchor="end" font-size="20" fill="#4fb3ac" font-family="Zen Maru Gothic, sans-serif" font-weight="900">ゴール →</text>
+        <text x="${P + C * S - 165}" y="${P + R * S + 45}" text-anchor="middle" font-size="10" fill="#4fb3ac" font-family="Zen Maru Gothic, sans-serif" font-weight="700">ごーる</text>
       </svg>`;
   })();
 
@@ -833,6 +836,22 @@
      いんさつ：［1｜ひょうし］［3｜2］…［うらびょうし｜18］
      （1まいずつ いんさつめんを そとに おって、じゅんばんに かさねる）
      よむ じゅん：ひょうし → 1 → 2 … → うらびょうし */
+  /* ===== カタカナに ふりがな ===== */
+  (function addRuby() {
+    const kata = /[\u30A1-\u30FA][\u30A1-\u30FC]*/g;
+    const hira = t => t.replace(/[\u30A1-\u30F6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+    const walker = document.createTreeWalker(document.getElementById('pages'), NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.parentElement.closest('svg, ruby, script, style') || !/[\u30A1-\u30FA]/.test(n.nodeValue)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      const span = document.createElement('span');
+      span.innerHTML = n.nodeValue.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))
+        .replace(kata, w => `<ruby>${w}<rt>${hira(w)}</rt></ruby>`);
+      n.replaceWith(...span.childNodes);
+    });
+  })();
+
   const PG = [...document.querySelectorAll('#pages > .pg')];
   const front = PG.find(p => p.dataset.p === 'front'), back = PG.find(p => p.dataset.p === 'back');
   const inner = PG.filter(p => !p.dataset.p);
