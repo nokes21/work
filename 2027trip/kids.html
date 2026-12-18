@@ -663,10 +663,10 @@
 <script>
   /* ===== メンバー（しおりの ドットえ・かぞく ぜんいん） ===== */
   const FAMS = [
-    ['はらぐち け', '#fde9ee', [['akari-papa', 'パパ'], ['akari-mama', 'ママ'], ['minori', 'みのり'], ['akari', 'あかり']]],
     ['おざわ け', '#e4f5f3', [['kasumi-papa', 'パパ'], ['kasumi-mama', 'ママ'], ['kasumi', 'かすみ'], ['miori', 'みおり']]],
     ['たけうち け', '#fff8d8', [['miharu-papa', 'パパ'], ['miharu-mama', 'ママ'], ['miharu', 'みはる']]],
-    ['つぼた け', '#eaf2fc', [['natsuki-papa', 'パパ'], ['natsuki-mama', 'ママ'], ['natsuki', 'なつき'], ['fuji', 'ふじ']]]
+    ['つぼた け', '#eaf2fc', [['natsuki-papa', 'パパ'], ['natsuki-mama', 'ママ'], ['natsuki', 'なつき'], ['fuji', 'ふじ']]],
+    ['はらぐち け', '#fde9ee', [['akari-papa', 'パパ'], ['akari-mama', 'ママ'], ['minori', 'みのり'], ['akari', 'あかり']]]
   ];
   document.getElementById('members').innerHTML = FAMS.map(f =>
     `<div class="fam" style="--c:${f[1]}"><b>${f[0]}</b><div class="fam-row">${f[2].map(m =>
