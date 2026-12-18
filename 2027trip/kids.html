@@ -705,13 +705,13 @@
 
   /* ===== もちもの ===== */
   const MOCHI = [
-    ['👕','きがえ'], ['🩳','パジャマ'], ['🧦','くつした'], ['🧢','ぼうし'],
+    ['👕','きがえ'], ['🩳','パジャマ'], ['🧢','ぼうし'],
     ['🧻','ハンカチ'], ['🤧','ティッシュ'],
     ['🧸','おもちゃ'], ['📖','この しおり']
   ];
   document.getElementById('mochi').innerHTML =
     MOCHI.map(m => `<li><span class="cb"></span><span class="e">${m[0]}</span>${m[1]}</li>`).join('') +
-    Array.from({length: 10}, () => `<li class="blank"><span class="cb"></span><span class="w"></span></li>`).join('');
+    Array.from({length: 11}, () => `<li class="blank"><span class="cb"></span><span class="w"></span></li>`).join('');
 
   /* ===== うみ（なみが かさなる） ===== */
   function seaField(el, seed) {
