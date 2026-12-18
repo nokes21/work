@@ -205,10 +205,12 @@
     .facts { display: grid; grid-template-rows: repeat(3, 1fr); gap: 3.5mm; flex: 1; min-height: 0; }
     .fact { display: grid; grid-template-columns: 27mm 1fr; gap: 3.5mm; align-items: center; border-radius: 4mm; background: var(--bg, var(--sky-l)); padding: 2.5mm 4mm 2.5mm 2.5mm; }
     .fact svg, .fact img { width: 27mm; height: 27mm; object-fit: contain; }
-    .fact img.photo { object-fit: cover; border-radius: 3mm; border: 1.2mm solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+    .fact:has(img.photo) { grid-template-columns: 42mm 1fr; }
+    .fact img.photo { width: 42mm; height: 42mm; object-fit: cover; border-radius: 3mm; border: 1.2mm solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
     .fact h3 { margin: 0 0 1mm; font-size: 16px; font-weight: 900; }
     .fact p { margin: 0; font-size: 13px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
     .fact b { color: #d86a84; }
+    .credit { position: absolute; left: 6mm; right: 6mm; bottom: 1.6mm; margin: 0; font-size: 6.5px; line-height: 1.3; color: #9aa; text-align: center; font-weight: 500; }
 
     /* ===== もちもの ===== */
     .mochi { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 5mm; }
@@ -551,37 +553,41 @@
     <img class="deco" src="kids-img/pk/lapras-shiny.png" alt="" style="right:5mm;top:3mm;width:17mm">
     <div class="facts">
       <div class="fact"><img class="photo" src="spot-img/lapras.jpg" alt="ラプラスの こうえん"><div><h3>ラプラス</h3><p>みやぎを おうえんしている ポケモン！ せんだいの うみの ちかくの こうえんには、のって あそべる <b>ラプラスの ゆうぐ</b>が あるよ。</p></div></div>
-      <div class="fact" style="--bg:var(--yel-l)"><svg viewBox="0 0 100 100"><use href="#f-zunda"/></svg><div><h3>ずんだ もち</h3><p><b>えだまめ</b>を つぶして つくった みどりいろの あまい あんこを、おもちに のせた おかしだよ。</p></div></div>
+      <div class="fact" style="--bg:var(--yel-l)"><img class="photo" src="kids-img/photo/zunda.jpg" alt="ずんだ もち"><div><h3>ずんだ もち</h3><p><b>えだまめ</b>を つぶして つくった みどりいろの あまい あんこを、おもちに のせた おかしだよ。</p></div></div>
       <div class="fact" style="--bg:var(--pink-l)"><img class="photo" src="spot-img/gyutan.jpg" alt="ぎゅうたん"><div><h3>ぎゅうたん</h3><p><b>うしの した</b>の おにくを やいた りょうり。せんだいの いちばん ゆうめいな ごはんだよ。</p></div></div>
     </div>
+    <p class="credit">しゃしん（Wikimedia Commons）： ずんだもち Σ64, CC BY 4.0</p>
   </div></section>
 
   <section class="pg"><div class="panel">
     <div class="head"><span class="tape ye">まめちしき ②</span><span class="lead">むかしの おはなし</span></div>
     <div class="facts">
-      <div class="fact"><svg viewBox="0 0 100 100"><use href="#f-matsushima"/></svg><div><h3>まつしま</h3><p>うみに <b>260こ</b>いじょうの しまが ある、にっぽんで とくべつ きれいな ばしょの ひとつだよ。</p></div></div>
-      <div class="fact" style="--bg:var(--yel-l)"><svg viewBox="0 0 100 100"><use href="#f-kabuto"/></svg><div><h3>だて まさむね</h3><p>むかしの えらい ひと。かぶとに <b>おつきさま</b>の かざりを つけていたよ。</p></div></div>
-      <div class="fact" style="--bg:var(--pink-l)"><svg viewBox="0 0 120 110"><use href="#castle"/></svg><div><h3>あおばじょう</h3><p>だて まさむねが つくった <b>おしろ</b>。やまの うえに あって、せんだいの まちが よく みえるよ。</p></div></div>
+      <div class="fact"><img class="photo" src="kids-img/photo/matsushima.jpg" alt="まつしま"><div><h3>まつしま</h3><p>うみに <b>260こ</b>いじょうの しまが ある、にっぽんで とくべつ きれいな ばしょの ひとつだよ。</p></div></div>
+      <div class="fact" style="--bg:var(--yel-l)"><img class="photo" src="kids-img/photo/masamune.jpg" alt="だて まさむねの どうぞう"><div><h3>だて まさむね</h3><p>むかしの えらい ひと。かぶとに <b>おつきさま</b>の かざりを つけていたよ。</p></div></div>
+      <div class="fact" style="--bg:var(--pink-l)"><img class="photo" src="kids-img/photo/aoba.jpg" alt="あおばじょう"><div><h3>あおばじょう</h3><p>だて まさむねが つくった <b>おしろ</b>。やまの うえに あって、せんだいの まちが よく みえるよ。</p></div></div>
     </div>
+    <p class="credit">しゃしん（Wikimedia Commons）： まつしま Chensiyuan, CC BY-SA 4.0 ／ まさむね foooomio, CC BY 2.0 ／ あおばじょう 掬茶, CC BY-SA 4.0</p>
   </div></section>
 
   <section class="pg"><div class="panel">
     <div class="head"><span class="tape ye">まめちしき ③</span><span class="lead">みつけたら おしえてね！</span></div>
     <img class="deco" src="kids-img/pk/sharpedo2.png" alt="" style="right:5mm;top:2mm;width:16mm">
     <div class="facts">
-      <div class="fact" style="--bg:var(--yel-l)"><svg viewBox="0 0 100 100"><use href="#f-sasakama"/></svg><div><h3>ささかまぼこ</h3><p><b>ささの はっぱ</b>の かたちを した かまぼこ。おさかなから できているよ。</p></div></div>
-      <div class="fact" style="--bg:var(--pink-l)"><svg viewBox="0 0 100 100"><use href="#f-kokeshi"/></svg><div><h3>こけし</h3><p><b>き</b>で つくった まあるい あたまの にんぎょう。おかおや もようが ひとつずつ ちがうよ。</p></div></div>
-      <div class="fact"><svg viewBox="0 0 100 100"><use href="#f-kaki"/></svg><div><h3>かき</h3><p>うみで そだつ <b>かい</b>の なかま。まつしまでは やいた かきを たべられるよ。</p></div></div>
+      <div class="fact" style="--bg:var(--yel-l)"><img class="photo" src="kids-img/photo/sasakama.jpg" alt="ささかまぼこ"><div><h3>ささかまぼこ</h3><p><b>ささの はっぱ</b>の かたちを した かまぼこ。おさかなから できているよ。</p></div></div>
+      <div class="fact" style="--bg:var(--pink-l)"><img class="photo" src="kids-img/photo/kokeshi.jpg" alt="こけし"><div><h3>こけし</h3><p><b>き</b>で つくった まあるい あたまの にんぎょう。おかおや もようが ひとつずつ ちがうよ。</p></div></div>
+      <div class="fact"><img class="photo" src="kids-img/photo/kaki.jpg" alt="やいた かき"><div><h3>かき</h3><p>うみで そだつ <b>かい</b>の なかま。まつしまでは やいた かきを たべられるよ。</p></div></div>
     </div>
+    <p class="credit">しゃしん（Wikimedia Commons）： ささかま pelican from Tokyo, Japan, CC BY-SA 2.0 ／ こけし けんち, CC BY-SA 3.0 ／ かき そらみみ, CC BY-SA 4.0</p>
   </div></section>
 
   <section class="pg"><div class="panel">
     <div class="head"><span class="tape ye">まめちしき ④</span><span class="lead">きせつの みやぎ</span></div>
     <div class="facts">
-      <div class="fact" style="--bg:var(--pink-l)"><svg viewBox="0 0 100 100"><use href="#f-tanabata"/></svg><div><h3>せんだい たなばた まつり</h3><p>なつ（8がつ）に まちじゅうが <b>おおきくて カラフルな かざり</b>で いっぱいに なるよ。</p></div></div>
-      <div class="fact"><svg viewBox="0 0 100 100"><use href="#f-juhyo"/></svg><div><h3>ざおうの じゅひょう</h3><p>さむい ふゆ、やまの きに ゆきと こおりが くっついて <b>おばけ</b>みたいな かたちに なるよ。</p></div></div>
-      <div class="fact" style="--bg:var(--yel-l)"><svg viewBox="0 0 100 100"><use href="#f-hyoutan"/></svg><div><h3>ひょうたん あげ</h3><p><b>ひょうたん</b>の かたちを した かまぼこを、ころもを つけて あげた おやつ。ぼうに ささっているよ。</p></div></div>
+      <div class="fact" style="--bg:var(--pink-l)"><img class="photo" src="kids-img/photo/tanabata.jpg" alt="たなばた まつり"><div><h3>せんだい たなばた まつり</h3><p>なつ（8がつ）に まちじゅうが <b>おおきくて カラフルな かざり</b>で いっぱいに なるよ。</p></div></div>
+      <div class="fact"><img class="photo" src="kids-img/photo/juhyo.jpg" alt="じゅひょう"><div><h3>ざおうの じゅひょう</h3><p>さむい ふゆ、やまの きに ゆきと こおりが くっついて <b>おばけ</b>みたいな かたちに なるよ。</p></div></div>
+      <div class="fact" style="--bg:var(--yel-l)"><img class="photo" src="kids-img/photo/sakura.jpg" alt="ひとめ せんぼんざくら"><div><h3>ひとめ せんぼんざくら</h3><p>はる（4がつ）、しろいしがわの かわぞいに <b>1000ぼん</b>いじょうの さくらが さいて、ピンクの みちが できるよ。</p></div></div>
     </div>
+    <p class="credit">しゃしん（Wikimedia Commons）： たなばた 掬茶, CC BY-SA 4.0 ／ じゅひょう Ymblanter, CC BY-SA 3.0 ／ さくら くろふね, CC BY-SA 4.0</p>
   </div></section>
 
   <!-- 10 もちもの -->
