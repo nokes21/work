@@ -125,8 +125,10 @@
     .spine::before { left: 2.4mm; } .spine::after { right: 2.4mm; }
     .spine span { writing-mode: vertical-rl; font-size: 10px; letter-spacing: .3em; color: rgba(255,255,255,.95); font-weight: 900; }
     .spine img { width: 13mm; height: auto; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff); position: relative; z-index: 1; }
-    .cover-sheet::after { display: none; }
-    .cover-sheet .sheet-no { display: none; }
+    .spine.half-r { left: 50%; width: 10mm; transform: none; }
+    .spine.half-l { left: auto; right: 50%; width: 10mm; transform: none; }
+    .spine.half-r::after, .spine.half-l::before { display: none; }
+
     body.reading .spine { display: none; }
 
     /* ===== ひょうし・うらびょうし ===== */
@@ -828,8 +830,8 @@
   })();
 
   /* ===== ならべかた =====
-     いんさつ：1まいめ ［うらびょうし｜ひょうし］、2まいめから ［2｜1］［4｜3］…
-     （1まいずつ おって かさね、1まいめで はさむと ほんの じゅんばんに なる）
+     いんさつ：［1｜ひょうし］［3｜2］…［うらびょうし｜18］
+     （1まいずつ いんさつめんを そとに おって、じゅんばんに かさねる）
      よむ じゅん：ひょうし → 1 → 2 … → うらびょうし */
   const PG = [...document.querySelectorAll('#pages > .pg')];
   const front = PG.find(p => p.dataset.p === 'front'), back = PG.find(p => p.dataset.p === 'back');
@@ -849,12 +851,17 @@
     if (reading) {
       [front, ...inner, back].forEach(p => book.appendChild(p));
     } else {
-      sheet(back, front, '1まいめ（ひょうし）');
-      const sp = document.createElement('div'); sp.className = 'spine';
-      book.lastChild.classList.add('cover-sheet'); book.lastChild.appendChild(sp);
-      for (let i = 0; i < inner.length; i += 2) {
-        const r = inner[i], l = inner[i + 1] || Object.assign(document.createElement('section'), { className: 'pg' });
-        sheet(l, r, `${i / 2 + 2}まいめ`);
+      // 1まいずつ おって かさねる：かくシートの みぎ＝おもて、ひだり＝うら
+      const faces = [front, ...inner];
+      if (faces.length % 2 === 0) faces.push(Object.assign(document.createElement('section'), { className: 'pg' }));
+      faces.push(back);
+      for (let k = 0; k < faces.length; k += 2) {
+        sheet(faces[k + 1], faces[k], k === 0 ? '1まいめ（ひょうし）' : `${k / 2 + 1}まいめ`);
+        const first = k === 0, last = k + 2 >= faces.length;
+        if (first || last) {
+          const sp = document.createElement('div'); sp.className = 'spine ' + (first ? 'half-r' : 'half-l');
+          book.lastChild.classList.add('cover-sheet'); book.lastChild.appendChild(sp);
+        }
       }
     }
     document.getElementById('modeBtn').textContent = reading ? '🖨️ 印刷の並びに戻す' : '📖 本の順番で見る';
