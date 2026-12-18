@@ -52,6 +52,9 @@
     }
     .tb-btn.sub { background: #fff; color: var(--ink); box-shadow: 0 4px 0 #b9dcd7; }
     .toolbar p { margin: 0; font-size: 12.5px; color: var(--soft); line-height: 1.5; text-align: center; width: 100%; }
+    .toolbar .howto { margin: 0 auto; padding-left: 1.6em; font-size: 12.5px; color: var(--soft); line-height: 1.6; text-align: left; max-width: 640px; }
+    .toolbar .howto b { color: var(--ink, #4a3b32); }
+    .toolbar .tip { font-size: 12px; background: #fff7d6; border-radius: 8px; padding: 4px 10px; max-width: 640px; margin: 0 auto; }
 
     /* ===== A4 よこ 1まい ＝ A5 たて 2ページ ===== */
     .book { padding: 8px 0 40px; }
@@ -442,8 +445,13 @@
 <div class="toolbar">
   <button class="tb-btn" onclick="window.print()">🖨️ 印刷する</button>
   <button class="tb-btn sub" id="modeBtn" onclick="toggleMode()">📖 本の順番で見る</button>
-  <p>A4・横・<b>片面</b>・余白なしで印刷 → 1枚ずつ、印刷面が外になるように半分に折る → 1枚目（表紙）で残りをはさみ、表紙のまん中の帯（せなか）にマスキングテープやシールを貼るか、ホチキスでとめると本になります</p>
-</div>
+  <ol class="howto">
+    <li><b>印刷</b>：A4・横向き・<b>片面</b>・余白なし（倍率100%）</li>
+    <li><b>折る</b>：1枚ずつ、印刷した面が外側になるように、まん中で半分に折る</li>
+    <li><b>重ねる</b>：ページ順に重ねて、いちばん外側に表紙（1枚目）をかぶせる</li>
+    <li><b>とじる</b>：表紙のまん中の帯（背）を、マスキングテープやシールでとめるか、ホチキスでとめる</li>
+  </ol>
+  <p class="tip">💡 うまく印刷できない場合は、一度「PDFに保存」してから、そのPDFを印刷してみてください。</p></div>
 
 <div class="book" id="book"></div>
 
