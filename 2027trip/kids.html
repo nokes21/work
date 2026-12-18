@@ -118,6 +118,10 @@
     .nurie-pk.one { justify-content: center; align-items: center; }
     .nurie-pk.one img { width: 96%; max-height: 92%; }
     .nurie-pk img { display: block; height: auto; max-height: 48%; object-fit: contain; }
+    .nurie-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3mm; margin-top: 2mm; }
+    .nurie-grid > div { border: 2px dashed var(--line); border-radius: 4mm; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3mm; min-height: 0; }
+    .nurie-grid img { width: 100%; flex: 1; min-height: 0; object-fit: contain; }
+    .nurie-grid span { font-size: 12px; font-weight: 900; color: var(--soft); margin-top: 1.5mm; }
     .wline { display: block; height: 10mm; border-bottom: 2px dashed var(--line); }
 
     /* ===== せなか（とじしろ）：ひょうしの まんなかの おび ===== */
@@ -607,18 +611,13 @@
 
   <!-- ぬりえ -->
   <section class="pg"><div class="panel">
-    <div class="head"><span class="tape aq">ぬりえ ①</span><span class="lead">ラプラスを すきな いろで ぬってね！</span></div>
-    <div class="nurie-pk one"><img src="kids-img/pk/nurie-lapras.png" alt="ラプラス"></div>
-  </div></section>
-
-  <section class="pg"><div class="panel">
-    <div class="head"><span class="tape">ぬりえ ②</span><span class="lead">ピカチュウを すきな いろで ぬってね！</span></div>
-    <div class="nurie-pk one"><img src="kids-img/pk/nurie-pikachu.png" alt="ピカチュウ"></div>
-  </div></section>
-
-  <section class="pg"><div class="panel">
-    <div class="head"><span class="tape ye">ぬりえ ③</span><span class="lead">タマンタと ウミディグダ</span></div>
-    <div class="nurie-pk"><img src="kids-img/pk/nurie-mantyke.png" alt="タマンタ" style="width:80%"><img src="kids-img/pk/nurie-wiglett2.png" alt="ウミディグダ" style="width:66%;align-self:flex-end"></div>
+    <div class="head"><span class="tape aq">ぬりえ</span><span class="lead">すきな いろで ぬってね！</span></div>
+    <div class="nurie-grid">
+      <div><img src="kids-img/pk/nurie-lapras.png" alt=""><span>ラプラス</span></div>
+      <div><img src="kids-img/pk/nurie-pikachu.png" alt=""><span>ピカチュウ</span></div>
+      <div><img src="kids-img/pk/nurie-mantyke.png" alt=""><span>タマンタ</span></div>
+      <div><img src="kids-img/pk/nurie-wiglett2.png" alt=""><span>ウミディグダ</span></div>
+    </div>
   </div></section>
 
   <!-- 15 おえかき -->
