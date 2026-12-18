@@ -125,8 +125,8 @@
     .spine::before { left: 2.4mm; } .spine::after { right: 2.4mm; }
     .spine span { writing-mode: vertical-rl; font-size: 10px; letter-spacing: .3em; color: rgba(255,255,255,.95); font-weight: 900; }
     .spine img { width: 13mm; height: auto; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.5px #fff); position: relative; z-index: 1; }
-    .spine.half-r { left: 50%; width: 10mm; transform: none; }
-    .spine.half-l { left: auto; right: 50%; width: 10mm; transform: none; }
+    .spine.half-r { left: auto; right: 0; width: 10mm; transform: none; }
+    .spine.half-l { left: 0; width: 10mm; transform: none; }
     .spine.half-r::after, .spine.half-l::before { display: none; }
 
     body.reading .spine { display: none; }
