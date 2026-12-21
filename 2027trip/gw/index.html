@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e8dcc4">
+  <title>GW 福井・加賀旅行のしおり</title>
+  <link rel="icon" href="../favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --kraft: #e8dcc4; --paper: #fbf7ee; --paper-line: #e9e1cf;
+      --ink: #1f3550; --ink-soft: #5a6b80; --stamp: #c8553d;
+      --mustard: #e3a72f; --sea: #2b7a8c; --leaf: #5b8c4a;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --hand: 'Zen Maru Gothic', 'Zen Kaku Gothic New', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+      color: var(--ink); line-height: 1.65; padding-bottom: 48px;
+      background-color: var(--kraft);
+      background-image: radial-gradient(rgba(120,90,50,.10) 1px, transparent 1px),
+                        radial-gradient(rgba(120,90,50,.06) 1px, transparent 1px);
+      background-size: 7px 7px, 13px 13px; background-position: 0 0, 3px 5px;
+    }
+    .wrap { max-width: 460px; margin: 0 auto; padding: 0 16px; }
+    header { text-align: center; padding: 36px 0 20px; }
+    header .sub { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--ink-soft); }
+    header h1 { font-family: var(--hand); font-size: 28px; margin: 6px 0 4px; }
+    header .dates { display: inline-block; margin-top: 8px; padding: 4px 14px; border: 2px solid var(--stamp);
+      color: var(--stamp); border-radius: 6px; font-weight: 700; transform: rotate(-2deg); }
+    .page { background: var(--paper); border-radius: 10px; padding: 18px 18px 14px; margin: 18px 0;
+      box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 8px 20px rgba(80,60,30,.12); }
+    .page h2 { font-family: var(--hand); font-size: 18px; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+    .tag { font-family: var(--mono); font-size: 11px; color: #fff; background: var(--sea); padding: 2px 8px; border-radius: 4px; }
+    .tag.night { background: var(--ink); } .tag.d2 { background: var(--leaf); }
+    .tag.d3 { background: var(--mustard); } .tag.d4 { background: var(--stamp); }
+    .stay { font-size: 13px; color: var(--ink-soft); margin: -4px 0 10px; }
+    .stay b { color: var(--ink); }
+    ul.tl { list-style: none; margin: 0; padding: 0; }
+    ul.tl li { display: grid; grid-template-columns: 54px 1fr; gap: 8px; padding: 7px 0;
+      border-top: 1px dashed var(--paper-line); font-size: 14px; }
+    ul.tl li:first-child { border-top: none; }
+    .t { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); padding-top: 2px; }
+    .note { font-size: 12px; color: var(--ink-soft); }
+    table.route { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.route td { padding: 5px 0; border-top: 1px dashed var(--paper-line); }
+    table.route td:last-child { text-align: right; font-family: var(--mono); }
+    ul.check { padding-left: 0; list-style: none; margin: 0; font-size: 14px; }
+    ul.check li { padding: 4px 0; }
+    ul.check li::before { content: "□ "; color: var(--stamp); font-weight: 700; }
+    footer { text-align: center; font-size: 11px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="sub">GOLDEN WEEK 2027</div>
+    <h1>福井・加賀 旅のしおり</h1>
+    <div class="note">稲城 → 福井市 → 片山津温泉 → 稲城（車）</div>
+    <div class="dates">4/30(金)夜 〜 5/4(火・祝)</div>
+  </header>
+
+  <section class="page">
+    <h2>🚗 ルート</h2>
+    <table class="route">
+      <tr><td>行き：稲城IC → 中央道 → 小牧JCT → 名神 → 米原JCT → 北陸道 → 福井IC</td><td>約500km</td></tr>
+      <tr><td>福井市 → 片山津温泉（北陸道 福井IC → 片山津IC）</td><td>約50分</td></tr>
+      <tr><td>帰り：片山津IC → 北陸道 → 米原 → 名神 → 中央道 → 稲城IC</td><td>約530km</td></tr>
+    </table>
+    <p class="note">走行時間は休憩なしで6時間前後が目安。GWはプラス1〜3時間みておく。</p>
+  </section>
+
+  <section class="page">
+    <h2><span class="tag night">0日目</span>4/30(金) 夜 出発</h2>
+    <ul class="tl">
+      <li><span class="t">22:00</span><span>稲城を出発（中央道 稲城IC）</span></li>
+      <li><span class="t">深夜</span><span>中央道のSA（双葉・諏訪湖・恵那峡など）でこまめに休憩・仮眠。運転は交代で</span></li>
+      <li><span class="t">早朝</span><span>名神 → 北陸道。賤ヶ岳SA・南条SAあたりで朝ごはん</span></li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <h2><span class="tag">1日目</span>5/1(土) 福井に到着</h2>
+    <p class="stay">泊まり：<b>妻の実家（福井市）</b></p>
+    <ul class="tl">
+      <li><span class="t">朝</span><span>福井市に到着</span></li>
+      <li><span class="t">日中</span><span>実家でひと休み（夜通し運転したので昼寝しておく）</span></li>
+      <li><span class="t">夜</span><span>実家でごはん</span></li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <h2><span class="tag d2">2日目</span>5/2(日) 福井でのんびり</h2>
+    <p class="stay">泊まり：<b>友達の家（福井市）</b></p>
+    <ul class="tl">
+      <li><span class="t">午前</span><span>観光するなら：一乗谷朝倉氏遺跡（市内から約20分）／恐竜博物館（勝山・約50分）※GWは要予約</span></li>
+      <li><span class="t">昼</span><span>ソースカツ丼 or おろしそば</span></li>
+      <li><span class="t">夜</span><span>友達の家へ</span></li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <h2><span class="tag d3">3日目</span>5/3(月・祝) 温泉へ</h2>
+    <p class="stay">泊まり：<b>大江戸温泉物語 ながやま（加賀市・片山津温泉）</b></p>
+    <ul class="tl">
+      <li><span class="t">午前</span><span>寄り道候補：丸岡城／東尋坊／あわら温泉の足湯</span></li>
+      <li><span class="t">15:00</span><span>ながやまにチェックイン。柴山潟が見える大浴場・プール・サウナ</span></li>
+      <li><span class="t">夜</span><span>夕食バイキング → 温泉 → 柴山潟をおさんぽ</span></li>
+    </ul>
+  </section>
+
+  <section class="page">
+    <h2><span class="tag d4">4日目</span>5/4(火・祝) 帰る</h2>
+    <ul class="tl">
+      <li><span class="t">朝</span><span>朝風呂・朝ごはん → チェックアウト</span></li>
+      <li><span class="t">午前</span><span>寄り道候補：山中温泉 鶴仙渓（約25分）／那谷寺</span></li>
+      <li><span class="t">昼すぎ</span><span>お土産を買って出発 → 夜に稲城着の予定</span></li>
+    </ul>
+    <p class="note">帰りの中央道上り（小仏トンネル付近）は夕方〜夜に混むので、出発時間は渋滞予測を見て決める。</p>
+  </section>
+
+  <section class="page">
+    <h2>✅ やることリスト</h2>
+    <ul class="check">
+      <li>ながやまを予約（早めに！）</li>
+      <li>妻の実家・友達に日程を連絡</li>
+      <li>恐竜博物館に行くなら予約</li>
+      <li>手土産を用意</li>
+      <li>ETCカード・車の点検</li>
+      <li>GW前にNEXCOの渋滞予測を確認</li>
+    </ul>
+  </section>
+
+  <footer>ざっくり版。決まったら書き足していこう</footer>
+</div>
+</body>
+</html>
