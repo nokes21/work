@@ -1,9 +1,9 @@
 /* 宮城旅行のしおり：電波が悪くても ひらけるように スマホに ほぞんする */
-const VER = 'miyagi-v5';
+const VER = 'miyagi-v6';
 const CORE = [
   './', 'index.html', 'kids.html', 'game/', 'game/index.html',
   'apple-touch-icon.png', 'favicon.png', 'apple-touch-icon-newyear.png', 'favicon-newyear.png', 'apple-touch-icon-normal.png', 'favicon-normal.png', 'icon.svg',
-  'spot-img/lapras.jpg', 'kids-img/pk/lapras-logo.png', 'spot-img/abe.jpg', 'spot-img/murakami.jpg',
+  'spot-img/lapras.jpg', 'kids-img/pk/lapras-logo.png', 'kids-img/illust.js?v=1', 'spot-img/abe.jpg', 'spot-img/murakami.jpg',
   'spot-img/gyutan.jpg', 'spot-img/planetarium.jpg', 'spot-img/hotel.jpg', 'spot-img/strawberry.jpg',
 ];
 // ほぞんして よい そとの ファイル（フォント・アイコン・地図の部品・共有の しくみ）
