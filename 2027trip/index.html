@@ -572,6 +572,7 @@
     .route-sub { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
     .route-map { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: var(--paper); }
     .route-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .route-note { margin: 8px 2px 0; font-size: 12px; line-height: 1.6; color: var(--ink-soft); }
     .route-list { list-style: none; margin: 12px 0 10px; padding: 0 0 0 4px; display: grid; gap: 4px; position: relative; }
     .sched-leg { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: -4px 0 10px; font-size: 12px; font-weight: 700; }
     .sched-leg .route-leg a { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; border-radius: 999px; padding: 2px 12px; }
@@ -2377,8 +2378,8 @@
       const box = document.getElementById('routeCard'); if (!box) return;
       const enc = encodeURIComponent;
       const { h, list: ROUTE } = routeFor(typeof myFamily === 'function' ? myFamily() : '');
-      // 地図と ナビは くるまの くかん（新幹線の 家族は 仙台駅から 仙台駅まで）
-      const drive = h.mode === 'shinkansen' ? ROUTE.slice(1, -1) : ROUTE;
+      // 地図は どの家族も おうちの駅から おうちの駅まで（新幹線の のりおりの 仙台駅は、地点の 上限が あるので はぶく）
+      const drive = ROUTE.filter(r => !r.train);
       const embed = 'https://maps.google.com/maps?f=d&hl=ja&dirflg=d&saddr=' + enc(drive[0].q) +
         '&daddr=' + drive.slice(1).map(r => enc(r.q)).join('+to:') + '&output=embed';
       const mid = drive.slice(1, -1).map(r => r.q).join('|');
@@ -2389,6 +2390,7 @@
       box.innerHTML = `
         <div class="route-head"><span class="route-k">ROUTE</span><h3>旅のルート</h3><span class="route-sub">${esc(sub)}</span></div>
         <div class="route-map"><iframe src="${embed}" title="旅のルートの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        ${h.mode === 'shinkansen' ? `<p class="route-note">地図の線は車の道で表示しています。${esc(h.name)}〜仙台は新幹線です。</p>` : ''}
         <ol class="route-list">${ROUTE.map((r, i) => {
           const day = i > 0 && r.day !== ROUTE[i - 1].day ? `<li class="route-day" style="--i:${i}">${r.day}日目</li>` : (i === 0 ? '<li class="route-day" style="--i:0">1日目</li>' : '');
           const pin = r.home ? '🏠' : r.train ? '🚄' : ROUTE_SPOTS.indexOf(r) + 1;
@@ -2397,7 +2399,7 @@
           return `${day}<li style="--i:${i}"><span class="route-pin">${pin}</span>${name}${tm ? `<span class="route-time">${tm}</span>` : ''}</li>`;
         }).join('')}</ol>
         ${h.mode === 'shinkansen' ? `<a class="spot-btn route-open route-train" href="${train}" target="_blank" rel="noopener"><i class="fa-solid fa-train"></i>新幹線の乗換案内を開く</a>` : ''}
-        <a class="spot-btn route-open" href="${open}" target="_blank" rel="noopener"><i class="fa-solid fa-route"></i>Googleマップで${h.mode === 'shinkansen' ? '宮城でのルート' : 'ルート'}を開く</a>`;
+        <a class="spot-btn route-open" href="${open}" target="_blank" rel="noopener"><i class="fa-solid fa-route"></i>Googleマップでルートを開く</a>`;
     }
 
     function renderSpots() {
