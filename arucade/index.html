@@ -444,6 +444,9 @@ button.lvup.can{background:var(--acc);border-color:var(--acc);color:#fff;box-sha
 .gname{line-height:1}
 #tLogin{font-size:15px;white-space:nowrap}
 @media (max-height:640px){.rt small{display:none}#tab-street .status{padding:8px 12px 10px;row-gap:4px}.sbtns{gap:6px}body.tab-street .sbtns #tripFab{height:46px}.sbtns button{min-height:40px}}
+/* BGM */
+.bgmrow{display:flex;align-items:center;gap:14px}.bgmrow button{flex:none;width:92px}.bgmrow button.on{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 3px 0 #103a4e}
+.bgmrow label{flex:1;display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}.bgmrow input{flex:1;width:100%;height:44px;margin:0;accent-color:var(--acc);touch-action:pan-y}.bgmrow input:disabled{opacity:.4}
 </style>
 </head>
 <body>
@@ -541,6 +544,12 @@ button.lvup.can{background:var(--acc);border-color:var(--acc);color:#fff;box-sha
       </label>
     </div>
     <p class="note">景色はスマホの時計に合わせて朝・昼・夕方・夜に変わり、季節のイベント中は飾りつけが変わります。デモ版では切り替えて確認できます。</p>
+  </section>
+  <section class="panel">
+    <h2>音楽（BGM）</h2>
+    <div class="bgmrow"><button id="bgmBtn" aria-pressed="true">オン</button><label for="bgmVol">音量<input id="bgmVol" type="range" min="5" max="100" step="5"></label></div>
+    <p class="note" id="bgmNote" style="margin-top:8px">この端末だけの設定です。iPhoneでは、消音モードのときは鳴りません。</p>
+    <p class="note" style="margin-top:4px">音楽：魔王魂</p>
   </section>
   <section class="panel">
     <h2>そのほか</h2>
@@ -1608,9 +1617,9 @@ const adLeft=()=>(!st.ads||st.ads.d!==today())?AD_MAX:Math.max(0,AD_MAX-st.ads.n
 const adBoostOn=()=>Date.now()<(st.adBoostUntil||0);
 const adBtn=(kind,label,extra)=>'<button class="adv close" data-a="ad" data-ad="'+kind+'"'+(extra||'')+(adLeft()?'':' disabled')+'>▶ 動画を見て'+label+'<small>'+(adLeft()?'広告・今日はあと'+adLeft()+'回':'今日の動画はおしまいです')+'</small></button>';
 let adCb=null,adTimer=null;
-function watchAd(cb){if(!adLeft())return;adCb=cb;const box=$('adv'),btn=$('advDone');let n=3;$('advCount').textContent=n;btn.disabled=true;box.classList.add('on');clearInterval(adTimer);
+function watchAd(cb){if(!adLeft())return;adCb=cb;const box=$('adv'),btn=$('advDone');let n=3;$('advCount').textContent=n;btn.disabled=true;box.classList.add('on');bgmSync();clearInterval(adTimer);
  adTimer=setInterval(()=>{n--;$('advCount').textContent=n>0?n:'✓';if(n<=0){clearInterval(adTimer);btn.disabled=false;btn.focus()}},1000)}
-$('advDone').addEventListener('click',()=>{$('adv').classList.remove('on');if(!st.ads||st.ads.d!==today())st.ads={d:today(),n:0};st.ads.n++;save();const cb=adCb;adCb=null;if(cb)cb();hud()});
+$('advDone').addEventListener('click',()=>{$('adv').classList.remove('on');bgmSync();if(!st.ads||st.ads.d!==today())st.ads={d:today(),n:0};st.ads.n++;save();const cb=adCb;adCb=null;if(cb)cb();hud()});
 function renderAdBoost(){const b=$('adBoost');if(!b)return;const on=adBoostOn();b.disabled=on||!adLeft();b.innerHTML=on?'売上+20% 発動中<small>残り'+Math.ceil((st.adBoostUntil-Date.now())/60000)+'分</small>':'▶ 動画で売上+20%<small>'+(adLeft()?'30分・今日はあと'+adLeft()+'回':'今日の動画はおしまい')+'</small>'}
 $('adBoost').addEventListener('click',()=>watchAd(()=>{st.adBoostUntil=Date.now()+30*60000;save();hud();say(['売上アップです！30分間、どのお店も売上+20%ですよ！'])}));
 let lastArrive=0,awayEarn=0;
@@ -1811,6 +1820,26 @@ $('pwShow').addEventListener('click',()=>toggleShow($('pwShow'),$('setPw')));
 $('pwSave').addEventListener('click',()=>{const v=$('setPw').value,m=$('pwMsg');m.hidden=false;if(!/^[A-Za-z0-9]{8,32}$/.test(v)){m.textContent='8文字以上の半角英数字で入力してください';return}st.pwSet=true;save();srvPut(v);renderPw();$('pwMsg').hidden=false;$('pwMsg').textContent='パスワードを設定しました。アルケードIDと一緒に、なくさないように保管してください。'});
 $('idCopy').addEventListener('click',()=>{const m=$('pwMsg');const done=()=>{m.hidden=false;m.textContent='アルケードIDをコピーしました。'};try{navigator.clipboard.writeText(st.aid).then(done,()=>{m.hidden=false;m.textContent='コピーできませんでした。IDを書き写してください。'})}catch(e){m.hidden=false;m.textContent='コピーできませんでした。IDを書き写してください。'}});
 $('barGuide').addEventListener('click',()=>openGuide(TABG[tab]||'basics'));
+
+/* BGM：最初のタップで鳴り始める（ブラウザの決まり）。曲の終わりの余韻を頭に重ねて、切れ目なくくり返す */
+const BGM={src:'maou_game_village04.mp3',len:75.6,key:'arucade-bgm',on:true,vol:40};
+try{const o=JSON.parse(localStorage.getItem(BGM.key));if(o){BGM.on=o.on!==false;if(o.vol>=5&&o.vol<=100)BGM.vol=o.vol}}catch(e){}
+function bgmLoop(ac,b){const sr=b.sampleRate,d0=b.getChannelData(0);let s0=0;while(s0<d0.length&&Math.abs(d0[s0])<.003)s0++;s0=Math.max(0,s0-Math.round(sr*.005));
+ const n=Math.min(Math.round(BGM.len*sr),b.length-s0),o=ac.createBuffer(b.numberOfChannels,n,sr);
+ for(let c=0;c<b.numberOfChannels;c++){const i=b.getChannelData(c),t=o.getChannelData(c);t.set(i.subarray(s0,s0+n));const tail=i.subarray(s0+n);for(let k=0;k<tail.length&&k<n;k++)t[k]+=tail[k]}return o}
+/* 鳴らすかどうかをまとめて決める：オフ・画面の裏・動画広告のあいだは止める */
+function bgmSync(){const a=BGM.ac;if(!a)return;const go=BGM.on&&!document.hidden&&!$('adv').classList.contains('on');
+ if(BGM.gain)BGM.gain.gain.value=(BGM.vol/100)**2;
+ if(go){if(a.state!=='running')a.resume().catch(()=>{})}else if(a.state==='running')a.suspend().catch(()=>{})}
+async function bgmLoad(){if(BGM.busy)return;BGM.busy=true;
+ try{const r=await fetch(BGM.src);if(!r.ok)throw 0;const a=BGM.ac,b=await new Promise((ok,ng)=>r.arrayBuffer().then(x=>a.decodeAudioData(x,ok,ng),ng)),g=a.createGain(),n=a.createBufferSource();
+  n.buffer=bgmLoop(a,b);n.loop=true;n.connect(g);g.connect(a.destination);BGM.gain=g;bgmSync();n.start()}catch(e){BGM.busy=false}}
+function bgmTap(){if(!BGM.on)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!BGM.ac)try{BGM.ac=new C()}catch(e){return}bgmSync();bgmLoad()}
+document.addEventListener('click',bgmTap,true);document.addEventListener('visibilitychange',bgmSync);
+function bgmUI(){const b=$('bgmBtn');b.textContent=BGM.on?'オン':'オフ';b.setAttribute('aria-pressed',BGM.on);b.setAttribute('aria-label','BGM '+(BGM.on?'オン':'オフ'));b.classList.toggle('on',BGM.on);$('bgmVol').value=BGM.vol;$('bgmVol').disabled=!BGM.on}
+function bgmSave(){try{localStorage.setItem(BGM.key,JSON.stringify({on:BGM.on,vol:BGM.vol}))}catch(e){}}
+$('bgmBtn').addEventListener('click',()=>{BGM.on=!BGM.on;bgmSave();bgmUI();BGM.on?bgmTap():bgmSync()});
+$('bgmVol').addEventListener('input',e=>{BGM.vol=+e.target.value;bgmSave();bgmSync()});bgmUI();
 
 /* スプラッシュとタイトル */
 const tEl=$('title'),tBg=$('tBg');let tTimer=null;
